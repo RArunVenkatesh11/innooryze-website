@@ -63,6 +63,13 @@ assert.match(read(path.join(dist,'404.html')),/name="robots" content="noindex,(n
 {const nf=read(path.join(dist,'404.html'));assert.ok(!nf.includes('rel="canonical"'),'404.html must not declare a canonical URL');assert.ok(!nf.includes('property="og:url"'),'404.html must not declare og:url');assert.ok(!nf.includes(origin+'/404'),'404.html must not reference a synthetic /404 URL');const g=JSON.parse(nf.split('<script type="application/ld+json">')[1].split('</script>')[0])['@graph'];assert.ok(!g.some(n=>['WebPage','BreadcrumbList'].includes(n['@type'])),'404.html must not carry WebPage or BreadcrumbList schema');}
 for(const [from,to] of Object.entries(redirects)){const html=read(pageFile(from));assert.ok(/noindex,(no)?follow/.test(html));assert.ok(html.includes(`href="${new URL(to,origin).href}"`));assert.ok(fs.existsSync(pageFile(to)));}
 assert.ok(read(path.join(dist,'.htaccess')).includes('ErrorDocument 404 /404.html'));
+// Apache hosts that append a slash to physical directories (/about -> /about/, e.g. BigRock cPanel) would
+// loop against the clean-URL canonical redirect (/about/ -> /about). DirectorySlash Off must precede the
+// rewrite block, exactly once, alongside RewriteOptions AllowNoSlash.
+{const ht=read(path.join(dist,'.htaccess'));const block='<IfModule mod_dir.c>\n  DirectorySlash Off\n</IfModule>';
+ assert.equal(ht.split('DirectorySlash Off').length-1,1,'.htaccess must emit DirectorySlash Off exactly once');
+ assert.ok(ht.indexOf('ErrorDocument 404 /404.html')<ht.indexOf(block)&&ht.indexOf(block)<ht.indexOf('<IfModule mod_rewrite.c>'),'.htaccess must turn DirectorySlash off after ErrorDocument and before mod_rewrite');
+ assert.ok(ht.includes('RewriteOptions AllowNoSlash'),'.htaccess must keep RewriteOptions AllowNoSlash');}
 for(const scene of ['global-city','digital-connection','business-collaboration','data-intelligence','human-machine','human-craft'])for(const size of ['','-mobile'])assert.ok(fs.existsSync(localFile(`${homeFilm.base}${scene}${size}.mp4`)));
 assert.ok(fs.existsSync(localFile(homeFilm.audio)));
 assert.equal((read(pageFile('/')).match(/class="editorial-item/g)||[]).length,3);
