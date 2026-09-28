@@ -15,6 +15,8 @@ for(const [,file] of clips)if(!fs.existsSync(path.resolve(sourceDirectory,file))
 function encode(args){const result=spawnSync(ff,args,{encoding:'utf8'});if(result.error)throw result.error;if(result.status!==0)throw new Error(result.stderr||'FFmpeg failed.');}
 for(const [name,file] of clips){
  const input=path.resolve(sourceDirectory,file);
- for(const mobile of [false,true])encode(['-y','-ss','1','-i',input,'-t','6.4','-an','-vf',`scale=${mobile?720:1280}:-2,${grade},fps=24`,'-c:v','libx264','-preset','fast','-crf',mobile?'28':'25','-movflags','+faststart',path.join(output,`home-hero-film-${name}${mobile?'-mobile':''}.mp4`)]);
+ // Desktop: 1280 wide, CRF 25. Mobile (28 September 2026): 1080 wide, CRF 24, preset slow, for clarity on high-DPR phones,
+ // where object-fit:cover enlarges the frame about four times.
+ for(const mobile of [false,true])encode(['-y','-ss','1','-i',input,'-t','6.4','-an','-vf',`scale=${mobile?1080:1280}:-2,${grade},fps=24`,'-c:v','libx264','-preset',mobile?'slow':'fast','-crf',mobile?'24':'25','-pix_fmt','yuv420p','-movflags','+faststart',path.join(output,`home-hero-film-${name}${mobile?'-mobile':''}.mp4`)]);
  console.log(name,'encoded');
 }

@@ -57,6 +57,8 @@ Project sources and capture dates are in public/assets/licenses/project-captures
 
 Each film key has public/assets/video/home-hero-film-KEY.mp4 and home-hero-film-KEY-mobile.mp4. Posters used by pages have separate semantic names under assets/images; the homepage poster is home/home-hero-video-poster.webp (1920x1080, derived 26 September 2026 from the unchanged 2520x1418 home-hero-video-poster.jpg master, which is withheld from dist). All are edited, compact, muted website encodes under the Pexels License. Stock footage illustrates people, culture, technology and craft; it is not InnooRyze staff/client documentary footage.
 
+Mobile film encodes (re-encoded 28 September 2026 for clarity; desktop files unchanged): H.264 High, 1080 px wide (human-craft 1080x570, the rest 1080x608), 24 fps, yuv420p, CRF 24, preset slow, +faststart, no audio, no sharpening/denoise/upscaling. Each is cut from the original Pexels download with the same trim and grade as its desktop file. business-collaboration, data-intelligence and human-machine: `-ss 1 -t 6.4`, `eq=contrast=1.08:saturation=1.12:brightness=-0.01` (scripts/encode-phase2.mjs; masters and SHA-256 in licenses/phase2-film.json; human-machine's master is 1280x720, so its mobile file is a downscale, never an upscale). digital-connection (3044093, 3840x2160 24 fps) and global-city (14952031, 2560x1440 60 fps): `-ss 1 -t 7`; human-craft (6694787, 4096x2160 25 fps): `-ss 3 -t 7`; all three `eq=contrast=1.06:saturation=1.14`, recovered by frame-matching the approved desktop encodes. Filter order: `scale=1080:-2,<grade>,fps=24`.
+
 | Key | Creator / source |
 |---|---|
 | global-city | Cheng — https://www.pexels.com/video/a-group-of-people-walking-at-shibuya-crossing-at-night-14952031/ |
