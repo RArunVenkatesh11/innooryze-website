@@ -31,8 +31,9 @@ export const site = {
   icon: '/assets/brand/brand-symbol-192.png',
   // Verified public contact details. Nothing here is inferred; there is no second office or phone number.
   contact: {
-    street: '11/1, Krishnarayapuram, Thoatta Saalaigal, Chettipalayam',
-    streetLines: ['11/1, Krishnarayapuram,','Thoatta Saalaigal,','Chettipalayam,'],
+    street: '11/1, 1st Floor Krishnarayapuram Thoatta Saalaigal, Chettipalayam, Coimbatore South',
+    // The registered address exactly as it is published, line by line.
+    addressLines: ['11/1, 1st Floor Krishnarayapuram Thoatta Saalaigal,','Chettipalayam,','Coimbatore South,','Coimbatore-641201,','Tamil Nadu,','India'],
     locality: 'Coimbatore',
     region: 'Tamil Nadu',
     postalCode: '641201',

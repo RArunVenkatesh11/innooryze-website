@@ -81,9 +81,11 @@ from `site.serviceRegions`. It is service coverage: there is exactly one PostalA
 LocalBusiness, branch or office node anywhere. The validator fails if any region is not stated on /about.
 
 **Never added, by rule:** offers, prices, ratings, reviews, operating system, version, download counts,
-FAQPage (no visible FAQ exists), LocalBusiness/ProfessionalService. The validator rejects each of them, and
+FAQPage, LocalBusiness/ProfessionalService. The validator rejects each of them, and
 rejects preview/localhost URLs, dangling @id references, features not visible on the page, and any mention
 of the anonymised client. Each rule was proven by deliberately breaking a scratch build.
+
+FAQPage structured data is intentionally not used. Visible FAQ content exists on selected capability pages (the three Growth Systems capability pages and /ai-agents, from src/content/faqs.mjs), but FAQPage schema is not part of the approved structured-data implementation.
 
 **llms.txt** is generated at build time from the same page list as the sitemap: site description, the
 visible regional statement, and every canonical indexable page with its published title and description.

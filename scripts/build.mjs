@@ -70,7 +70,7 @@ fs.writeFileSync(path.join(out,'sitemap.xml'),`<?xml version="1.0" encoding="UTF
  // LeadRyze CRM has no route of its own; it is described on /products, where this anchor points.
  const crm='- ['+leadryzeCrm.name+']('+new URL(leadryzeCrm.anchor,site.url).href+'): '+leadryzeCrm.label+'. '+leadryzeCrm.description+' '+leadryzeCrm.distinction;
  fs.writeFileSync(path.join(out,'llms.txt'),['# '+site.name,'','> '+site.description,'',
-  'InnooRyze works with businesses across the US, UK, APAC and India, including Singapore, Japan and Malaysia. Company address: '+site.contact.locality+', '+site.contact.region+', '+site.contact.country+'. Contact: '+site.email+'.','',
+  'InnooRyze works with businesses across the US, UK, APAC and India, including Singapore, Japan and Malaysia. Company address: '+site.contact.addressLines.join(' ')+'. Contact: '+site.email+'.','',
   ...section('Growth Systems',p=>p.startsWith('/growth-systems')),...section('AI Agents & Automation',p=>p==='/ai-agents'),
   ...section('Products',p=>p.startsWith('/products'),[crm]),...section('Client work and case studies',p=>p.startsWith('/work')),
   ...section('Ideas Hub',p=>p.startsWith('/ideas-hub')),...section('Platforms',p=>p.startsWith('/platforms')),

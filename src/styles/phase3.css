@@ -508,3 +508,28 @@ h2.form-intro{font-family:inherit;font-weight:400;letter-spacing:normal}
  .contact-page{grid-template-areas:"intro" "form" "details";grid-template-rows:auto;row-gap:40px}
  .contact-page-details .contact-facts{margin-top:0}
 }
+
+/* ---- FAQ (capability pages and AI Agents) --------------------------------------------------------------------- */
+/* Lives in the capability-editorial grid. Rows mirror the chapter dividers; questions sit a step below the chapter
+   headings so the FAQ never outranks the capability content above it. */
+.faq-section{padding-top:clamp(70px,8vw,110px);padding-bottom:clamp(70px,8vw,110px)}
+.faq-list{border-bottom:1px solid #a1bbc3}
+.faq-item{border-top:1px solid #a1bbc3}
+.faq-item>h3{margin:0;font:inherit}
+.faq-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:44px;padding:26px 0;text-align:left;background:none;border:0;color:#142d35;font-family:Manrope,sans-serif;font-size:clamp(20px,1.7vw,25px);line-height:1.3;letter-spacing:-.5px;cursor:pointer;transition:color .25s}
+.faq-toggle:hover{color:#006d7c}
+.faq-toggle:focus-visible{outline:2px solid #008699;outline-offset:4px}
+.faq-sign{position:relative;flex:0 0 16px;width:16px;height:16px;color:#008699}
+.faq-sign:before,.faq-sign:after{content:"";position:absolute;left:0;top:50%;width:16px;height:1.6px;margin-top:-.8px;background:currentColor;border-radius:1px;transition:transform .3s var(--ease)}
+.faq-sign:after{transform:rotate(90deg)}
+.faq-item.is-open .faq-sign:after{transform:rotate(0deg)}
+.faq-answer{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows .45s var(--ease),opacity .35s,visibility .45s}
+.faq-answer>div{min-height:0;overflow:hidden}
+.faq-item.is-open .faq-answer{grid-template-rows:1fr;visibility:visible;opacity:1}
+.faq-answer p{max-width:62ch;padding:0 40px 30px 0;font-size:17px;line-height:1.75;color:#486970}
+@media(max-width:760px){
+ .faq-toggle{gap:18px;padding:22px 0;font-size:20px}
+ .faq-answer p{padding:0 0 24px;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.faq-answer,.faq-sign:before,.faq-sign:after,.faq-toggle{transition:none}}
+@media(scripting:none){.faq-answer{grid-template-rows:1fr;visibility:visible;opacity:1}.faq-sign{display:none}}

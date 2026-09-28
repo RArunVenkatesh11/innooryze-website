@@ -504,11 +504,11 @@ export const policies = [
       "lines",
       [
        "InnooRyze (INNOVATION MULTIVERSE TECHNOLOGY PRIVATE LIMITED)",
-       "11/1, 1st Floor Krishnarayapuram Thoatta Saalaigal",
-       "Chettipalayam",
-       "Coimbatore South",
-       "Coimbatore – 641201",
-       "Tamil Nadu",
+       "11/1, 1st Floor Krishnarayapuram Thoatta Saalaigal,",
+       "Chettipalayam,",
+       "Coimbatore South,",
+       "Coimbatore-641201,",
+       "Tamil Nadu,",
        "India"
       ]
      ],
@@ -829,11 +829,11 @@ export const policies = [
       "lines",
       [
        "InnooRyze (INNOVATION MULTIVERSE TECHNOLOGY PRIVATE LIMITED)",
-       "11/1, 1st Floor Krishnarayapuram Thoatta Saalaigal",
-       "Chettipalayam",
-       "Coimbatore South",
-       "Coimbatore – 641201",
-       "Tamil Nadu",
+       "11/1, 1st Floor Krishnarayapuram Thoatta Saalaigal,",
+       "Chettipalayam,",
+       "Coimbatore South,",
+       "Coimbatore-641201,",
+       "Tamil Nadu,",
        "India"
       ]
      ],
