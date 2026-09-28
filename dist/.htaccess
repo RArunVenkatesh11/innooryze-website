@@ -9,6 +9,17 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteOptions AllowNoSlash
+
+  # Allow AutoSSL / ACME validation without redirect
+  RewriteRule ^\.well-known/acme-challenge/ - [END]
+
+  # Canonical production domain:
+  # HTTP -> HTTPS
+  # www -> non-www
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\.innooryze\.com$ [NC]
+  RewriteRule ^ https://innooryze.com%{REQUEST_URI} [R=301,END]
+
   RewriteRule ^work/maxseal(?:/index\.html|/)?$ /work/industrial-valve-digital-experience [R=301,END]
   RewriteRule ^work/max-seal(?:/index\.html|/)?$ /work/industrial-valve-digital-experience [R=301,END]
   RewriteRule ^contact-us(?:/index\.html|/)?$ /contact [R=301,END]

@@ -23,6 +23,17 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteOptions AllowNoSlash
+
+  # Allow AutoSSL / ACME validation without redirect
+  RewriteRule ^\\.well-known/acme-challenge/ - [END]
+
+  # Canonical production domain:
+  # HTTP -> HTTPS
+  # www -> non-www
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\\.innooryze\\.com$ [NC]
+  RewriteRule ^ https://innooryze.com%{REQUEST_URI} [R=301,END]
+
 ${Object.entries(redirects).map(([from,to])=>`  RewriteRule ^${regex(from.slice(1))}(?:/index\\.html|/)?$ ${to} [R=301,END]`).join('\n')}
   RewriteCond %{THE_REQUEST} "\\s/+index\\.html(?:[?\\s])" [NC]
   RewriteRule ^index\\.html$ / [R=301,END]

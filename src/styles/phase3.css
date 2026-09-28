@@ -157,7 +157,7 @@
 .contact-facts a{font-size:17px;color:#0d4a58;border-bottom:1px solid #4e8a9a;padding-bottom:5px;display:inline-block}
 .contact-facts a:is(:hover,:focus-visible){color:#00707f;border-color:#00707f}
 .contact-facts .contact-email{margin-top:0}
-.contact-page-intro .contact-scope{margin-top:38px}
+.contact-page-details .contact-scope{margin-top:38px}
 /* Footer: compact location and phone inside the existing brand column. */
 .footer-contact{display:block;margin-top:14px;color:#98a493}
 .footer-contact a{color:inherit;border-bottom:1px solid #98a49359}
@@ -471,4 +471,40 @@ h2.form-intro{font-family:inherit;font-weight:400;letter-spacing:normal}
  .contact-success h2{font-size:clamp(32px,9vw,42px)}
  .contact-success .eyebrow{margin-top:28px}
  #contact-success-body>p{font-size:16px}
+}
+
+/* ---- Post-launch pass -------------------------------------------------------------------------------------- */
+/* Film controls use inline SVG icons (no OS emoji substitution). The motion toggle shows the icon for its state. */
+.pause-icon{display:grid;place-items:center;line-height:0;font-size:0}
+.pause-icon svg{display:none;width:13px;height:13px}
+.motion-toggle[data-icon=pause] .icon-pause,.motion-toggle[data-icon=play] .icon-play,.motion-toggle[data-icon=reduced] .icon-dash{display:block}
+.sound-bars{display:inline-flex;align-items:center;line-height:0;letter-spacing:0;transform-origin:center}
+.sound-bars svg{width:14px;height:12px;display:block}
+/* Autoplay refused: the poster stays and a branded Play film control replaces the (meaningless) pause control. */
+.film-play{display:grid;place-items:center;width:37px;height:37px;border-radius:50%;border:1px solid var(--acid);background:var(--acid);color:#0b2328;cursor:pointer;position:relative}
+.film-play[hidden],.autoplay-blocked .film-controls .motion-toggle{display:none}
+.film-play svg{width:14px;height:14px;margin-left:2px}
+.film-play:after{content:"";position:absolute;inset:-4px}
+.film-play:focus-visible{outline:2px solid #fff;outline-offset:4px}
+/* Touch devices and phone layouts: 44px controls, one consistent gap. Desktop pointer layouts are unchanged. */
+@media (max-width:760px),(pointer:coarse){
+ .film-controls{gap:10px}
+ .film-controls .motion-toggle,.film-play{width:44px;height:44px}
+ .sound-toggle{min-height:44px;padding-top:0;padding-bottom:0}
+}
+@media (max-width:400px){.sound-toggle{padding-left:12px;padding-right:12px;gap:8px}}
+/* Agent console mark (replaces U+2733). */
+.agent-symbol{display:inline-grid;place-items:center;width:1em;height:1em;color:#008699;flex-shrink:0}
+.agent-symbol svg{width:100%;height:100%;display:block}
+/* Compact footer: links keep 44px touch rows, so the extra column gap only added empty space. */
+@media(max-width:1000px){.footer-links{gap:0}}
+/* Contact: intro, form and details are placed by grid areas. Two columns keep the approved layout; the stacked
+   layout puts the form directly after the introduction. */
+.contact-page{grid-template-areas:"intro form" "details form";grid-template-rows:auto 1fr;row-gap:0}
+.contact-page-intro{grid-area:intro}
+.contact-form-wrap{grid-area:form;scroll-margin-top:calc(var(--header-h,104px) + 16px)}
+.contact-page-details{grid-area:details;align-self:start}
+@media(max-width:760px){
+ .contact-page{grid-template-areas:"intro" "form" "details";grid-template-rows:auto;row-gap:40px}
+ .contact-page-details .contact-facts{margin-top:0}
 }

@@ -16,7 +16,7 @@ initConsent(analyticsConfig);
 captureAttribution();
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],root=document.documentElement;
 const motionStopped=motion.stopped;
-function reflectMotionControl(){const button=$('.motion-toggle');if(!button)return;const reduced=motion.reduced();button.disabled=reduced;button.setAttribute('aria-pressed',String(motionStopped()));button.setAttribute('aria-label',reduced?'Reduced motion enabled':motionStopped()?'Play motion':'Pause motion');$('.pause-icon',button).textContent=reduced?'—':motionStopped()?'▶':'Ⅱ';}
+function reflectMotionControl(){const button=$('.motion-toggle');if(!button)return;const reduced=motion.reduced();button.disabled=reduced;button.setAttribute('aria-pressed',String(motionStopped()));button.setAttribute('aria-label',reduced?'Reduced motion enabled':motionStopped()?'Play motion':'Pause motion');button.dataset.icon=reduced?'reduced':motionStopped()?'play':'pause';}
 $('.motion-toggle')?.addEventListener('click',()=>motion.setPaused(!motionStopped()));
 initNavigation({motionStopped});
 $$('.back-top').forEach(button=>button.addEventListener('click',()=>scrollTo({top:0,behavior:motionStopped()?'instant':'smooth'})));

@@ -69,7 +69,14 @@ assert.ok(read(path.join(dist,'.htaccess')).includes('ErrorDocument 404 /404.htm
 {const ht=read(path.join(dist,'.htaccess'));const block='<IfModule mod_dir.c>\n  DirectorySlash Off\n</IfModule>';
  assert.equal(ht.split('DirectorySlash Off').length-1,1,'.htaccess must emit DirectorySlash Off exactly once');
  assert.ok(ht.indexOf('ErrorDocument 404 /404.html')<ht.indexOf(block)&&ht.indexOf(block)<ht.indexOf('<IfModule mod_rewrite.c>'),'.htaccess must turn DirectorySlash off after ErrorDocument and before mod_rewrite');
- assert.ok(ht.includes('RewriteOptions AllowNoSlash'),'.htaccess must keep RewriteOptions AllowNoSlash');}
+ assert.ok(ht.includes('RewriteOptions AllowNoSlash'),'.htaccess must keep RewriteOptions AllowNoSlash');
+ // Canonical host (tested live on BigRock): HTTP and www go to https://innooryze.com in one hop, and the
+ // AutoSSL/ACME challenge path is exempted first so certificate renewal is never redirected.
+ const acme='RewriteRule ^\\.well-known/acme-challenge/ - [END]';
+ const canonical='  RewriteCond %{HTTPS} !=on [OR]\n  RewriteCond %{HTTP_HOST} ^www\\.innooryze\\.com$ [NC]\n  RewriteRule ^ https://innooryze.com%{REQUEST_URI} [R=301,END]';
+ assert.equal(ht.split(canonical).length-1,1,'.htaccess must emit the HTTP/www canonical redirect to https://innooryze.com exactly once');
+ assert.ok(ht.includes(acme)&&ht.indexOf(acme)<ht.indexOf(canonical),'.htaccess must exempt the ACME challenge before the canonical redirect');
+ assert.ok(ht.indexOf('RewriteOptions AllowNoSlash')<ht.indexOf(acme)&&ht.indexOf(canonical)<ht.indexOf('RewriteRule ^work/maxseal'),'.htaccess canonical-host rules must sit between RewriteOptions and the route rules');}
 for(const scene of ['global-city','digital-connection','business-collaboration','data-intelligence','human-machine','human-craft'])for(const size of ['','-mobile'])assert.ok(fs.existsSync(localFile(`${homeFilm.base}${scene}${size}.mp4`)));
 assert.ok(fs.existsSync(localFile(homeFilm.audio)));
 assert.equal((read(pageFile('/')).match(/class="editorial-item/g)||[]).length,3);
