@@ -24,7 +24,9 @@ Approved expressions:
 
 ## Facts and boundaries
 
-LeadRyze AI and IMMA are available. Other product concepts remain in development and have no thin standalone SEO routes. Dynalektric has a live website, with client-confirmed figures (20% increase in website visits, 5% net-new RFQs, improved global traffic) and one approved testimonial reproduced verbatim — including the client’s own spelling of "InnoRyze". Qualtura is a live website engagement: experience, design, responsive development across approximately six pages, a Zoho enquiry integration, delivered in approximately one month; no traffic, lead or conversion figures exist. The former Max-Seal engagement is published anonymously as **US Industrial Valve Manufacturer** at /work/industrial-valve-digital-experience and remains **In Progress**; never reintroduce that client’s name, logo, screenshots or development URL. Treffer Technologies is a confirmed CRM/MarTech client; specific platforms, deliverables, results, screenshots and quotes are not approved. The final owner-approved platform taxonomy is recorded below. LeadRyze CRM is a distinct InnooRyze product; no availability, pricing or feature claims have been supplied for it. Do not confuse it with LeadRyze AI. Do not invent metrics, testimonials, staff, offices, certifications, partnerships, client stacks or legal policies. Approved regional positioning: InnooRyze works with businesses across the US, UK, APAC and India (APAC examples: Singapore, Japan, Malaysia). This is service coverage, not office locations; the registered address in Coimbatore is the only address. Concept photos do not depict actual staff or client teams.
+LeadRyze AI and IMMA are available. The navigation label is **Our Products** at /products, with the approved Agent as a Service introduction. Its owner-approved roadmap (21 December 2026, Phase 2 COPY.md) names two planned agents, **SiteRyze** and a **Marketing agent**, both with the status Planned: never describe either as available, priced or in use, and never give either a standalone route or detail page.
+
+Ideas Hub: six stories are live. Three original stories carry the organizational byline (published 2026-09-12). Three Phase 1 V3 stories carry named bylines (Suganth, Kavya R, Karpagavalli), approved by their authors and published on the deployment date, 2026-12-21. Any future story publishes only with authorApproved: true and its actual deployment date. The other 19 stories (17 V3 and two older drafts) live only in the private catalogue outside the repository and must never enter Git, tests or a build. Article quotes, examples and notes are plain paragraphs: no side bars, tinted boxes or callout panels. See docs/CONTENT_GUIDE.md. Dynalektric has a live website, with client-confirmed figures (20% increase in website visits, 5% net-new RFQs, improved global traffic) and one approved testimonial reproduced verbatim — including the client’s own spelling of "InnoRyze". Qualtura is a live website engagement: experience, design, responsive development across approximately six pages, a Zoho enquiry integration, delivered in approximately one month; no traffic, lead or conversion figures exist. The former Max-Seal engagement is published anonymously as **US Industrial Valve Manufacturer** at /work/industrial-valve-digital-experience and remains **In Progress**; never reintroduce that client’s name, logo, screenshots or development URL. Treffer Technologies is a confirmed CRM/MarTech client; specific platforms, deliverables, results, screenshots and quotes are not approved. The final owner-approved platform taxonomy is recorded below. LeadRyze CRM is a distinct InnooRyze product; no availability, pricing or feature claims have been supplied for it. Do not confuse it with LeadRyze AI. Do not invent metrics, testimonials, staff, offices, certifications, partnerships, client stacks or legal policies. Approved regional positioning: InnooRyze works with businesses across the US, UK, APAC and India (APAC examples: Singapore, Japan, Malaysia). This is service coverage, not office locations; the registered address in Coimbatore is the only address. Concept photos do not depict actual staff or client teams.
 
 ## Stack and commands
 
@@ -33,6 +35,7 @@ Vanilla JavaScript ES modules, HTML templates, CSS and a Node static generator; 
 - npm ci — install the lockfile state.
 - npm run build:production — clean dist build pinned to the production domain and indexing.
 - npm run preview — serve built dist locally; rebuild after source changes.
+- npm run preview:release — local, noindex preview of the Ideas Hub with any release candidates published on a provisional date (none at present), built into .preview-release and served on port 4174; never deployed.
 - npm test — consent, legal, contact form and Apps Script backend tests (simulated services).
 - npm run test:contact-browser — Contact form in headless Chrome, all states, ten viewports (needs Chrome).
 - npm run check:production — HTML, SEO, links/assets and portability checks.
@@ -45,7 +48,11 @@ There is no separate linter. Check changed JS with node --check, run build/test/
 
 | Files | Responsibility |
 |---|---|
-| src/site.mjs | Public settings, services, products, work, articles, platforms |
+| src/site.mjs | Public settings, services, products, work, platforms; re-exports published articles |
+| src/content/articles/ | Ideas Hub articles, one module each; index.mjs registry, release states, author-approval gate, homepage and tag-based related selection |
+| src/content/authors.mjs | Approved Ideas Hub bylines (name, job title, LinkedIn), only for authors of articles in this repository |
+| scripts/editorial-check.mjs | Editorial punctuation check over served titles, meta, attributes, visible text, JSON-LD, llms.txt and browser strings |
+| scripts/private-catalogue.mjs; scripts/preview-release.mjs | Leak comparison against the private article catalogue outside the repository; the local release preview |
 | src/pages/home.mjs, inner.mjs | Page composition |
 | src/components/layout.mjs | Shell, navigation, heroes, metadata, breadcrumbs |
 | src/components/journeys.mjs, stage-visuals.mjs | Capability stages and matching media |

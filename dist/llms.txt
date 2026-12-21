@@ -17,39 +17,42 @@ InnooRyze works with businesses across the US, UK, APAC and India, including Sin
 
 ## Products
 
-- [AI Products & Custom SaaS Development](https://innooryze.com/products): LeadRyze AI, LeadRyze CRM, IMMA and the custom SaaS, business applications and AI-enabled products InnooRyze designs and builds for clients.
-- [LeadRyze AI — Intelligent AI Lead Desk](https://innooryze.com/products/leadryze-ai): LeadRyze AI answers buyers, qualifies enquiries, captures leads, helps book meetings and connects with CRM.
-- [IMMA — Marketing Maturity Assessment](https://innooryze.com/products/imma): IMMA is a live marketing maturity assessment from InnooRyze. Get an overall score, maturity level, category-wise results, recommendations and a roadmap.
-- [LeadRyze CRM](https://innooryze.com/products#leadryze-crm): Built by InnooRyze. LeadRyze CRM is an InnooRyze-built CRM designed to help growing businesses organise customer and lead information and support structured sales follow-up. It is a separate product from LeadRyze AI, our AI lead desk.
+- [Our Products: AI Agents & Business Systems](https://innooryze.com/products): Explore LeadRyze AI for sales enquiries, LeadRyze CRM for follow-up and IMMA for marketing assessment. See what’s planned for SiteRyze and marketing teams.
+- [LeadRyze AI: Intelligent AI Lead Desk](https://innooryze.com/products/leadryze-ai): LeadRyze AI answers buyers, qualifies enquiries, captures leads, helps book meetings and connects with CRM.
+- [IMMA: Marketing Maturity Assessment](https://innooryze.com/products/imma): IMMA is a live marketing maturity assessment from InnooRyze. Get an overall score, maturity level, category-wise results, recommendations and a roadmap.
+- [LeadRyze CRM](https://innooryze.com/products#leadryze-crm): Built by InnooRyze. Keep enquiries, customer details and follow-ups in one place. LeadRyze CRM is a separate product. LeadRyze AI is the agent that handles the first conversation.
 
 ## Client work and case studies
 
 - [Client Work & Case Studies](https://innooryze.com/work): Client work and case studies from InnooRyze across customer experience, CRM and MarTech, with clear context and outcomes we can substantiate.
-- [Dynalektric — Industrial Website & RFQ Journey](https://innooryze.com/work/dynalektric): Website strategy, UX, design, development and SEO improvement for an industrial electrical manufacturer, with a product architecture and RFQ enquiry journey.
-- [Qualtura — Website Experience & Zoho Integration](https://innooryze.com/work/qualtura): Website experience, design and responsive development across approximately six pages, with the enquiry journey connected to Zoho.
-- [Treffer Technologies — CRM & MarTech Enablement](https://innooryze.com/work/treffer-technologies): CRM strategy, MarTech strategy and enablement, shaping a connected operating direction for customer engagement.
+- [Dynalektric: Industrial Website & RFQ Journey](https://innooryze.com/work/dynalektric): Website strategy, UX, design, development and SEO improvement for an industrial electrical manufacturer, with a product architecture and RFQ enquiry journey.
+- [Qualtura: Website Experience & Zoho Integration](https://innooryze.com/work/qualtura): Website experience, design and responsive development across approximately six pages, with the enquiry journey connected to Zoho.
+- [Treffer Technologies: CRM & MarTech Enablement](https://innooryze.com/work/treffer-technologies): CRM strategy, MarTech strategy and enablement, shaping a connected operating direction for customer engagement.
 - [US Industrial Valve Digital Experience](https://innooryze.com/work/industrial-valve-digital-experience): A clearer, more credible digital experience for a specialist industrial valve portfolio, built around technical buyers and the applications the products serve.
-- [Building IMMA — Marketing Maturity Assessment](https://innooryze.com/work/imma): How InnooRyze designed and built IMMA, a live marketing maturity assessment, from verified sign-in and structured questions to scores, recommendations and a roadmap.
+- [Building IMMA: Marketing Maturity Assessment](https://innooryze.com/work/imma): How InnooRyze designed and built IMMA, a live marketing maturity assessment, from verified sign-in and structured questions to scores, recommendations and a roadmap.
 
 ## Ideas Hub
 
-- [Ideas Hub — Experience, MarTech, Data & AI](https://innooryze.com/ideas-hub): Perspectives, articles and guides on customer experience, marketing technology, data intelligence and practical AI.
-- [Choosing the right CDP for your growth stage.](https://innooryze.com/ideas-hub/choosing-the-right-cdp-for-your-growth-stage): Start with the decisions and customer experiences you need to improve. Then choose the data foundation to support them.
-- [Why AI needs human-centered strategy.](https://innooryze.com/ideas-hub/why-ai-needs-human-centered-strategy): Useful AI starts with an understanding of people, their context and the work that needs to get done.
-- [3 common mistakes in MarTech implementation.](https://innooryze.com/ideas-hub/3-common-mistakes-in-martech-implementation): The platform is only part of the work. Alignment, data and adoption determine whether the system becomes useful.
+- [Ideas Hub: Experience, MarTech, Data & AI](https://innooryze.com/ideas-hub): Perspectives, articles and guides on customer experience, marketing technology, data intelligence and practical AI.
+- [AI Agents vs Chatbots vs Copilots](https://innooryze.com/ideas-hub/ai-agents-vs-chatbots-vs-copilots): Give three tools the same delivery request. See which can explain a policy, help a colleague or make an authorised change.
+- [Website to CRM Lead Capture](https://innooryze.com/ideas-hub/website-to-crm-lead-capture): Trace an enquiry from a website receipt to a salesperson’s first useful reply. Separate missing records from unassigned and overdue requests.
+- [Composable CDP vs Traditional CDP](https://innooryze.com/ideas-hub/composable-cdp-vs-traditional-cdp): Follow a service complaint through two customer data platforms to see who can stop a badly timed email and what each approach costs.
+- [How to Choose the Right CDP for Your Growth Stage](https://innooryze.com/ideas-hub/choosing-the-right-cdp-for-your-growth-stage): How to choose a customer data platform: start from use cases, check data and identity readiness, team capability and maturity, then evaluate vendors.
+- [Why AI Strategy Needs Human Context and Control](https://innooryze.com/ideas-hub/why-ai-needs-human-centered-strategy): Why AI strategy still needs human context, judgment and control: defining the work, knowledge, action boundaries, risk and evaluation before choosing tools.
+- [3 Common MarTech Implementation Mistakes to Avoid](https://innooryze.com/ideas-hub/3-common-mistakes-in-martech-implementation): Why MarTech implementations fail: three common mistakes, the symptoms they cause, their business impact and how to correct them through ownership and adoption.
 
 ## Platforms
 
-- [Platform Expertise](https://innooryze.com/platforms): Platform-agnostic consulting and implementation across customer experience, MarTech and data ecosystems.
-- [Salesforce — Platform Expertise](https://innooryze.com/platforms/salesforce): Connect Salesforce with the experience, technology and intelligence behind your growth system.
-- [Adobe — Platform Expertise](https://innooryze.com/platforms/adobe): Connect Adobe with the experience, technology and intelligence behind your growth system.
-- [Braze — Platform Expertise](https://innooryze.com/platforms/braze): Connect Braze with the experience, technology and intelligence behind your growth system.
-- [Segment — Platform Expertise](https://innooryze.com/platforms/segment): Connect Segment with the experience, technology and intelligence behind your growth system.
+- [Platform Expertise](https://innooryze.com/platforms): Platform-agnostic consulting and implementation across CRM, marketing automation, customer data, digital experience and analytics, including our LeadRyze CRM.
+- [Salesforce Platform Expertise](https://innooryze.com/platforms/salesforce): Salesforce CRM consulting that starts with the handoff between marketing, sales and service: record ownership, connected systems and everyday team adoption.
+- [Adobe Platform Expertise](https://innooryze.com/platforms/adobe): Adobe digital experience and marketing work that starts with a real customer journey, clear publishing responsibilities and a well-scoped first release.
+- [Braze Platform Expertise](https://innooryze.com/platforms/braze): Braze customer engagement built around one lifecycle moment: audience, events, consent and timing, with a review rhythm that improves journeys after launch.
+- [Segment Platform Expertise](https://innooryze.com/platforms/segment): Segment customer data work that starts with the use case: consistent event definitions, deliberate identity and consent decisions, and a tested activation path.
 
 ## Company
 
 - [Growth Systems, MarTech & AI Consulting](https://innooryze.com/): InnooRyze connects customer experience, MarTech, CRM and customer data with practical AI agents to build growth systems that perform.
-- [About InnooRyze — Growth Systems, MarTech & AI](https://innooryze.com/about): InnooRyze is a Growth Systems, MarTech and AI consulting and product company working with businesses across the US, UK, APAC and India.
-- [Contact InnooRyze — Start a Conversation](https://innooryze.com/contact): Talk with InnooRyze about customer experience, MarTech and CRM, customer data, AI agents and automation, LeadRyze AI or IMMA.
+- [About InnooRyze: Growth Systems, MarTech & AI](https://innooryze.com/about): InnooRyze is a Growth Systems, MarTech and AI consulting and product company working with businesses across the US, UK, APAC and India.
+- [Contact InnooRyze: Start a Conversation](https://innooryze.com/contact): Talk with InnooRyze about customer experience, MarTech and CRM, customer data, AI agents and automation, LeadRyze AI or IMMA.
 - [Privacy Policy](https://innooryze.com/privacy-policy): How InnooRyze collects, uses, stores and safeguards personal data across our website, enquiry forms and the IMMA assessment.
 - [Terms & Conditions](https://innooryze.com/terms-and-conditions): The terms governing use of the InnooRyze website, advisory content and the InnooRyze Marketing Maturity Assessment.

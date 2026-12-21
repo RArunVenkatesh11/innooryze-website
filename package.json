@@ -12,7 +12,8 @@
     "preview": "node scripts/serve.mjs",
     "check:production": "node scripts/validate.mjs --production",
     "sync:vercel": "node scripts/sync-vercel.mjs",
-    "test:contact-browser": "node tests/browser/contact-form.browser.mjs"
+    "test:contact-browser": "node tests/browser/contact-form.browser.mjs",
+    "preview:release": "node scripts/preview-release.mjs"
   },
   "engines": {
     "node": ">=20"

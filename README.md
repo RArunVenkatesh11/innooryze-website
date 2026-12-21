@@ -16,6 +16,8 @@ npm run check:production
 
 For development, run `npm run build` and then `npm run dev`. The dev command serves the generated files just like preview; it is not a hot-reload/compiler server. After each source edit, rerun the build and refresh the browser. `npm run build:production` is the final domain-pinned release command, and `npm run preview` serves that production output.
 
+`npm run preview:release` shows the site as it will look once any Ideas Hub release candidates are published (there are none at present; all six stories are public): it builds into `.preview-release` (ignored by Git, always noindex, never deployed), validates it and serves it at http://127.0.0.1:4174. It never touches `dist`. See docs/CONTENT_GUIDE.md for releasing an article after author approval.
+
 Open the extracted source folder in VS Code and start Claude Code at the project root. Read [CLAUDE.md](CLAUDE.md) before requesting or making major changes; it defines the preserved design, terminology, routes and content boundaries. Hosting instructions are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 The server prints its local URL, normally http://127.0.0.1:4173. Rebuild after edits. `node scripts/validate.mjs --http` additionally checks every served route, the 404 response and byte-range media delivery.
@@ -75,7 +77,8 @@ Real submissions happen only on innooryze.com and www.innooryze.com (plus, tempo
 
 ## Content and components
 
-- `src/site.mjs`: services, products, work, articles, platforms and public configuration.
+- `src/site.mjs`: services, products, work, platforms and public configuration.
+- `src/content/articles/`: Ideas Hub articles (six published; any future release candidates) and their registry; `src/content/authors.mjs` holds approved bylines. Unreleased drafts live in the private catalogue outside the repository (docs/CONTENT_GUIDE.md).
 - `src/media.mjs`: logical editorial roles; `src/config/siteAssets.mjs` maps each page/section to its independent physical images.
 - `src/content/platform-catalog.mjs`: approved five-category taxonomy, local logos and five-brand homepage teaser.
 - `src/pages/`: homepage and internal page templates.
@@ -85,7 +88,7 @@ Real submissions happen only on innooryze.com and www.innooryze.com (plus, tempo
 - `public/`: original brand assets, locally licensed media/fonts and browser interactions.
 - `scripts/build.mjs`: static generation, route manifest, metadata, sitemap, robots and headers.
 
-Add approved content to the collections to extend the site. Existing case routes are reusable and omit fields that have not been substantiated. LeadRyze AI and IMMA are available; the three roadmap products stay In development. The anonymised US Industrial Valve Manufacturer case stays In Progress. Treffer Technologies has no fabricated screenshot, result or quote. Leadership names/portraits and legal policy content still require approved material.
+Add approved content to the collections to extend the site. Existing case routes are reusable and omit fields that have not been substantiated. LeadRyze AI and IMMA are available; SiteRyze and the Marketing agent are on the roadmap as Planned, with no routes. The anonymised US Industrial Valve Manufacturer case stays In Progress. Treffer Technologies has no fabricated screenshot, result or quote. Leadership names/portraits and legal policy content still require approved material.
 
 ## Replacing a visual
 

@@ -13,7 +13,7 @@ All paths below are relative to the source root. Production mirrors public/ into
 | images/experience; images/martech; images/data; images/ai-agents | Independent heroes and every changing journey-stage image |
 | images/products | Product overview and separate LeadRyze AI/IMMA detail imagery |
 | images/work | Work listing and separate client/project case folders |
-| images/ideas-hub | Listing hero/cards and separate article folders/related-card imagery |
+| images/ideas-hub | Listing hero; one folder per article holding that article's own image pair (article-hero.webp + -800), used by its page and every card linking to it. A release candidate's folder is prepared in public/ but withheld from dist until the article is published |
 | images/about | About hero and human-connection visual |
 | images/platforms | Directory and existing platform detail heroes |
 | images/contact; images/credits; images/system | Independently owned social fallback images |
@@ -46,7 +46,8 @@ Homepage film paths live in the same configuration and become `dist/media-config
 | Page-owned Dynalektric visuals under assets/images/home and assets/images/work | Actual website and selected frame from Dynalektric_Hero.mp4 | Owner-supplied portfolio context; actual project material, no invented result |
 | Page-owned anonymous industrial visuals under assets/images/work/industrial-valve | Approved anonymous industrial valve photography and digital-experience concept | In Progress; replace/update after approved final launch |
 | Treffer project visual | Page-owned Treffer photographs; optical-patterns provenance | Conceptual licensed image; no approved client screenshot/logo supplied |
-| public/assets/images/ideas-hub/ideas-hub-hero.jpg | Maximus Beaumont, Unsplash photo 6lGG-GCm1Z4 | Illustrative light installation; used for Ideas hero |
+| public/assets/images/ideas-hub/ideas-hub-hero.jpg | Maximus Beaumont, Unsplash photo 6lGG-GCm1Z4 | Illustrative light installation; Ideas Hub social image and master for the hero WebP |
+| public/assets/images/ideas-hub/ideas-hub-hero.webp | Same photograph, re-encoded 21 December 2026 from ideas-hub-hero.jpg (same 1800×1013 pixels and crop, WebP quality 0.82, 131,968 bytes against 275,481) | Ideas Hub hero |
 | public/assets/audio/progress-pulse.mp3 | Owner-approved replacement audio (26 September 2026); MP3, 106 seconds, about 256 kbps, 3.39 MB, looped | Source/licence confirmation required before final production launch; see licenses/original-score.txt |
 | Previous progress-pulse.mp3 | Original code-composed Progress Pulse, 128 BPM / 30-second loop | Retired; git history only; regenerable with scripts/compose-score.py |
 | Earlier progress-score.mp3 | Original 96 BPM score | Historical only; excluded from this release |
@@ -117,3 +118,17 @@ Treffer remains conceptual until approved client media is supplied. The anonymis
 Legacy root/editorial photos, numbered fonts, old logo copies, unused Singapore prototype media and the earlier score were preserved in working history outside the project export. Current files use the organized directories above; no route depends on the old physical paths. Caches, research contact sheets, original downloads, local tools and hosting-account metadata are outside the release.
 
 Before introducing a replacement: record origin, creator, license/owner permission, intended use and descriptive alt text; optimize desktop/mobile variants; preserve subjects respectfully; verify actual crops and loading; update this register and the relevant source mapping.
+
+## Ideas Hub card images
+
+Every Ideas Hub card (homepage, Ideas Hub library and related articles) uses its article's own hero, images/ideas-hub/articles/<folder>/article-hero(.webp, -800.webp). The earlier per-placement copies of the three original articles' heroes (home/home-ideas-*, ideas-hub/ideas-hub-ideas-* and the cross-copies under each article folder, 24 files in all) were byte-identical duplicates. They were removed in December 2026 and nothing references them. Replacing an article hero therefore updates its cards too. The card labels sit on a subtle top scrim, so a replacement image does not need a dark top edge.
+
+## Ideas Hub article illustrations (Phase 1 V3 stories, published 21 December 2026)
+
+Supplied with the Phase 1 V3 handoff as generated editorial illustrations (credit: Generated editorial illustration; source: OpenAI image generation). Conceptual images: they do not depict real people, products, staff or client work. Each is the article's own pair at 1600x1067 and 800x534 WebP, copied byte for byte from the handoff, and was withheld from every build until its article was published (21 December 2026); all three now ship. The provenance is also stored in each article's imageCredit and listed on /credits once the article is public. They are recorded in public/assets/licenses/image-ownership.json now; the build drops the entries of any held article from the shipped copy, so they appear in dist only once the article is published.
+
+| Article | Files | Alt text | Why it fits |
+| --- | --- | --- | --- |
+| composable-cdp-vs-traditional-cdp | images/ideas-hub/articles/composable-cdp-vs-traditional-cdp/article-hero(.webp, -800.webp) | Overlapping blades of a camera aperture reflect teal and amber. | Individual parts create a single opening. |
+| website-to-crm-lead-capture | images/ideas-hub/articles/website-to-crm-lead-capture/article-hero(.webp, -800.webp) | An orange envelope slips between two pale stone slabs. | A lost enquiry made physical. |
+| ai-agents-vs-chatbots-vs-copilots | images/ideas-hub/articles/ai-agents-vs-chatbots-vs-copilots/article-hero(.webp, -800.webp) | A blue photogram shows an ear trumpet, a pen and open scissors. | Listening, drafting and acting have different consequences. |

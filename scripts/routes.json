@@ -25,15 +25,15 @@
   },
   {
     "path": "/products",
-    "title": "AI Products & Custom SaaS Development | InnooRyze"
+    "title": "Our Products: AI Agents & Business Systems | InnooRyze"
   },
   {
     "path": "/products/leadryze-ai",
-    "title": "LeadRyze AI — Intelligent AI Lead Desk | InnooRyze"
+    "title": "LeadRyze AI: Intelligent AI Lead Desk | InnooRyze"
   },
   {
     "path": "/products/imma",
-    "title": "IMMA — Marketing Maturity Assessment | InnooRyze"
+    "title": "IMMA: Marketing Maturity Assessment | InnooRyze"
   },
   {
     "path": "/work",
@@ -41,15 +41,15 @@
   },
   {
     "path": "/work/dynalektric",
-    "title": "Dynalektric — Industrial Website & RFQ Journey | InnooRyze"
+    "title": "Dynalektric: Industrial Website & RFQ Journey | InnooRyze"
   },
   {
     "path": "/work/qualtura",
-    "title": "Qualtura — Website Experience & Zoho Integration | InnooRyze"
+    "title": "Qualtura: Website Experience & Zoho Integration | InnooRyze"
   },
   {
     "path": "/work/treffer-technologies",
-    "title": "Treffer Technologies — CRM & MarTech Enablement | InnooRyze"
+    "title": "Treffer Technologies: CRM & MarTech Enablement | InnooRyze"
   },
   {
     "path": "/work/industrial-valve-digital-experience",
@@ -57,31 +57,43 @@
   },
   {
     "path": "/work/imma",
-    "title": "Building IMMA — Marketing Maturity Assessment | InnooRyze"
+    "title": "Building IMMA: Marketing Maturity Assessment | InnooRyze"
   },
   {
     "path": "/ideas-hub",
-    "title": "Ideas Hub — Experience, MarTech, Data & AI | InnooRyze"
+    "title": "Ideas Hub: Experience, MarTech, Data & AI | InnooRyze"
+  },
+  {
+    "path": "/ideas-hub/ai-agents-vs-chatbots-vs-copilots",
+    "title": "AI Agents vs Chatbots vs Copilots | InnooRyze"
+  },
+  {
+    "path": "/ideas-hub/website-to-crm-lead-capture",
+    "title": "Website to CRM Lead Capture | InnooRyze"
+  },
+  {
+    "path": "/ideas-hub/composable-cdp-vs-traditional-cdp",
+    "title": "Composable CDP vs Traditional CDP | InnooRyze"
   },
   {
     "path": "/ideas-hub/choosing-the-right-cdp-for-your-growth-stage",
-    "title": "Choosing the right CDP for your growth stage. | InnooRyze"
+    "title": "How to Choose the Right CDP for Your Growth Stage | InnooRyze"
   },
   {
     "path": "/ideas-hub/why-ai-needs-human-centered-strategy",
-    "title": "Why AI needs human-centered strategy. | InnooRyze"
+    "title": "Why AI Strategy Needs Human Context and Control | InnooRyze"
   },
   {
     "path": "/ideas-hub/3-common-mistakes-in-martech-implementation",
-    "title": "3 common mistakes in MarTech implementation. | InnooRyze"
+    "title": "3 Common MarTech Implementation Mistakes to Avoid | InnooRyze"
   },
   {
     "path": "/about",
-    "title": "About InnooRyze — Growth Systems, MarTech & AI | InnooRyze"
+    "title": "About InnooRyze: Growth Systems, MarTech & AI | InnooRyze"
   },
   {
     "path": "/contact",
-    "title": "Contact InnooRyze — Start a Conversation | InnooRyze"
+    "title": "Contact InnooRyze: Start a Conversation | InnooRyze"
   },
   {
     "path": "/platforms",
@@ -89,19 +101,19 @@
   },
   {
     "path": "/platforms/salesforce",
-    "title": "Salesforce — Platform Expertise | InnooRyze"
+    "title": "Salesforce Platform Expertise | InnooRyze"
   },
   {
     "path": "/platforms/adobe",
-    "title": "Adobe — Platform Expertise | InnooRyze"
+    "title": "Adobe Platform Expertise | InnooRyze"
   },
   {
     "path": "/platforms/braze",
-    "title": "Braze — Platform Expertise | InnooRyze"
+    "title": "Braze Platform Expertise | InnooRyze"
   },
   {
     "path": "/platforms/segment",
-    "title": "Segment — Platform Expertise | InnooRyze"
+    "title": "Segment Platform Expertise | InnooRyze"
   },
   {
     "path": "/credits",

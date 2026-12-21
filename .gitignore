@@ -6,3 +6,6 @@ node_modules/
 .sites-runtime/
 __pycache__/
 *.py[cod]
+# Local article release preview (npm run preview:release): provisional dates, never deployed
+.preview-release/
+.preview-release-routes.json

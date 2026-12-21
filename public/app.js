@@ -41,7 +41,7 @@ if(story){
  stories.push(createPinnedStory(story,{stage:'.story-stage',panel:'.story-scene',button:'[data-story]',progress:'.story-progress>span',count:'.story-index',top:'.story-heading',bottom:'.story-progress',controls:'.story-switches',activeClass:'active',stackedClass:'story-continuous',flowClass:'story-flow',onUpdate:({mode,progress})=>{
   const pinned=mode==='pinned';
   story.style.setProperty('--intelligence',pinned?Math.max(0,Math.min(1,(progress-1/3)*3)):1);
-  lines.forEach((line,i)=>{const emphasis=pinned?Math.max(.45,Math.min(1,(progress*3-.05-i*.15)*3)):1;line.style.opacity=emphasis;line.style.transform=pinned?`translateX(calc(${((1-emphasis)*25).toFixed(1)}px * var(--motion-distance,1)))`:'none';});
+  lines.forEach((line,i)=>{const emphasis=pinned?Math.max(.45,Math.min(1,(progress*3-.05-i*.15)*3)):1;line.style.setProperty("--emphasis",emphasis.toFixed(3));line.style.transform=pinned?`translateX(calc(${((1-emphasis)*25).toFixed(1)}px * var(--motion-distance,1)))`:'none';});
   updateWords({mode,progress});
  }}));
 }

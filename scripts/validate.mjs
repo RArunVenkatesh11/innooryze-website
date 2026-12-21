@@ -10,11 +10,16 @@ import {excludedPaths,distExclusions} from '../src/config/distExclusions.mjs';
 import {vercelJson} from './vercel-config.mjs';
 import {validateStructuredData} from './validate-schema.mjs';
 import {site} from '../src/site.mjs';
+import {articles,allArticles,draftSlugs,categoryFilters} from '../src/content/articles/index.mjs';
+import {loadPrivateCatalogue,fileHash} from './private-catalogue.mjs';
+import {checkHtml,checkText,checkScript} from './editorial-check.mjs';
 import {contact,contactCsp} from '../src/config/contact.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-const dist=path.join(root,'dist'), origin='https://innooryze.com';
-const routes=JSON.parse(fs.readFileSync(path.join(root,'scripts/routes.json'),'utf8'));
+const outName=process.env.SITE_OUT||'dist';if(!['dist','.preview-release'].includes(outName))throw Error('SITE_OUT must be dist or .preview-release');
+const dist=path.join(root,outName), origin='https://innooryze.com';
+const routes=JSON.parse(fs.readFileSync(path.join(root,outName==='dist'?'scripts/routes.json':'.preview-release-routes.json'),'utf8'));
 const titles=new Set(),descriptions=new Set(),production=process.argv.includes('--production');
+if(outName!=='dist'&&production)throw Error('--production validates dist only');
 const pageFile=route=>path.join(dist,route==='/'?'index.html':route.slice(1)+'/index.html');
 const localFile=url=>{const clean=decodeURIComponent(url.split(/[?#]/)[0]);return path.extname(clean)?path.join(dist,clean.slice(1)):pageFile(clean);};
 const read=file=>fs.readFileSync(file,'utf8');
@@ -54,7 +59,8 @@ for(const f of files.filter(f=>/\.(html|css|js|json|xml|txt|md)$/.test(f)||['.ht
  if(f.endsWith('.css'))for(const m of text.matchAll(/url\(['"]?(\/assets\/[^)'" ]+)/g))assert.ok(fs.existsSync(localFile(m[1])),'Missing CSS asset '+m[1]);
  if(f.endsWith('.js'))for(const m of text.matchAll(/(?:from\s*|import\s*)['"](\.\.?\/[^'"]+)['"]/g))assert.ok(fs.existsSync(path.resolve(dist,path.dirname(f),m[1])),'Missing JS import '+m[1]);
 }
-assert.equal(routes.length,27+policies.length);
+// 24 fixed routes, the legal pages and one route per public article (3 legacy stories plus any released ones).
+assert.equal(routes.length,24+policies.length+articles.length);
 const sitemap=read(path.join(dist,'sitemap.xml'));
 const urls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
 assert.equal(urls.length,routes.length-1);assert.equal(urls.length,new Set(urls).size);
@@ -79,7 +85,7 @@ assert.ok(read(path.join(dist,'.htaccess')).includes('ErrorDocument 404 /404.htm
  assert.ok(ht.indexOf('RewriteOptions AllowNoSlash')<ht.indexOf(acme)&&ht.indexOf(canonical)<ht.indexOf('RewriteRule ^work/maxseal'),'.htaccess canonical-host rules must sit between RewriteOptions and the route rules');}
 for(const scene of ['global-city','digital-connection','business-collaboration','data-intelligence','human-machine','human-craft'])for(const size of ['','-mobile'])assert.ok(fs.existsSync(localFile(`${homeFilm.base}${scene}${size}.mp4`)));
 assert.ok(fs.existsSync(localFile(homeFilm.audio)));
-assert.equal((read(pageFile('/')).match(/class="editorial-item/g)||[]).length,3);
+assert.equal((read(pageFile('/')).match(/class="editorial-item/g)||[]).length,Math.min(3,articles.length));
 const owned=new Map(),sectionOwners=new Map();for(const [route,scope] of Object.entries(siteAssets)){
  for(const slot of scope.images)for(const image of [slot.src,...(slot.srcset?slot.srcset.split(',').map(s=>s.trim().split(' ')[0]):[])]){
   assert.ok(fs.existsSync(localFile(image)),'Missing owned image '+image);
@@ -203,7 +209,77 @@ for(const {path:p} of distExclusions)assert.ok(!fs.existsSync(localFile(p)),'Exc
  }
 }
 
+// --- Ideas Hub: published articles only; drafts leave no trace in anything served -----------------------
+{
+ const published=articles.map(a=>a.slug),sitemapXml=read(path.join(dist,'sitemap.xml'));
+ const cards=html=>[...html.matchAll(/class="editorial-item[^"]*"><a href="\/ideas-hub\/([^"]+)"/g)].map(m=>m[1]);
+ assert.deepEqual(routes.filter(r=>r.path.startsWith('/ideas-hub/')).map(r=>r.path.slice(11)),published,'article routes must be exactly the published articles, newest first');
+ // lastmod is each article's own updated date (the Article dateModified); no other URL claims one.
+ for(const a of articles)assert.ok(sitemapXml.includes(`<loc>${origin}/ideas-hub/${a.slug}</loc><lastmod>${a.updated}</lastmod>`),'sitemap lastmod must be the article updated date: '+a.slug);
+ assert.equal((sitemapXml.match(/<lastmod>/g)||[]).length,articles.length,'only articles carry lastmod');
+ assert.deepEqual(cards(read(pageFile('/'))),published.slice(0,3),'homepage shows the newest three published articles');
+ assert.deepEqual(cards(read(pageFile('/ideas-hub'))),published,'Ideas Hub lists every published article, newest first');
+ // Filters are derived from published categories: "All" first, no duplicates, none without a published article,
+ // and every card's data-category is its article's own category.
+ {const hub=read(pageFile('/ideas-hub')),unesc=s=>s.replace(/&amp;/g,'&');
+  const filters=[...hub.matchAll(/<button data-filter="([^"]+)"/g)].map(m=>unesc(m[1]));
+  assert.deepEqual(filters,categoryFilters(),'Ideas Hub filters must be derived from published article categories');
+  assert.equal(new Set(filters).size,filters.length,'duplicate Ideas Hub filter');
+  const cardCats=[...hub.matchAll(/<div data-category="([^"]+)"><article class="editorial-item[^"]*"><a href="\/ideas-hub\/([^"]+)"/g)].map(m=>[m[2],unesc(m[1])]);
+  assert.deepEqual(cardCats,articles.map(a=>[a.slug,a.category]),'each Ideas Hub card must carry its article category');}
+ for(const a of articles){const related=cards(read(pageFile('/ideas-hub/'+a.slug)));assert.ok(related.length<=3&&!related.includes(a.slug)&&related.every(s=>published.includes(s)),'related articles for '+a.slug);}
+ // An article owns one image pair. It may appear on its own page, or inside a card that links to that article.
+ const owners=new Map();for(const a of articles)for(const src of [a.image.src,a.image.src.replace(/\.webp$/,'-800.webp')]){assert.ok(fs.existsSync(localFile(src)),'missing article image '+src);owners.set(src,a.slug);}
+ for(const scope of Object.values(siteAssets))for(const slot of scope.images)assert.ok(!owners.has(slot.src),'article image reused as a page-owned slot '+slot.src);
+ const served=[];const walk=dir=>{for(const e of fs.readdirSync(dir,{withFileTypes:true})){const full=path.join(dir,e.name);if(e.isDirectory())walk(full);else if(/\.(html|xml|txt|js|css|json)$|^(_headers|_redirects|\.htaccess)$/.test(e.name))served.push(full);}};walk(dist);
+ for(const file of served.filter(f=>f.endsWith('.html'))){
+  const html=read(file),own=path.relative(dist,file).split(path.sep).join('/').replace(/^ideas-hub\/(.+)\/index\.html$/,'$1');
+  for(const m of html.matchAll(/(?:src|srcset)="([^"]*\/assets\/images\/ideas-hub\/articles\/[^"]*)"/g))for(const src of m[1].split(',').map(s=>s.trim().split(' ')[0])){
+   const owner=owners.get(src);assert.ok(owner,'unregistered article image '+src);
+   assert.ok(own===owner||html.slice(Math.max(0,m.index-400),m.index).includes(`<a href="/ideas-hub/${owner}">`),'article image outside its own page or card: '+src+' in '+file);
+  }
+ }
+ // Drafts: no page, no image folder, and no URL in any served file (pages, sitemap, llms.txt, scripts, routing).
+ for(const slug of draftSlugs)assert.ok(!fs.existsSync(path.join(dist,'ideas-hub',slug)),'draft rendered: '+slug);
+ const draftFolders=allArticles.filter(a=>draftSlugs.includes(a.slug)).map(a=>a.image.src.replace(/[^/]+$/,''));
+ for(const folder of draftFolders)assert.ok(!fs.existsSync(path.join(dist,folder.slice(1))),'draft image folder shipped: '+folder);
+ for(const file of served){const text=read(file);assert.ok(!/\[\[[a-z0-9-]+\|/.test(text),'unresolved [[article|anchor]] reference in '+path.relative(dist,file));for(const slug of draftSlugs)assert.ok(!text.includes('/ideas-hub/'+slug),'draft article URL in '+path.relative(dist,file)+': '+slug);for(const folder of draftFolders)assert.ok(!text.includes(folder),'draft image path in '+path.relative(dist,file));}
+ // Held release candidates: no title, social metadata or Article schema anywhere either.
+ for(const a of allArticles.filter(x=>draftSlugs.includes(x.slug)))for(const file of served)assert.ok(!read(file).includes(a.title),'unreleased article title in '+path.relative(dist,file)+': '+a.slug);
+ // Named bylines: each public article with an author shows it at the top and closes with it.
+ for(const a of articles.filter(x=>x.author)){const html=read(pageFile('/ideas-hub/'+a.slug));assert.ok(html.includes('By <a href="#author-bio">'+a.author.name+'</a>')&&html.includes('id="author-bio"')&&html.includes('href="'+a.author.linkedin+'"'),'byline for '+a.slug);}
+ console.log(`Ideas Hub: ${articles.length} public articles (homepage ${Math.min(3,articles.length)}, related ≤3, lastmod from article dates); ${draftSlugs.length} held release candidate(s) absent from all ${served.length} served text files.`);
+ // The private catalogue (outside the repository): no slug, title or image of an unreleased story in any served file.
+ const catalogue=loadPrivateCatalogue();
+ if(!catalogue)console.log('Private catalogue not present on this machine: private-article leak comparison skipped.');
+ else{
+  const texts=served.map(file=>[path.relative(dist,file),read(file)]);
+  const encoded=t=>t.replace(/&/g,'&amp;');
+  for(const entry of catalogue)for(const [rel,text] of texts){
+   assert.ok(!text.includes(entry.slug),'private article slug in '+rel+': '+entry.slug);
+   for(const t of entry.titles)assert.ok(!text.includes(t)&&!text.includes(encoded(t)),'private article title in '+rel+': '+entry.slug);
+  }
+  const privateHashes=new Set(catalogue.flatMap(e=>e.hashes));
+  const images=fs.readdirSync(dist,{recursive:true}).filter(f=>/\.(webp|png|jpe?g|avif|gif)$/i.test(f));
+  for(const img of images)assert.ok(!privateHashes.has(fileHash(path.join(dist,img))),'private article image shipped: '+img);
+  console.log(`Private catalogue: ${catalogue.length} unreleased stories; none of their slugs, titles or ${privateHashes.size} image files appear in ${served.length} served files or ${images.length} images.`);
+ }
+}
+
 {const r=validateStructuredData({routes,read,pageFile,origin,production,site});console.log(`Structured data: ${r.pages} pages, ${r.ids} @id nodes, references resolved, claims supported by visible content.`);}
+// --- Editorial punctuation (Phase 3): no em dash, sentence en dash, horizontal bar or repeated hyphens in any
+// human-readable text of what is served: titles, meta and social text, alt/aria/title attributes, visible copy,
+// JSON-LD prose, llms.txt and browser-module strings. Code, URLs and CSS custom properties are not inspected.
+{
+ const issues=[];
+ for(const f of files){const full=path.join(dist,f),rel='/'+f.split(path.sep).join('/');
+  if(f.endsWith('.html'))issues.push(...checkHtml(read(full),rel));
+  else if(f.endsWith('llms.txt'))issues.push(...checkText(read(full),rel));
+  else if(f.endsWith('.js'))issues.push(...checkScript(read(full),rel));}
+ assert.deepEqual(issues,[],'Editorial punctuation:\n'+issues.map(i=>`${i.where} [${i.field}] ${i.type}: ${i.context}`).join('\n'));
+ console.log(`Editorial punctuation: ${files.filter(f=>/\.(html|js)$|llms\.txt$/.test(f)).length} served documents, no em dashes, sentence en dashes or repeated hyphens in readable text.`);
+}
+
 if(process.argv.includes('--http')){
  const base=process.env.QA_ORIGIN||'http://127.0.0.1:4173';
  for(const route of routes)for(const suffix of ['',...(route.path==='/'?[]:['/','/index.html'])]){const response=await fetch(base+route.path+suffix);assert.equal(response.status,200,route.path+suffix);assert.ok((await response.text()).includes(route.title));}

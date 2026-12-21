@@ -14,7 +14,7 @@ This is the real production SEO foundation for **https://innooryze.com**, not a 
 | /growth-systems/martech-consulting-enablement | Evaluate technology consulting and implementation | MarTech Consulting & Enablement; assessment, CRM, architecture, migration, integration and adoption |
 | /growth-systems/data-intelligence-activation | Evaluate data foundations and practical activation | Data Intelligence & Activation; CDP, identity, segmentation, analytics and measurement |
 | /ai-agents | Understand practical and custom agent development | AI Agents & Automation; knowledge, workflows, systems, human review and useful outcomes |
-| /products | Discover available products and clearly distinguished development concepts | InnooRyze products; LeadRyze AI, LeadRyze CRM, IMMA and the approved roadmap |
+| /products | Our Products: give AI a job to do (Agent as a Service); available products and clearly distinguished development concepts | Our Products; LeadRyze AI, LeadRyze CRM, IMMA and the planned SiteRyze and Marketing agent (Planned, no routes) |
 | /products/leadryze-ai | Evaluate the available AI lead desk | Enquiry answers, qualification, capture and CRM/sales handoff |
 | /products/imma | Understand the available assessment and enter its live experience | Intelligent Marketing Maturity Assessment; technology, data, journey and capability gaps |
 | /platforms | Review the approved categorized ecosystem | CRM, Marketing Automation, CDP, CMS and Analytics/BI; LeadRyze CRM first |
@@ -24,14 +24,19 @@ This is the real production SEO foundation for **https://innooryze.com**, not a 
 | /work/treffer-technologies | Understand the confirmed engagement without unsupported detail | CRM/MarTech enablement; no invented client stack or outcomes |
 | /work/industrial-valve-digital-experience | Review an anonymised in-progress industrial digital experience | Website experience; explicit In Progress status |
 | /work/imma | Understand the owned product example | Marketing maturity assessment and actual product interface |
-| /ideas-hub | Discover relevant original perspectives | Experience, MarTech, data and practical AI; visible filters and descriptive article links |
+| /ideas-hub | Discover relevant original perspectives | Experience, MarTech, data and practical AI; filters derived from published article categories; every published article linked in static HTML; no indexable filter URLs |
 | /ideas-hub/choosing-the-right-cdp-for-your-growth-stage | Answer how to approach a CDP choice | Business decisions, use cases and the appropriate customer-data foundation |
 | /ideas-hub/why-ai-needs-human-centered-strategy | Explain a useful starting point for AI | People, context, workflows and human oversight |
 | /ideas-hub/3-common-mistakes-in-martech-implementation | Help readers avoid implementation mistakes | Journey alignment, data/integration and adoption |
+| /ideas-hub/composable-cdp-vs-traditional-cdp | Compare a composable (warehouse-based) CDP with an integrated CDP before a trial | Composable vs traditional CDP; data warehouse, audience activation, campaign suppression |
+| /ideas-hub/website-to-crm-lead-capture | Trace website enquiries that never reach a useful CRM follow-up | Website to CRM lead capture; assignment, sales handoff, enquiry reference, duplicate prevention |
+| /ideas-hub/ai-agents-vs-chatbots-vs-copilots | Decide whether a workflow needs a chatbot, a copilot or an AI agent | AI agents vs chatbots vs copilots; human oversight, authorised changes |
 | /about | Understand the company approach | Strategy through delivery, two pillars and product-building mindset |
 | /contact | Begin a relevant enquiry | Growth Systems, AI agents, products and partnerships; honest delivery state |
 
 These topics guide useful prose, not repetitive keyword insertion. The full route inventory and canonical aliases remain in SITE_ARCHITECTURE.md and scripts/routes.json.
+
+Platform meta descriptions (December 2026): each platform detail page has its own `metaDescription` in `src/site.mjs` (platforms), written from that page's visible approach (Salesforce: the marketing, sales and service handoff; Adobe: journey, publishing responsibilities and a scoped first release; Braze: one lifecycle moment, signals, consent and a review rhythm; Segment: event definitions, identity and consent, activation). The /platforms description names the five approved categories and LeadRyze CRM. No certification, partnership or client-stack claim; Open Graph, Twitter, JSON-LD and llms.txt reuse the same text.
 
 ## Phase 3B semantic refinement
 
@@ -74,7 +79,7 @@ Every page carries one JSON-LD @graph. Schema may only describe what a visitor c
 | Service `<canonical>#service` | /growth-systems (umbrella), the three capability pages, /ai-agents | description is the page's visible hero text; capability services `isRelatedTo` the Growth Systems umbrella |
 | SoftwareApplication | /products/leadryze-ai | applicationCategory BusinessApplication; featureList = the five visible capabilities |
 | WebApplication | /products/imma | the page launches the live browser assessment; /work/imma carries no product schema |
-| Article | three Ideas Hub routes | author = Organization InnooRyze; published/modified dates; no invented people |
+| Article | every published Ideas Hub article | author and publisher = {"@id": Organization}; published/modified dates from the article; no invented people |
 
 **areaServed** lists United States, United Kingdom, Asia-Pacific (APAC), Singapore, Japan, Malaysia and India,
 from `site.serviceRegions`. It is service coverage: there is exactly one PostalAddress (India) and no
@@ -95,7 +100,7 @@ No separate content to maintain.
 
 All meaningful content is static semantic HTML. layout.mjs produces unique metadata, canonical URLs, OG/Twitter cards and Organization, WebSite and WebPage schema. Service pages add Service; articles add Article with actual content dates and organization editorial attribution. Nested BreadcrumbList entries include the parent route. Do not add ratings, reviews, pricing, addresses, certifications or outcomes without evidence.
 
-Production origin: https://innooryze.com. Clean paths have no trailing slash except /. build:production pins that origin and indexing. The release sitemap contains 25 indexable canonical URLs. Credits, 404 and legacy redirects are noindex and excluded. Production robots.txt allows crawling and references the same-origin sitemap. Review builds must explicitly set SITE_INDEXABLE=false.
+Production origin: https://innooryze.com. Clean paths have no trailing slash except /. build:production pins that origin and indexing. The release sitemap lists every indexable canonical URL; published articles also carry <lastmod> from their own updated date (never build or deploy time), and no other URL claims one. Credits, 404 and legacy redirects are noindex and excluded. Production robots.txt allows crawling and references the same-origin sitemap. Review builds must explicitly set SITE_INDEXABLE=false.
 
 /work/industrial-valve-digital-experience is canonical; the historical /work/maxseal and /work/max-seal URLs are preserved as permanent redirects with a noindex HTML fallback. Apache normalizes known index.html/trailing-slash forms. Every nested page has its own HTML, so direct visits and refreshes do not require a client router. Unknown paths return 404, never a successful homepage. See DEPLOYMENT.md.
 
@@ -103,13 +108,13 @@ The six published WordPress URLs (/contact-us, /services, /about-us and the thre
 
 ## Content and internal linking
 
-Use one H1 and a logical H2/H3 hierarchy. Write titles/descriptions for the actual intent, not a keyword list. Use descriptive anchors and image alt text describing the image. The article listing and detail normally use the same visual subject but must retain independent physical page-owned files; do not deduplicate their asset paths. Change dateModified only for substantive content updates, not every build.
+Use one H1 and a logical H2/H3 hierarchy. Write titles/descriptions for the actual intent, not a keyword list. Use descriptive anchors and image alt text describing the image. Each article owns one image pair (its master and -800 derivative under /assets/images/ideas-hub/articles/<folder>/). The article page and every card that links to that article use that pair; check:production fails if an article image appears anywhere else or is reused as a page-owned slot. (The 24 original per-page card copies were byte-identical to the article images; they were removed from public/ and from the image-ownership record on 12 October 2026. The article hero files and their provenance entries remain.) All other page photographs stay page-owned. Change dateModified only for substantive content updates, not every build.
 
 Homepage links introduce both pillars. Capabilities link to neighbouring capabilities, work and contact. Work links to its actual capability. Articles link to relevant services, related articles and contextual enquiries. Every new indexable route must provide useful original content. Avoid duplicate service copy, thin platform pages, shallow article batches, fake local pages and hidden SEO text. Do not hide important copy entirely inside animation.
 
 ## Article and case-study SEO
 
-Articles use one topic-specific H1, informative H2 sections and H3s only when they add hierarchy. Keep the summary, reading time, organizational authorship and real publication/modification dates consistent with the visible article. Use Article schema only for actual articles; its image, headline, dates and canonical URL must match the page. Link to the relevant capability, a useful related article and a contextual enquiry. Avoid invented authors, artificial freshness and bulk thin articles.
+Articles use one topic-specific H1, informative H2 sections and H3s only when they add hierarchy. Keep the summary, reading time, authorship and real publication/modification dates consistent with the visible article. A named byline is an author-approved Person (name, job title, LinkedIn URL exactly as shown); the three original stories keep organizational authorship. Each article answers one audience question for one primary intent (its plan) and maps to one capability. Use Article schema only for actual articles; its image, headline, dates and canonical URL must match the page. Link to the relevant capability, a useful related article and a contextual enquiry. Avoid invented authors, artificial freshness and bulk thin articles.
 
 Case studies use a unique client/project title and description, a clear status, factual context and substantial approved chapters. Link from Work to each case and from the case to its relevant service/product and next step. The base WebPage/BreadcrumbList schema is sufficient; do not manufacture review ratings, quantified results, testimonials, client stacks or additional structured-data claims. The anonymised industrial valve case remains In Progress. An absent proof point should be omitted rather than filled with a placeholder or keyword text. CASE_STUDY_GUIDE.md defines the factual content model.
 
