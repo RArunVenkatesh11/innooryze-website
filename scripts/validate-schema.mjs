@@ -49,7 +49,9 @@ export function validateStructuredData({routes, read, pageFile, origin, producti
   // leakage: preview hosts, local hosts, or the anonymised client
   assert.ok(!/vercel\.app|localhost|127\.0\.0\.1/i.test(raw), path + ' JSON-LD names a non-production host');
   assert.ok(!/max-?seal/i.test(raw), path + ' JSON-LD names the anonymised client');
+  // A Person author's url is their public LinkedIn profile; the Article author rule below checks it exactly.
   if (production) walk(graph, node => {
+   if (typesOf(node).includes('Person')) return;
    for (const key of ['@id', 'url', 'item']) if (typeof node[key] === 'string' && /^https?:/.test(node[key])) assert.ok(node[key].startsWith(origin), `${path} ${key} is off the canonical origin: ${node[key]}`);
   });
 
@@ -57,6 +59,7 @@ export function validateStructuredData({routes, read, pageFile, origin, producti
   walk(graph, (node, at) => {
    for (const key of Object.keys(node)) assert.ok(!FORBIDDEN_KEYS.has(key), `${path} ${at} carries unsupported "${key}"`);
    for (const t of typesOf(node)) assert.ok(!FORBIDDEN_TYPES.has(t), `${path} ${at} uses ${t}`);
+   if (typesOf(node).includes('Person')) assert.ok(/\.author$/.test(at), `${path} ${at}: a Person may appear only as an Article author`);
   });
 
   // every bare {"@id": ...} reference resolves to a node defined somewhere on the site
@@ -122,10 +125,18 @@ export function validateStructuredData({routes, read, pageFile, origin, producti
    assert.ok(!/\| InnooRyze/.test(items.at(-1).name), path + ' breadcrumb name must be the page name, not the SEO title');
   }
 
-  // Articles: organisation authorship, dated, canonical
+  // Articles: real authorship, dated, canonical
   for (const a of graph.filter(n => typesOf(n).includes('Article'))) {
    assert.ok(path.startsWith('/ideas-hub/'), 'Article schema outside the Ideas Hub: ' + path);
-   assert.deepEqual(typesOf(a.author), ['Organization']);
+   // Author is either the site Organization node, or the approved Person whose name, role and LinkedIn profile are
+   // shown in the visible byline. No invented people, credentials or profiles.
+   if (typesOf(a.author).includes('Person')) {
+    assert.deepEqual(Object.keys(a.author).sort(), ['@type', 'jobTitle', 'name', 'url'], path + ' Person author carries only visible byline facts');
+    assert.ok(text.includes('Written by ' + a.author.name) && text.includes(a.author.jobTitle), path + ' Person author must match the visible byline');
+    assert.ok(graphs.get(path).html.includes(`href="${a.author.url}"`), path + ' Person author profile must be the visible LinkedIn link');
+    assert.ok(/^https:\/\/www\.linkedin\.com\/in\/[a-zA-Z0-9-]+\/$/.test(a.author.url), path + ' Person author url must be a LinkedIn profile');
+   } else assert.deepEqual(a.author, {'@id': origin + '/#organization'}, path + ' Article author must reference the Organization or the visible Person byline');
+   assert.deepEqual(a.publisher, {'@id': origin + '/#organization'}, path + ' Article publisher must reference the Organization');
    assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(a.datePublished) && /^\d{4}-\d{2}-\d{2}$/.test(a.dateModified));
    assert.equal(a.mainEntityOfPage, canonical);
   }

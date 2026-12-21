@@ -18,7 +18,7 @@ Example future task: “Update MarTech content in src/site.mjs and src/component
 
 - Static rendered HTML, vanilla modules and local media; no hosted-preview runtime.
 - Three exact capabilities under Growth Systems; a separate AI Agents & Automation pillar including custom workflows.
-- LeadRyze AI and IMMA available; roadmap concepts and the anonymised industrial valve case retain development status.
+- LeadRyze AI and IMMA available; SiteRyze and the Marketing agent are Planned roadmap entries without routes; the anonymised industrial valve case retains In Progress status.
 - The final owner-approved platform taxonomy has five categories and 22 entries. LeadRyze CRM is first and Built by InnooRyze; its availability/features are unspecified. Homepage shows exactly Zoho, Salesforce, Adobe Experience Platform, Braze, Segment. Existing detail pages describe discovery/scoping, not certifications or client results.
 - Semantic content exists before animation. Motion includes pause/reduced-motion/media fallbacks.
 - Homepage story/hero refinement (15 September 2026, owner-approved): the "Two pillars" story stays pinned and scroll-driven on tablet/mobile wherever an svh-based fit check passes. AI words follow scroll on touch/smaller screens. The hero film opens on digital-connection with a measured grade/shade, and Sound is disabled while motion is reduced or paused. See DESIGN_SYSTEM.md (Motion) and QA_REPORT.md.
@@ -59,3 +59,9 @@ Licensed editorial/film stock is illustrative and usable in the current design; 
 Both ZIPs use the same validated production output. Source ZIP contains editable code plus dist snapshot; live ZIP contains document-root files only. Python packaging is independent of building/hosting. Secrets, caches, local research and hosting-account metadata are excluded. Preserve license records; do not redistribute project media as stock.
 
 After changes update relevant docs, add aliases for moved URLs, run production checks and package a complete new pair. Keep a prior release outside the hosting root for rollback. The existing review Site can be maintained separately without becoming a production dependency.
+
+## Ideas Hub, Our Products and editorial release (prepared 21 December 2026, not yet deployed)
+
+- Ideas Hub: three Phase 1 V3 stories with author bylines, tags and images, published on 21 December 2026 after each author approved the final text and byline; six stories are public (docs/CONTENT_GUIDE.md). Related cards use shared tags, then category, then recency, up to three. Filters are the fixed five. `npm run preview:release` previews any future release candidates locally. The other 19 stories live only in the private catalogue outside the repository; checks prove none of them leak.
+- Our Products: menu, footer and breadcrumb label; Agent as a Service hero; refined LeadRyze AI, IMMA and LeadRyze CRM copy; homepage introduction and About paragraph; approved Phase 2 roadmap (SiteRyze and Marketing agent, both Planned, no routes) and a closing link to custom AI agents. Route count unchanged.
+- Editorial: 13 browser titles (and their Open Graph, Twitter, JSON-LD and llms.txt copies) and 21 visual-credit lines no longer use em dashes; `npm run check` now fails on em dashes, sentence en dashes or repeated hyphens in any readable served text (scripts/editorial-check.mjs).

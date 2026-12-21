@@ -533,3 +533,60 @@ h2.form-intro{font-family:inherit;font-weight:400;letter-spacing:normal}
 }
 @media(prefers-reduced-motion:reduce){.faq-answer,.faq-sign:before,.faq-sign:after,.faq-toggle{transition:none}}
 @media(scripting:none){.faq-answer{grid-template-rows:1fr;visibility:visible;opacity:1}.faq-sign{display:none}}
+
+/* ---- Ideas Hub long-form blocks ------------------------------------------------------------------------------ */
+/* Current articles may hold several paragraphs, lists and comparison tables per section. Scoped to .article-page:
+   the legal pages reuse .article-body with their own list rules. Type, measure and colour follow the article body. */
+.article-page .article-body p+p,.article-page .article-body :is(ul,ol,.article-table)+p{margin-top:22px}
+.article-page .article-body :is(ul,ol){margin:22px 0 0;padding-left:0;list-style:none;counter-reset:article-step}
+.article-page .article-body li{position:relative;padding-left:32px;font-size:19px;line-height:1.75;color:#546d7a}
+.article-page .article-body li+li{margin-top:12px}
+.article-page .article-body ul>li:before{content:'';position:absolute;left:2px;top:.88em;width:10px;height:1px;background:var(--teal)}
+.article-page .article-body ol>li{counter-increment:article-step}
+.article-page .article-body ol>li:before{content:counter(article-step,decimal-leading-zero);position:absolute;left:0;top:.3em;font-family:Manrope,Arial,sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--teal)}
+.article-page .article-body :is(p,li) strong{color:var(--ink);font-weight:600}
+/* inline-size containment keeps a wide table from widening the grid column; it scrolls in its own region instead. */
+.article-table{margin:30px 0 0;overflow-x:auto;contain:inline-size}
+.article-table:focus-visible{outline:2px solid #008699;outline-offset:4px}
+.article-table table{width:100%;min-width:560px;border-collapse:collapse;font-size:16px;line-height:1.6}
+.article-table caption{caption-side:top;text-align:left;padding-bottom:14px;font-size:11px;font-weight:550;letter-spacing:1.7px;text-transform:uppercase;color:#546d7a}
+.article-table :is(th,td){padding:14px 20px 14px 0;text-align:left;vertical-align:top;border-bottom:1px solid #d3e0e3;color:#546d7a}
+.article-table thead th{font-family:Manrope,Arial,sans-serif;font-weight:600;color:var(--ink);border-bottom-color:#a1bbc3}
+.article-table tbody th{font-weight:600;color:var(--ink)}
+@media(max-width:1000px){.article-page .article-body li{font-size:18px}}
+@media(max-width:760px){.article-table table{font-size:15px}}
+
+/* ---- Ideas Hub: V3 article blocks, named byline and three related cards ----------------------------------------- */
+/* Opening paragraphs sit above the first section; quotes and notes are ordinary paragraphs (no bars, tints or boxes). */
+.article-page .article-body>p+section{margin-top:45px}
+.article-page .article-body :is(p,li,td) a{color:#00707f;text-decoration:underline;text-decoration-color:#00707f8c;text-underline-offset:.17em;text-decoration-thickness:1px;transition:color .2s,text-decoration-color .2s}.article-page .article-body :is(p,li,td) a:is(:hover,:focus-visible){color:var(--ink);text-decoration-color:currentColor}
+.article-page .article-body thead th[scope=col]{white-space:normal}
+/* The byline is the last editorial element, after the final paragraph and before the closing next step. */
+.article-author{margin-top:45px;scroll-margin-top:calc(var(--header-h,104px) + 20px)}
+.article-author p{font-size:17px;line-height:1.7;color:#546d7a;margin-bottom:16px}
+.article-author strong{color:var(--ink);font-weight:600}
+.article-byline a{text-decoration:underline;text-underline-offset:.17em}
+/* Three recommendations use the normal Ideas Hub grid; the two-card row keeps its own width limit. */
+.related-grid.related-three{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}
+@media(max-width:760px){.related-grid.related-three{grid-template-columns:1fr}}
+/* Ideas Hub cards: a subtle top scrim keeps the category and type labels readable on pale images. It sits inside the overlay, under its text, and leaves the existing gradients and hover states as they are. */
+.editorial-overlay::before{content:"";position:absolute;inset:0 0 auto;height:150px;z-index:-1;pointer-events:none;background:linear-gradient(#031923a8,#0319234d 55%,#03192300)}
+/* Very narrow phones (about 340px and below): the longest article titles fit inside the page padding. */
+@media(max-width:340px){.article-header h1{font-size:37px}}
+/* Consent bar steps aside while keyboard focus sits behind it in a pinned section (public/consent.js). */
+.consent-bar.is-open.is-yielding{transform:translateY(calc(100% + 2px))}
+/* Demo bubble text on the Products pages sits on a tinted bubble, so it takes a slightly deeper teal (WCAG AA 4.5:1). */
+.product-row .demo-bubble>p{color:#4f6a75}
+/* Dimmed animation states keep their text readable (WCAG AA 4.5:1). Homepage connected lines: public/app.js sets --emphasis (.45 to 1); the decorative arrow, rule and dot still fade, while the text deepens from a muted teal (4.7:1) to ink instead of fading with the whole line. */
+.connected-line{--emphasis:1}
+.connected-line>span{color:#49707d}
+.connected-line strong{color:#557179;color:color-mix(in srgb,#11191b calc((var(--emphasis) - .45) / .55 * 100%),#557179);transition:color .35s}
+.connected-line>i,.connected-line:before,.connected-line:after{opacity:var(--emphasis);transition:opacity .35s}
+.connected-line:hover,.connected-line:focus-visible{--emphasis:1!important}
+/* AI Agents run sequence: steps not yet reached use muted readable text instead of half opacity; the connector and circle outline stay light. */
+.workflow-steps li{opacity:1}
+.workflow-steps li:not(.done):not(.running) strong{color:#557179}
+.workflow-steps li:not(.done):not(.running) .step-check{color:#4a7077;border-color:#cfe0e5;background:#f1f7f8}
+.workflow-steps li:not(.done):not(.running):before{opacity:.5}
+.workflow-steps strong,.step-check{transition:color .4s,border-color .4s,background .4s}
+.workflow-steps li:before{transition:opacity .4s}

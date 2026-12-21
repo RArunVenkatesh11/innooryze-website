@@ -180,6 +180,30 @@ export function initConsent(config){
   event.preventDefault();
   openDialog(trigger);
  });
+ // While the bar is showing it covers the bottom of the viewport. A keyboard user tabbing to a control
+ // behind it (the film's pause button, for example) would not see where focus went (WCAG 2.4.11), so the
+ // page scrolls just enough to bring the focused element above the bar. Inside a pinned (sticky) section
+ // scrolling cannot move it, so the bar steps below the screen edge until focus moves on or reaches the bar.
+ // Nothing moves for anyone using a mouse or touch.
+ // Measured against where the bar rests (it is fixed to the bottom edge), not where a slide has taken it.
+ const barTop=()=>innerHeight-bar.offsetHeight;
+ const covers=target=>{const box=target.getBoundingClientRect();return box.bottom>barTop()+1&&box.top<innerHeight;};
+ function keepFocusVisible(target){
+  if(bar.hidden||!(target instanceof Element)||document.activeElement!==target)return;
+  if(bar.contains(target)||dialog.contains(target)||!covers(target)){bar.classList.remove('is-yielding');return;}
+  const box=target.getBoundingClientRect();
+  if(box.height<barTop())window.scrollBy({top:Math.ceil(box.bottom-barTop()+16),behavior:'instant'});
+  bar.classList.toggle('is-yielding',covers(target));
+ }
+ // Safari and WebKit scroll a newly focused element into view after focusin, and smoothly, so check again
+ // a frame later and once that scroll has settled.
+ document.addEventListener('focusin',event=>{
+  const target=event.target;let settle=0;
+  keepFocusVisible(target);requestAnimationFrame(()=>keepFocusVisible(target));
+  const done=()=>{removeEventListener('scroll',onScroll);keepFocusVisible(target);};
+  const onScroll=()=>{clearTimeout(settle);settle=setTimeout(done,120);};
+  addEventListener('scroll',onScroll,{passive:true});settle=setTimeout(done,600);
+ });
 
  // A captured enquiry (public/integrations.js) becomes one GA4 event, but only when the tag is already
  // running with analytics consent on the measured property. This never loads the tag, and the event carries

@@ -18,7 +18,7 @@ scripts/build.mjs assembles the pages, shared layout and SEO. Five CSS layers co
 | /growth-systems/martech-consulting-enablement | Assessment, architecture, implementation and adoption; servicePage(1) |
 | /growth-systems/data-intelligence-activation | Customer data, CDP, analytics and activation; servicePage(2) |
 | /ai-agents | Practical/custom agents and human control; agentsPage |
-| /products | Available products, the owned LeadRyze CRM (#leadryze-crm, enquiry link only) and development roadmap; productsPage |
+| /products | "Our Products" in navigation, footer and breadcrumbs. Agent as a Service hero, available products, the owned LeadRyze CRM (#leadryze-crm, enquiry link only), the approved roadmap (SiteRyze and Marketing agent, Planned) and a link to custom AI agents; productsPage |
 | /products/leadryze-ai | AI lead engagement, capture and CRM/sales handoff; leadPage |
 | /products/imma | Marketing maturity assessment and dimensions; immaPage |
 | /work | Portfolio index/filters; workPage |
@@ -31,6 +31,7 @@ scripts/build.mjs assembles the pages, shared layout and SEO. Five CSS layers co
 | /ideas-hub/choosing-the-right-cdp-for-your-growth-stage | CDP guide; articlePage |
 | /ideas-hub/why-ai-needs-human-centered-strategy | Practical AI perspective; articlePage |
 | /ideas-hub/3-common-mistakes-in-martech-implementation | Implementation/adoption article; articlePage |
+| /ideas-hub/{slug} for each further public article | One route per published article in src/content/articles. The three Phase 1 V3 stories (composable-cdp-vs-traditional-cdp, website-to-crm-lead-capture, ai-agents-vs-chatbots-vs-copilots) were published on 21 December 2026, taking the site from 29 to 32 routes. Unreleased stories have no route and stay in the private catalogue; see CONTENT_GUIDE.md |
 | /about | Belief, business, delivery model and product mindset; aboutPage |
 | /contact | Enquiry UI and configurable delivery; contactPage |
 | /platforms | Five approved categories, 22 entries and LeadRyze CRM first; platformDirectory |
@@ -52,7 +53,7 @@ layout.mjs owns global navigation, footer, CTA, heroes and SEO. navigation.js ow
 
 ## Extension rules
 
-Add approved substantive content to the owning collection and build registration. Rebuild; never hand-edit routes.json, sitemap or dist HTML. Preserve parent/child links and schema. New work uses the factual case renderer; new articles need image, category, real dates, sections, related articles and capability links.
+Add approved substantive content to the owning collection and build registration. Rebuild; never hand-edit routes.json, sitemap or dist HTML. Preserve parent/child links and schema. New work uses the factual case renderer; new articles are added as draft modules in src/content/articles/ and published by status and real dates (see CONTENT_GUIDE.md, Articles); only published articles become routes, sitemap URLs and llms.txt entries.
 
 Legal routes are /privacy-policy and /terms-and-conditions, both published from approved content; /cookie-policy stays reserved and unpublished because no cookie policy has been approved. src/content/policies.mjs holds entries with key, title, description, documentTitle, effective/effectiveIso, updated/approvedOn and sections of heading plus typed blocks (`p`, `h3`, `ul`, `lines`). src/components/policy.mjs renders them on the Ideas Hub reading layout: a sticky contents rail above 1280px, a ~770-820px measure, header-aware anchor offsets and escaped text throughout. The build validates key, both dates and per-section content; publishing a policy automatically enables its footer link and, for privacy, the inline link in the cookie bar. Empty data publishes nothing. Approved external policy URLs may be supplied through environment settings instead.
 

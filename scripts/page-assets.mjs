@@ -21,5 +21,5 @@ export function scopePageAssets(page,origin){
   const slot=config?.images.find(x=>x.source===value);if(!slot)throw Error('Unmapped schema image on '+page.path);
   return new URL(slot.src,origin).href;
  });
- return {...page,body,schema,socialImage:config?.social||'/assets/brand/brand-logo.png'};
+ return {...page,body,schema,socialImage:config?.social||page.socialImage||'/assets/brand/brand-logo.png'};
 }

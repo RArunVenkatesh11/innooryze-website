@@ -43,39 +43,6 @@ export const siteAssets = {
           758
         ],
         "srcset": "/assets/images/home/home-selected-work-treffer-technologies-800.webp 800w, /assets/images/home/home-selected-work-treffer-technologies.webp 1600w"
-      },
-      {
-        "key": "home-ideas-choosing-the-right-cdp-for-your-growth-stage",
-        "source": "asset:editorial/optical-patterns-1600.webp",
-        "occurrence": 2,
-        "src": "/assets/images/home/home-ideas-choosing-the-right-cdp-for-your-growth-stage.webp",
-        "dimensions": [
-          1600,
-          758
-        ],
-        "srcset": "/assets/images/home/home-ideas-choosing-the-right-cdp-for-your-growth-stage-800.webp 800w, /assets/images/home/home-ideas-choosing-the-right-cdp-for-your-growth-stage.webp 1600w"
-      },
-      {
-        "key": "home-ideas-why-ai-needs-human-centered-strategy",
-        "source": "asset:editorial/human-screen-portrait-1600.webp",
-        "occurrence": 1,
-        "src": "/assets/images/home/home-ideas-why-ai-needs-human-centered-strategy.webp",
-        "dimensions": [
-          1600,
-          2400
-        ],
-        "srcset": "/assets/images/home/home-ideas-why-ai-needs-human-centered-strategy-800.webp 800w, /assets/images/home/home-ideas-why-ai-needs-human-centered-strategy.webp 1600w"
-      },
-      {
-        "key": "home-ideas-3-common-mistakes-in-martech-implementation",
-        "source": "asset:editorial/design-prototype-collaboration-1600.webp",
-        "occurrence": 1,
-        "src": "/assets/images/home/home-ideas-3-common-mistakes-in-martech-implementation.webp",
-        "dimensions": [
-          1600,
-          1066
-        ],
-        "srcset": "/assets/images/home/home-ideas-3-common-mistakes-in-martech-implementation-800.webp 800w, /assets/images/home/home-ideas-3-common-mistakes-in-martech-implementation.webp 1600w"
       }
     ],
     "social": "/assets/images/home/home-social.jpg",
@@ -668,161 +635,14 @@ export const siteAssets = {
         "key": "ideas-hub-hero",
         "source": "asset:experience.jpg",
         "occurrence": 1,
-        "src": "/assets/images/ideas-hub/ideas-hub-hero.jpg",
+        "src": "/assets/images/ideas-hub/ideas-hub-hero.webp",
         "dimensions": [
           1800,
           1013
         ]
-      },
-      {
-        "key": "ideas-hub-ideas-choosing-the-right-cdp-for-your-growth-stage",
-        "source": "asset:editorial/optical-patterns-1600.webp",
-        "occurrence": 1,
-        "src": "/assets/images/ideas-hub/ideas-hub-ideas-choosing-the-right-cdp-for-your-growth-stage.webp",
-        "dimensions": [
-          1600,
-          758
-        ],
-        "srcset": "/assets/images/ideas-hub/ideas-hub-ideas-choosing-the-right-cdp-for-your-growth-stage-800.webp 800w, /assets/images/ideas-hub/ideas-hub-ideas-choosing-the-right-cdp-for-your-growth-stage.webp 1600w"
-      },
-      {
-        "key": "ideas-hub-ideas-why-ai-needs-human-centered-strategy",
-        "source": "asset:editorial/human-screen-portrait-1600.webp",
-        "occurrence": 1,
-        "src": "/assets/images/ideas-hub/ideas-hub-ideas-why-ai-needs-human-centered-strategy.webp",
-        "dimensions": [
-          1600,
-          2400
-        ],
-        "srcset": "/assets/images/ideas-hub/ideas-hub-ideas-why-ai-needs-human-centered-strategy-800.webp 800w, /assets/images/ideas-hub/ideas-hub-ideas-why-ai-needs-human-centered-strategy.webp 1600w"
-      },
-      {
-        "key": "ideas-hub-ideas-3-common-mistakes-in-martech-implementation",
-        "source": "asset:editorial/design-prototype-collaboration-1600.webp",
-        "occurrence": 1,
-        "src": "/assets/images/ideas-hub/ideas-hub-ideas-3-common-mistakes-in-martech-implementation.webp",
-        "dimensions": [
-          1600,
-          1066
-        ],
-        "srcset": "/assets/images/ideas-hub/ideas-hub-ideas-3-common-mistakes-in-martech-implementation-800.webp 800w, /assets/images/ideas-hub/ideas-hub-ideas-3-common-mistakes-in-martech-implementation.webp 1600w"
       }
     ],
     "social": "/assets/images/ideas-hub/ideas-hub-hero.jpg"
-  },
-  "/ideas-hub/choosing-the-right-cdp-for-your-growth-stage": {
-    "images": [
-      {
-        "key": "article-hero",
-        "source": "asset:editorial/optical-patterns-1600.webp",
-        "occurrence": 1,
-        "src": "/assets/images/ideas-hub/articles/choosing-a-cdp/article-hero.webp",
-        "dimensions": [
-          1600,
-          758
-        ],
-        "srcset": "/assets/images/ideas-hub/articles/choosing-a-cdp/article-hero-800.webp 800w, /assets/images/ideas-hub/articles/choosing-a-cdp/article-hero.webp 1600w"
-      },
-      {
-        "key": "article-ideas-why-ai-needs-human-centered-strategy",
-        "source": "asset:editorial/human-screen-portrait-1600.webp",
-        "occurrence": 1,
-        "src": "/assets/images/ideas-hub/articles/choosing-a-cdp/article-ideas-human-centered-ai.webp",
-        "dimensions": [
-          1600,
-          2400
-        ],
-        "srcset": "/assets/images/ideas-hub/articles/choosing-a-cdp/article-ideas-human-centered-ai-800.webp 800w, /assets/images/ideas-hub/articles/choosing-a-cdp/article-ideas-human-centered-ai.webp 1600w"
-      },
-      {
-        "key": "article-ideas-3-common-mistakes-in-martech-implementation",
-        "source": "asset:editorial/design-prototype-collaboration-1600.webp",
-        "occurrence": 1,
-        "src": "/assets/images/ideas-hub/articles/choosing-a-cdp/article-ideas-martech-mistakes.webp",
-        "dimensions": [
-          1600,
-          1066
-        ],
-        "srcset": "/assets/images/ideas-hub/articles/choosing-a-cdp/article-ideas-martech-mistakes-800.webp 800w, /assets/images/ideas-hub/articles/choosing-a-cdp/article-ideas-martech-mistakes.webp 1600w"
-      }
-    ],
-    "social": "/assets/images/ideas-hub/articles/choosing-a-cdp/article-hero.webp"
-  },
-  "/ideas-hub/why-ai-needs-human-centered-strategy": {
-    "images": [
-      {
-        "key": "article-hero",
-        "source": "asset:editorial/human-screen-portrait-1600.webp",
-        "occurrence": 1,
-        "src": "/assets/images/ideas-hub/articles/human-centered-ai/article-hero.webp",
-        "dimensions": [
-          1600,
-          2400
-        ],
-        "srcset": "/assets/images/ideas-hub/articles/human-centered-ai/article-hero-800.webp 800w, /assets/images/ideas-hub/articles/human-centered-ai/article-hero.webp 1600w"
-      },
-      {
-        "key": "article-ideas-choosing-the-right-cdp-for-your-growth-stage",
-        "source": "asset:editorial/optical-patterns-1600.webp",
-        "occurrence": 1,
-        "src": "/assets/images/ideas-hub/articles/human-centered-ai/article-ideas-choosing-a-cdp.webp",
-        "dimensions": [
-          1600,
-          758
-        ],
-        "srcset": "/assets/images/ideas-hub/articles/human-centered-ai/article-ideas-choosing-a-cdp-800.webp 800w, /assets/images/ideas-hub/articles/human-centered-ai/article-ideas-choosing-a-cdp.webp 1600w"
-      },
-      {
-        "key": "article-ideas-3-common-mistakes-in-martech-implementation",
-        "source": "asset:editorial/design-prototype-collaboration-1600.webp",
-        "occurrence": 1,
-        "src": "/assets/images/ideas-hub/articles/human-centered-ai/article-ideas-martech-mistakes.webp",
-        "dimensions": [
-          1600,
-          1066
-        ],
-        "srcset": "/assets/images/ideas-hub/articles/human-centered-ai/article-ideas-martech-mistakes-800.webp 800w, /assets/images/ideas-hub/articles/human-centered-ai/article-ideas-martech-mistakes.webp 1600w"
-      }
-    ],
-    "social": "/assets/images/ideas-hub/articles/human-centered-ai/article-hero.webp"
-  },
-  "/ideas-hub/3-common-mistakes-in-martech-implementation": {
-    "images": [
-      {
-        "key": "article-hero",
-        "source": "asset:editorial/design-prototype-collaboration-1600.webp",
-        "occurrence": 1,
-        "src": "/assets/images/ideas-hub/articles/martech-mistakes/article-hero.webp",
-        "dimensions": [
-          1600,
-          1066
-        ],
-        "srcset": "/assets/images/ideas-hub/articles/martech-mistakes/article-hero-800.webp 800w, /assets/images/ideas-hub/articles/martech-mistakes/article-hero.webp 1600w"
-      },
-      {
-        "key": "article-ideas-choosing-the-right-cdp-for-your-growth-stage",
-        "source": "asset:editorial/optical-patterns-1600.webp",
-        "occurrence": 1,
-        "src": "/assets/images/ideas-hub/articles/martech-mistakes/article-ideas-choosing-a-cdp.webp",
-        "dimensions": [
-          1600,
-          758
-        ],
-        "srcset": "/assets/images/ideas-hub/articles/martech-mistakes/article-ideas-choosing-a-cdp-800.webp 800w, /assets/images/ideas-hub/articles/martech-mistakes/article-ideas-choosing-a-cdp.webp 1600w"
-      },
-      {
-        "key": "article-ideas-why-ai-needs-human-centered-strategy",
-        "source": "asset:editorial/human-screen-portrait-1600.webp",
-        "occurrence": 1,
-        "src": "/assets/images/ideas-hub/articles/martech-mistakes/article-ideas-human-centered-ai.webp",
-        "dimensions": [
-          1600,
-          2400
-        ],
-        "srcset": "/assets/images/ideas-hub/articles/martech-mistakes/article-ideas-human-centered-ai-800.webp 800w, /assets/images/ideas-hub/articles/martech-mistakes/article-ideas-human-centered-ai.webp 1600w"
-      }
-    ],
-    "social": "/assets/images/ideas-hub/articles/martech-mistakes/article-hero.webp"
   },
   "/about": {
     "images": [

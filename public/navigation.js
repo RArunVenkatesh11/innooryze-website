@@ -18,6 +18,8 @@ export function initNavigation({motionStopped}) {
   if(e.key==='Escape'&&open()){e.preventDefault();setMega(false);toggle.focus();}
   if(e.key==='ArrowDown'&&(e.target===toggle||e.target===root.firstElementChild)){e.preventDefault();setMega(true,{pin:true});panel.querySelector('a').focus();}
  });
+ // Safari and WebKit do not focus a button on click, so Escape after a mouse click arrives outside the menu.
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open()&&!root.contains(document.activeElement))setMega(false);});
  root.addEventListener('focusout',e=>{if(!root.contains(e.relatedTarget)){pinned=false;closeSoon();}});
  document.addEventListener('pointerdown',e=>{if(!root.contains(e.target))setMega(false);});
  // The mobile menu fades/slides briefly; it stays in the DOM until the closing transition ends.
