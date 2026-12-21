@@ -50,3 +50,21 @@ test('each platform page has its own useful description, without certification o
   assert.match(build, /add\('\/platforms\/'\+p\.slug,p\.name\+' Platform Expertise',p\.metaDescription,/);
   assert.match(build, /'Platform-agnostic consulting and implementation across CRM, marketing automation, customer data, digital experience and analytics, including our LeadRyze CRM\.'/);
 });
+
+test('the footer copyright year is written at build time and moves forward at runtime, never backwards', async () => {
+  const {footer} = await import('../src/components/layout.mjs');
+  const year = new Date().getFullYear();
+  assert.ok(footer().includes(`© <span data-current-year>${year}</span> InnooRyze`), 'footer carries the build year in a marked span');
+  // Run the shared updater against a fake document on 1 January of the following year, and with a clock that is behind.
+  const line = read('public/app.js').split('\n').find(l => l.includes("[data-current-year]") && l.startsWith('for('));
+  assert.ok(line, 'app.js updates [data-current-year]');
+  const run = (now, shown) => {
+    const el = {textContent: String(shown)};
+    const RealDate = Date; const FakeDate = class extends RealDate { constructor(...a) { super(...(a.length ? a : [now])); } };
+    new Function('$$', 'Date', line)(() => [el], FakeDate);
+    return el.textContent;
+  };
+  assert.equal(run('2027-01-01T00:00:01', 2026), '2027');
+  assert.equal(run('2031-06-15T12:00:00', 2026), '2031');
+  assert.equal(run('2025-03-01T12:00:00', 2026), '2026', 'a wrong visitor clock never shows an earlier year');
+});

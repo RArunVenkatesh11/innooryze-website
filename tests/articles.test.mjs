@@ -16,8 +16,8 @@ import composableModule from '../src/content/articles/composable-cdp-vs-traditio
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const LEGACY = ['choosing-the-right-cdp-for-your-growth-stage', 'why-ai-needs-human-centered-strategy', '3-common-mistakes-in-martech-implementation'];
-// The Phase 1 V3 stories, published 21 December 2026: slug, V3 release order and author.
-const RELEASE_DATE = '2026-12-21';
+// The Phase 1 V3 stories, published 22 December 2026: slug, V3 release order and author.
+const RELEASE_DATE = '2026-12-22';
 const CANDIDATES = [['composable-cdp-vs-traditional-cdp', 1, 'suganth'], ['website-to-crm-lead-capture', 2, 'kavya'], ['ai-agents-vs-chatbots-vs-copilots', 3, 'karpagavalli']];
 const cards = html => [...html.matchAll(/class="editorial-item[^"]*"><a href="\/ideas-hub\/([^"]+)"/g)].map(m => m[1]);
 const filters = html => [...html.matchAll(/<button data-filter="([^"]+)"/g)].map(m => m[1].replace(/&amp;/g, '&'));
@@ -107,7 +107,7 @@ test('Another perspective: shared tags first, then category, then newest; three 
   for (let i = 1; i < r.length; i++) assert.ok(r[i - 1].published >= r[i].published, a.slug + ' newest first');
  }
  // A newer unrelated story never displaces tag matches.
- const crowded = [...six, {...bySlug('website-to-crm-lead-capture'), slug: 'zz-newer-unrelated', status: 'published', published: '2026-12-22', updated: '2026-12-22', tags: ['unrelated'], category: 'MarTech'}];
+ const crowded = [...six, {...bySlug('website-to-crm-lead-capture'), slug: 'zz-newer-unrelated', status: 'published', published: '2026-12-23', updated: '2026-12-23', tags: ['unrelated'], category: 'MarTech'}];
  const forCdp = relatedArticles(crowded.find(a => a.slug === 'composable-cdp-vs-traditional-cdp'), crowded).map(a => a.slug);
  assert.ok(forCdp.includes('choosing-the-right-cdp-for-your-growth-stage'), 'the tag match keeps its place');
  // With the three original stories only, each recommends the other two.
@@ -192,7 +192,7 @@ test('the release preview is refused on an indexable build', () => {
  const r = spawnSync(process.execPath, ['--input-type=module', '-e', "await import('./src/content/articles/index.mjs')"], {cwd: root, env: {...process.env, IDEAS_PREVIEW: 'release', SITE_INDEXABLE: 'true'}, encoding: 'utf8'});
  assert.notEqual(r.status, 0);
  assert.match(r.stderr, /cannot be used for an indexable build/);
- const ok = spawnSync(process.execPath, ['--input-type=module', '-e', "const m=await import('./src/content/articles/index.mjs');console.log(m.articles.length)"], {cwd: root, env: {...process.env, IDEAS_PREVIEW: 'release', IDEAS_PREVIEW_DATE: '2026-12-21', SITE_INDEXABLE: 'false'}, encoding: 'utf8'});
+ const ok = spawnSync(process.execPath, ['--input-type=module', '-e', "const m=await import('./src/content/articles/index.mjs');console.log(m.articles.length)"], {cwd: root, env: {...process.env, IDEAS_PREVIEW: 'release', IDEAS_PREVIEW_DATE: '2026-12-22', SITE_INDEXABLE: 'false'}, encoding: 'utf8'});
  assert.equal(ok.stdout.trim(), '6', 'the local preview shows all six');
 });
 

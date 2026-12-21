@@ -123,7 +123,7 @@ Before introducing a replacement: record origin, creator, license/owner permissi
 
 Every Ideas Hub card (homepage, Ideas Hub library and related articles) uses its article's own hero, images/ideas-hub/articles/<folder>/article-hero(.webp, -800.webp). The earlier per-placement copies of the three original articles' heroes (home/home-ideas-*, ideas-hub/ideas-hub-ideas-* and the cross-copies under each article folder, 24 files in all) were byte-identical duplicates. They were removed in December 2026 and nothing references them. Replacing an article hero therefore updates its cards too. The card labels sit on a subtle top scrim, so a replacement image does not need a dark top edge.
 
-## Ideas Hub article illustrations (Phase 1 V3 stories, published 21 December 2026)
+## Ideas Hub article illustrations (Phase 1 V3 stories, published 22 December 2026)
 
 Supplied with the Phase 1 V3 handoff as generated editorial illustrations (credit: Generated editorial illustration; source: OpenAI image generation). Conceptual images: they do not depict real people, products, staff or client work. Each is the article's own pair at 1600x1067 and 800x534 WebP, copied byte for byte from the handoff, and was withheld from every build until its article was published (21 December 2026); all three now ship. The provenance is also stored in each article's imageCredit and listed on /credits once the article is public. They are recorded in public/assets/licenses/image-ownership.json now; the build drops the entries of any held article from the shipped copy, so they appear in dist only once the article is published.
 
