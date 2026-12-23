@@ -142,6 +142,8 @@ The owner chose these from a second preview on 23 December 2026. The homepage or
 
 ## Following an enquiry (December 2026)
 
+**Four stories, any business (23 December 2026, owner request).** The path no longer shows only lost enquiries. The visitor picks one of four problems, each tied to an approved capability (Experience Design & Enablement, MarTech Consulting & Enablement, Data Intelligence & Activation, AI Agents & Automation), and one of seven kinds of business, which changes the word for people and what they ask for. Forty people, three weak steps and one drawing stay the same; the counts differ by story. The kinds of business are examples, never a claim of client sectors. The first story is in the HTML; the rest is drawn in the browser from the same functions. `/#path-story-enquiries` opens the enquiry story.
+
 The enquiry path is now operable, at the owner's request. public/enquiry-model.js holds the example (which of the forty stops where, and why) and public/enquiry.js the behaviour.
 
 - **Follow one enquiry**: press a line (tablet and desktop), press or slide along a row of marks (phones), use the slider, or press Send an enquiry. A light travels the line and stops where the enquiry is lost; the story bar says why. On phones the bar stays under the header after the first interaction, on windows at least 620px tall.

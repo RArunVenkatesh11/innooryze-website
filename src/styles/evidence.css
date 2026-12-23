@@ -27,8 +27,8 @@
 .path-choice{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
 .path-switch{display:inline-flex;margin-top:36px;border:1px solid #45636b;border-radius:99px;padding:4px}
 .path-switch label{padding:12px 22px;border-radius:99px;font-size:15px;color:#c4d9dd;cursor:pointer;transition:background .3s,color .3s}
-#path-today:checked~.path-switch label[for=path-today],#path-connected:checked~.path-switch label[for=path-connected]{background:var(--acid);color:#0b181e;font-weight:600}
-.path-choice:focus-visible~.path-switch{outline:2px solid #fff;outline-offset:4px}
+#path-today:checked~.path-title .path-switch label[for=path-today],#path-connected:checked~.path-title .path-switch label[for=path-connected]{background:var(--acid);color:#0b181e;font-weight:600}
+.path-choice:focus-visible~.path-title .path-switch{outline:2px solid #fff;outline-offset:4px}
 .path-body{position:relative;margin-top:44px}
 .path-stages{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .path-stages>li{display:grid;align-content:start;grid-template-rows:clamp(46px,5vw,80px) 38px calc(clamp(220px,24vw,360px) + 16px) auto;border-left:1px solid #2b444c;padding:0 22px 4px 20px}
@@ -381,3 +381,35 @@ main :is(.hero-art figcaption,.stage-story-label,.stage-story-flow li,.signature
 .article-table td{margin-top:10px}
 .article-table td:not(:only-of-type):before{content:attr(data-label);display:block;font-size:14px;color:#4c676d}
 .article-table tbody td{color:#38545a}}
+
+/* Homepage path: pick a problem, then the kind of business (public/enquiry-model.js holds the four stories). */
+.path-stories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;border:0;margin:44px 0 0;padding:0;min-width:0}
+.path-stories>div{position:relative;display:grid}
+.path-stories input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.path-stories label{display:block;padding:18px 20px 20px;background:#132a32;border-top:3px solid #38545a;transition:background .3s,border-color .3s}
+.path-stories strong{display:block;font-family:Manrope,Arial,sans-serif;font-weight:600;font-size:clamp(18px,1.5vw,22px);line-height:1.2;letter-spacing:-.03em;color:#fff}
+.path-stories span{display:block;margin-top:6px;font-size:14px;line-height:1.35;color:#b7ced3}
+.path-stories input:hover+label{background:#1a3741}
+.path-stories input:checked+label{background:#1d3e48;border-color:var(--acid)}
+.path-stories input:focus-visible+label{outline:2px solid #fff;outline-offset:-4px}
+.path-title{display:flex;justify-content:space-between;align-items:end;gap:16px 24px;margin-top:40px}
+.path-title h3{margin:0;font-size:clamp(24px,2.3vw,36px);line-height:1.18;letter-spacing:-.04em;font-weight:500;max-width:22em;min-height:2.36em;text-wrap:balance;display:flex;align-items:end}
+.path-business{flex:0 0 250px}
+.path-business label{display:block;font-size:15px;color:#b7ced3;margin-bottom:8px}
+.path-business select{appearance:none;-webkit-appearance:none;width:100%;min-height:48px;padding:0 44px 0 16px;border:1px solid #6d8a92;border-radius:4px;background:#0b181e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%2300d4df' stroke-width='2'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E") right 16px center no-repeat;color:#fff;font:500 16px/1.2 'DM Sans',Arial,sans-serif;cursor:pointer}
+.path-business select:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.path-title .path-switch{margin:0;flex:none}
+.path-title h3{flex:1}
+.is-switching .path-lanes{transition:none}
+.enquiry-path:not(.is-ready) :is(.path-stories,.path-business){display:none}
+@media(max-width:1200px){.path-title{flex-wrap:wrap;justify-content:flex-start}.path-title h3{flex:1 0 100%;max-width:none;min-height:0}}
+@media(max-width:1000px){.path-stories{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.path-stories{margin-top:28px}
+.path-stories label{padding:14px 12px 16px}
+.path-stories strong{font-size:17px}
+.path-title{display:block;margin-top:28px}
+.path-title h3{min-height:0;font-size:24px}
+.path-business{margin-top:20px}
+.path-title .path-switch{margin-top:18px}}
+@media(prefers-reduced-motion:reduce){.path-stories label{transition:none}}
+@media(min-width:761px) and (max-width:1000px){.path-stages h3{font-size:16px;white-space:nowrap}}

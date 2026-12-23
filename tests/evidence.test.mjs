@@ -1,34 +1,46 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {enquiryExample} from '../src/components/enquiry-path.mjs';
-import {missedAt,countsWith,storyOf} from '../public/enquiry-model.js';
-import {interests} from '../src/site.mjs';
+import {businesses,stories,missedAt,countsWith,gapsOf,storyOf,lanes,stageList,say} from '../public/enquiry-model.js';
+import {interests,services} from '../src/site.mjs';
 import article from '../src/content/articles/website-to-crm-lead-capture.mjs';
 const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const count=(text,part)=>text.split(part).length-1;
 const home=read('dist/index.html');
 
-test('the enquiry path uses the figures of the article it cites, and says it is an example',()=>{
+test('the enquiry story uses the figures of the article it cites, and the page says the examples are invented',()=>{
  const labels=article.blocks.filter(b=>b.type==='note').map(b=>Number.parseInt(b.label));
- assert.deepEqual(enquiryExample.stages.map(s=>s.count),labels);
- assert.equal(enquiryExample.answered,labels.at(-1));
- assert.match(home,/Worked example from <a [^>]+>our Ideas Hub<\/a>, not an industry benchmark/);
+ assert.deepEqual(stories.enquiries.stages.map(s=>s.count),labels);
+ assert.match(home,/Worked examples with invented people, not client results or industry benchmarks/);
 });
-test('the diagram draws one line per enquiry in both views',()=>{
- const group=name=>home.match(new RegExp(`<g class="${name}">(.*?)</g>(?=<g class="lane-|<path class="lane-near")`))[1];
- assert.equal(count(group('lane-through'),'<path'),29);
- for(const name of ['lane-lost','lane-caught']){assert.equal(count(group(name),'<path'),11);assert.equal(count(group(name),'<circle'),11);}
- for(const row of home.match(/<div class="path-ticks".*?<\/div>/g))assert.equal(count(row,'<i'),40);
+test('the four stories cover the three capabilities and the AI agents pillar, once each',()=>{
+ assert.deepEqual(Object.values(stories).map(s=>s.service),[...services.map(s=>s.name),'AI Agents & Automation']);
+ for(const s of Object.values(stories)){assert.ok(interests.includes(s.service));assert.ok(fs.existsSync(new URL('../dist'+s.href+'/index.html',import.meta.url)));assert.ok(home.includes(s.tab));}
 });
-test('the followed enquiries and the step switches add up to the stage counts',()=>{
- const stories=Array.from({length:enquiryExample.received},(_,i)=>storyOf(i+1)),counts=enquiryExample.stages.map(s=>s.count),gaps=counts.slice(1).map((c,i)=>counts[i]-c);
- gaps.forEach((gap,i)=>assert.equal(stories.filter(s=>s.step===i+1).length,gap));
- for(const s of stories)assert.ok(s.asked&&(!s.step||(s.lostTitle&&s.lostText&&s.caughtText)));
- // Each story sits on the line the diagram draws for it.
- const lost=home.match(/<g class="lane-lost">(.*?)<g class="lane-caught">/)[1];
- stories.forEach((s,i)=>{if(s.step)assert.match(lost.split(`<g class="step-${s.step}">`)[1].split('</g>')[0],new RegExp(`data-lane="${i}"`));});
- assert.deepEqual(countsWith(40,gaps,[false,false,false]),counts);
+test('every title and stage note states the numbers its diagram draws',()=>{
+ const words=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen'];
+ for(const s of Object.values(stories)){const gaps=gapsOf(s),missed=40-s.stages.at(-1).count;
+  assert.equal(gaps.reduce((a,b)=>a+b),missed);assert.ok(s.title.toLowerCase().includes('. '+words[missed]+' '),s.title);
+  gaps.forEach((gap,i)=>assert.ok(s.stages[i+1].today.toLowerCase().startsWith(words[gap]+' '),s.stages[i+1].today));}
+});
+test('each story draws one line and one mark per person, and each person stops where the drawing says',()=>{
+ for(const [key,s] of Object.entries(stories)){
+  const svg=lanes(s),group=name=>svg.match(new RegExp(`<g class="${name}">(.*?)</g>(?=<g class="lane-|<path class="lane-near")`))[1],through=s.stages.at(-1).count,gaps=gapsOf(s);
+  assert.equal(count(group('lane-through'),'<path'),through,key);
+  for(const name of ['lane-lost','lane-caught']){assert.equal(count(group(name),'<path'),40-through);assert.equal(count(group(name),'<circle'),40-through);}
+  for(const row of stageList(s).match(/<div class="path-ticks".*?<\/div>/g))assert.equal(count(row,'<i'),40);
+  for(const kind of Object.keys(businesses)){
+   const people=Array.from({length:40},(_,i)=>storyOf(s,i+1,kind));
+   gaps.forEach((gap,i)=>assert.equal(people.filter(p=>p.step===i+1).length,gap));
+   people.forEach((p,i)=>{assert.match(p.asked,/^An? [a-z].+\.$/);if(!p.step)return;assert.ok(p.lostTitle&&p.lostText&&p.caughtText);assert.match(group('lane-lost').split(`<g class="step-${p.step}">`)[1].split('</g>')[0],new RegExp(`data-lane="${i}"`));});
+   assert.doesNotMatch(say(s.title,kind)+stageList(s,kind)+say(s.result,kind),/[{}]|undefined/);
+  }
+ }
+ assert.ok(home.includes(lanes(stories.visitors))&&home.includes(stageList(stories.visitors)),'the page serves the first story');
+});
+test('connected steps carry people into every later stage',()=>{
+ const gaps=gapsOf(stories.enquiries);
+ assert.deepEqual(countsWith(40,gaps,[false,false,false]),stories.enquiries.stages.map(s=>s.count));
  assert.deepEqual(countsWith(40,gaps,[true,false,false]),[40,40,36,33]);
  assert.deepEqual(countsWith(40,gaps,[true,true,true]),[40,40,40,40]);
 });

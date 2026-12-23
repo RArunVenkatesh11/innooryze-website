@@ -65,8 +65,8 @@ There is no separate linter. Check changed JS with node --check, run build/test/
 | scripts/validate-schema.mjs | Structured-data rules: schema must be supported by visible content; no offers/ratings/reviews/offices |
 | src/content/policies.mjs; components/policy.mjs | Approved legal content transferred verbatim from the live pages, and the legal page layout |
 | src/config/analytics.mjs | Google tag, deferred GTM container, Search Console token, measured-host allowlist and CSP origins |
-| src/components/enquiry-path.mjs; public/enquiry.js | Homepage enquiry path: the forty-enquiry worked example as an animated diagram, its two views and the volume slider. Figures belong to the website-to-crm-lead-capture article |
-| public/enquiry-model.js | The enquiry path's example data and arithmetic (which enquiry stops where, counts with steps connected); tested against the article |
+| src/components/enquiry-path.mjs; public/enquiry.js | Homepage path: four worked examples (one per capability, plus AI agents) as an animated diagram, with a problem picker, kinds of business, two views and the volume slider |
+| public/enquiry-model.js | The four stories, the kinds of business, the arithmetic and the shared markup. All invented examples; the enquiry figures must equal the website-to-crm-lead-capture article |
 | src/content/answers.mjs; components/answer.mjs | One direct answer and comparison table per page; a question belongs to one page |
 | src/content/enquiry-check.mjs; components/enquiry-check.mjs; public/enquiry-check.js | /website-to-crm-check: twelve self-check questions; answers never leave the browser |
 | src/components/proof.mjs | Client evidence outside case pages (homepage proof band, service evidence, client row, work facts), read from the approved case records |
