@@ -16,28 +16,34 @@ import composableModule from '../src/content/articles/composable-cdp-vs-traditio
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const LEGACY = ['choosing-the-right-cdp-for-your-growth-stage', 'why-ai-needs-human-centered-strategy', '3-common-mistakes-in-martech-implementation'];
-// The Phase 1 V3 stories, published 22 December 2026: slug, V3 release order and author.
+// The first three Phase 1 V3 stories, published 22 December 2026: slug, V3 release order and author.
+// Every other expectation below is derived from the registry, so a future release needs no change to the counts here.
 const RELEASE_DATE = '2026-12-22';
-const CANDIDATES = [['composable-cdp-vs-traditional-cdp', 1, 'suganth'], ['website-to-crm-lead-capture', 2, 'kavya'], ['ai-agents-vs-chatbots-vs-copilots', 3, 'karpagavalli']];
+const RELEASED_V3 = [['composable-cdp-vs-traditional-cdp', 1, 'suganth'], ['website-to-crm-lead-capture', 2, 'kavya'], ['ai-agents-vs-chatbots-vs-copilots', 3, 'karpagavalli']];
 const cards = html => [...html.matchAll(/class="editorial-item[^"]*"><a href="\/ideas-hub\/([^"]+)"/g)].map(m => m[1]);
 const filters = html => [...html.matchAll(/<button data-filter="([^"]+)"/g)].map(m => m[1].replace(/&amp;/g, '&'));
 // Fixture of the earlier held state: the named V3 stories as unapproved, undated release candidates. Never written to the repository.
 const hold = slugs => allArticles.map(a => slugs.includes(a.slug) ? {...a, status: 'release-candidate', authorApproved: false, published: null, updated: null} : a);
-const V3 = CANDIDATES.map(c => c[0]);
-// Released, newest first: same day, so the later release order is newer (3, 2, 1), then the three original stories.
-const SIX = [...[...V3].reverse(), ...LEGACY];
+const V3 = RELEASED_V3.map(c => c[0]);
 const bySlug = slug => allArticles.find(a => a.slug === slug);
+// Current release states, read from the registry.
+const PUBLISHED = allArticles.filter(a => a.status === 'published');
+const CANDIDATES = allArticles.filter(a => a.status === 'release-candidate');
+// Newest first; on the same day the later release order is newer.
+const newestFirst = list => [...list].sort((a, b) => b.published.localeCompare(a.published) || (b.releaseOrder || 0) - (a.releaseOrder || 0));
 
-test('the repository holds the three original stories and the three V3 stories, all six published', () => {
- assert.deepEqual(allArticles.map(a => a.slug).sort(), [...LEGACY, ...V3].sort());
- assert.deepEqual(articles.map(a => a.slug), SIX, 'a normal build publishes all six, newest first');
- assert.deepEqual(draftSlugs, [], 'no story is held in the repository');
+test('a normal build publishes exactly the published stories, newest first, and holds back every other story', () => {
+ for (const slug of [...LEGACY, ...V3]) assert.equal(bySlug(slug)?.status, 'published', slug + ' stays published');
+ assert.equal(new Set(allArticles.map(a => a.slug)).size, allArticles.length, 'slugs are unique');
+ assert.deepEqual(articles.map(a => a.slug), newestFirst(PUBLISHED).map(a => a.slug), 'a normal build publishes every published story, newest first');
+ assert.deepEqual(draftSlugs, allArticles.filter(a => a.status !== 'published').map(a => a.slug), 'every candidate and draft is held');
+ assert.deepEqual(heldArticles.map(a => a.slug), draftSlugs);
  assert.equal(siteArticles, articles, 'site.mjs re-exports the public list');
  for (const a of LEGACY.map(bySlug)) assert.equal(a.published, '2026-09-12', a.slug + ' keeps its real publication date');
 });
 
-test('the V3 stories are published with their approved V3 bylines on the deployment date', () => {
- for (const [slug, order, authorId] of CANDIDATES) {
+test('the released V3 stories are published with their approved V3 bylines on the deployment date', () => {
+ for (const [slug, order, authorId] of RELEASED_V3) {
   const a = bySlug(slug);
   assert.equal(a.status, 'published');
   assert.equal(a.releaseOrder, order);
@@ -53,6 +59,24 @@ test('the V3 stories are published with their approved V3 bylines on the deploym
  for (const slug of LEGACY) assert.equal(bySlug(slug).author, null, 'no name is assigned retrospectively to ' + slug);
 });
 
+test('release candidates carry no publication date and stay out of every public page until released', () => {
+ for (const a of CANDIDATES) {
+  assert.equal(a.authorApproved, false, a.slug + ': the approval flag is set together with the actual publication date');
+  assert.ok(a.published == null, a.slug + ' is not dated');
+  assert.ok(a.updated == null, a.slug + ' has no updated date');
+  assert.ok(Number.isInteger(a.releaseOrder) && a.releaseOrder > 0, a.slug + ' has a release order');
+  assert.ok(a.author && a.author === authors[a.authorId], a.slug + ' carries a complete approved byline record');
+  assert.ok(!articles.includes(a), a.slug + ' is not published');
+ }
+ assert.equal(new Set(allArticles.filter(a => a.releaseOrder).map(a => a.releaseOrder)).size, allArticles.filter(a => a.releaseOrder).length, 'release orders are unique');
+ const rendered = [home(), ideasPage(), ...articles.map(articlePage)].join('');
+ for (const a of heldArticles) {
+  assert.ok(!rendered.includes('/ideas-hub/' + a.slug), a.slug + ' URL leaked');
+  assert.ok(!rendered.includes(a.title), a.slug + ' title leaked');
+  assert.ok(!rendered.includes(a.image.src.replace('.webp', '')), a.slug + ' image leaked');
+ }
+});
+
 test('publishing requires an approved byline, a real past or present date and no scheduling', () => {
  const published = {...composableModule, authorApproved: false};
  assert.throws(() => checkArticle(published), /byline for Suganth is not approved/);
@@ -66,7 +90,6 @@ test('publishing requires an approved byline, a real past or present date and no
 });
 
 test('a held story never appears in the Hub; every published story is linked and rendered', () => {
- assert.deepEqual(heldArticles, []);
  const heldList = hold(V3);
  const hub = ideasPage(heldList);
  for (const a of heldList.filter(x => x.status !== 'published')) {
@@ -79,8 +102,10 @@ test('a held story never appears in the Hub; every published story is linked and
  assert.ok(!/\[\[[a-z0-9-]+\|/.test(rendered), 'unresolved [[article|anchor]] reference rendered');
 });
 
-test('publication counts: 0, 1, 2 and 3 releases give 3, 4, 5 and 6 Hub cards and always three on the homepage', () => {
- for (const [n, expected] of [[0, 3], [1, 4], [2, 5], [3, 6]]) {
+test('publication counts: each release adds exactly one Hub card and the homepage always shows three', () => {
+ const base = publishedArticles(hold(V3)).length;
+ for (let n = 0; n <= V3.length; n++) {
+  const expected = base + n;
   const list = hold(V3.slice(n));
   assert.equal(cards(ideasPage(list)).length, expected, n + ' releases');
   assert.equal(new Set(cards(ideasPage(list))).size, expected, 'no duplicate cards');
@@ -88,7 +113,7 @@ test('publication counts: 0, 1, 2 and 3 releases give 3, 4, 5 and 6 Hub cards an
  }
  // The actual release: three on the same day, so the homepage shows 3, 2, 1 and the Hub all six.
  assert.deepEqual(homepageArticles().map(a => a.slug), ['ai-agents-vs-chatbots-vs-copilots', 'website-to-crm-lead-capture', 'composable-cdp-vs-traditional-cdp']);
- assert.deepEqual(cards(ideasPage()), SIX);
+ assert.deepEqual(cards(ideasPage()), articles.map(a => a.slug), 'the Hub shows every published story, newest first');
  assert.ok(['ai-agents-vs-chatbots-vs-copilots', 'website-to-crm-lead-capture', 'composable-cdp-vs-traditional-cdp'].every(slug => home().includes('/ideas-hub/' + slug)), 'the homepage shows the three new stories');
 });
 
@@ -120,7 +145,8 @@ test('Another perspective: shared tags first, then category, then newest; three 
  for (const a of publishedArticles(withdrawn)) assert.ok(!relatedArticles(a, withdrawn).some(r => r.slug === 'composable-cdp-vs-traditional-cdp'));
 });
 
-test('with six public stories every article shows three related cards in the full editorial row', () => {
+test('with at least four public stories every article shows three related cards in the full editorial row', () => {
+ assert.ok(articles.length > RELATED_LIMIT);
  for (const a of articles) assert.match(articlePage(a), /class="editorial-grid related-grid related-three"/, a.slug);
 });
 
@@ -192,8 +218,13 @@ test('the release preview is refused on an indexable build', () => {
  const r = spawnSync(process.execPath, ['--input-type=module', '-e', "await import('./src/content/articles/index.mjs')"], {cwd: root, env: {...process.env, IDEAS_PREVIEW: 'release', SITE_INDEXABLE: 'true'}, encoding: 'utf8'});
  assert.notEqual(r.status, 0);
  assert.match(r.stderr, /cannot be used for an indexable build/);
- const ok = spawnSync(process.execPath, ['--input-type=module', '-e', "const m=await import('./src/content/articles/index.mjs');console.log(m.articles.length)"], {cwd: root, env: {...process.env, IDEAS_PREVIEW: 'release', IDEAS_PREVIEW_DATE: '2026-12-22', SITE_INDEXABLE: 'false'}, encoding: 'utf8'});
- assert.equal(ok.stdout.trim(), '6', 'the local preview shows all six');
+ const ok = spawnSync(process.execPath, ['--input-type=module', '-e', "const m=await import('./src/content/articles/index.mjs');console.log(JSON.stringify(m.articles.map(a=>[a.slug,a.published,a.preview===true])))"], {cwd: root, env: {...process.env, IDEAS_PREVIEW: 'release', IDEAS_PREVIEW_DATE: '2026-12-22', SITE_INDEXABLE: 'false'}, encoding: 'utf8'});
+ assert.equal(ok.status, 0, ok.stderr);
+ const shown = JSON.parse(ok.stdout);
+ assert.equal(shown.length, PUBLISHED.length + CANDIDATES.length, 'the local preview shows every published story and every release candidate');
+ for (const a of CANDIDATES) assert.ok(shown.some(([slug, date, preview]) => slug === a.slug && date === '2026-12-22' && preview), a.slug + ' carries the provisional preview date');
+ for (const a of PUBLISHED) assert.ok(shown.some(([slug, date, preview]) => slug === a.slug && date === a.published && !preview), a.slug + ' keeps its real date');
+ for (const a of allArticles.filter(x => x.status === 'draft')) assert.ok(!shown.some(([slug]) => slug === a.slug), a.slug + ' drafts never preview');
 });
 
 test('no unreleased story from the private catalogue exists anywhere in the repository', {skip: !loadPrivateCatalogue() && 'private catalogue not present on this machine'}, () => {
@@ -209,5 +240,6 @@ test('no unreleased story from the private catalogue exists anywhere in the repo
    for (const t of entry.titles) assert.ok(!text.includes(t), `private title of ${entry.slug} in ${path.relative(root, file)}`);
   }
  }
- assert.equal(catalogue.length, 19, 'the catalogue holds the 17 later V3 stories and the two older drafts');
+ assert.ok(catalogue.length > 0, 'the private catalogue was read');
+ for (const entry of catalogue) assert.ok(!allArticles.some(a => a.slug === entry.slug), entry.slug + ' is in the registry: move it out of the catalogue articles folder before adding it');
 });

@@ -31,7 +31,7 @@ scripts/build.mjs assembles the pages, shared layout and SEO. Five CSS layers co
 | /ideas-hub/choosing-the-right-cdp-for-your-growth-stage | CDP guide; articlePage |
 | /ideas-hub/why-ai-needs-human-centered-strategy | Practical AI perspective; articlePage |
 | /ideas-hub/3-common-mistakes-in-martech-implementation | Implementation/adoption article; articlePage |
-| /ideas-hub/{slug} for each further public article | One route per published article in src/content/articles. The three Phase 1 V3 stories (composable-cdp-vs-traditional-cdp, website-to-crm-lead-capture, ai-agents-vs-chatbots-vs-copilots) were published on 22 December 2026, taking the site from 29 to 32 routes. Unreleased stories have no route and stay in the private catalogue; see CONTENT_GUIDE.md |
+| /ideas-hub/{slug} for each further public article | One route per published article in src/content/articles. The three Phase 1 V3 stories (composable-cdp-vs-traditional-cdp, website-to-crm-lead-capture, ai-agents-vs-chatbots-vs-copilots) were published on 22 December 2026, taking the site from 29 to 32 routes. Three release candidates (crm-implementation-roadmap, first-party-data-strategy, ai-lead-qualification-agent) have no route until published; once released they take the site to 35 routes. Unreleased stories have no route and stay in the private catalogue; see CONTENT_GUIDE.md |
 | /about | Belief, business, delivery model and product mindset; aboutPage |
 | /contact | Enquiry UI and configurable delivery; contactPage |
 | /platforms | Five approved categories, 22 entries and LeadRyze CRM first; platformDirectory |

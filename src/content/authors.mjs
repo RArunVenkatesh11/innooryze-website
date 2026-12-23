@@ -8,7 +8,8 @@
 export const authors = {
  suganth: {name: 'Suganth', title: 'Senior Dev', linkedin: 'https://www.linkedin.com/in/suganth-devops/'},
  kavya: {name: 'Kavya R', title: 'Head of Marketing & Partnership', linkedin: 'https://www.linkedin.com/in/r-kavya-sri-780863b1/'},
- karpagavalli: {name: 'Karpagavalli', title: 'Director', linkedin: 'https://www.linkedin.com/in/karpagavalli-r-90a44939a/'}
+ karpagavalli: {name: 'Karpagavalli', title: 'Director', linkedin: 'https://www.linkedin.com/in/karpagavalli-r-90a44939a/'},
+ balaji: {name: 'Balaji', title: 'MarTech Dev', linkedin: 'https://www.linkedin.com/in/sribalajic/'}
 };
 
 const PROFILE = /^https:\/\/www\.linkedin\.com\/in\/[a-zA-Z0-9-]+\/$/;
