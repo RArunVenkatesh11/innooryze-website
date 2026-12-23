@@ -105,6 +105,30 @@ Choose a platform by testing it against two or three real customer journeys, wit
 
 Source: https://innooryze.com/platforms
 
+### What does Salesforce consulting with InnooRyze cover?
+
+It covers the way your team wins and serves customers in Salesforce: who owns a record, which stages a deal passes through, what connects to it and how people keep it current. We can start with a review of what you already run, or help you plan a first setup around one live deal.
+
+Source: https://innooryze.com/platforms/salesforce
+
+### What does Adobe consulting with InnooRyze cover?
+
+It covers the products a customer journey really uses, from content in Adobe Experience Manager to campaigns in Marketo Engage or Adobe Campaign, profiles in Adobe Experience Platform and measurement in Adobe Analytics. We scope one journey first, then connect the products it needs.
+
+Source: https://innooryze.com/platforms/adobe
+
+### What does Braze consulting with InnooRyze cover?
+
+It covers the messages customers receive and everything that decides whether they should: the events, permissions, entry rules, exits and handovers behind each journey. We usually start with one lifecycle moment, such as onboarding, and prove it works, including the point where it should stop, before adding more.
+
+Source: https://innooryze.com/platforms/braze
+
+### What does Segment consulting with InnooRyze cover?
+
+It covers how customer events are collected, named, checked and sent to the tools that use them. We agree a tracking plan, connect the sources you trust, test how identities are matched and follow one use case all the way through to a real action.
+
+Source: https://innooryze.com/platforms/segment
+
 ### What does InnooRyze do?
 
 InnooRyze is a Growth Systems, MarTech and AI consulting and product company. It designs and builds websites and customer experiences, implements and connects CRM and marketing platforms, puts customer data to use, and builds AI agents that work inside those systems.

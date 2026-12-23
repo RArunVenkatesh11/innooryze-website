@@ -45,7 +45,7 @@ export const siteAssets = {
         "srcset": "/assets/images/home/home-selected-work-treffer-technologies-800.webp 800w, /assets/images/home/home-selected-work-treffer-technologies.webp 1600w"
       }
     ],
-    "social": "/assets/images/home/home-social.jpg",
+    "social": "/assets/images/home/home-share.jpg",
     "background": "/assets/images/home/home-social.jpg"
   },
   "/growth-systems": {

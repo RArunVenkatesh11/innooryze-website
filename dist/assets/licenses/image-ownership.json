@@ -46,6 +46,17 @@
   {
     "route": "/",
     "role": "social",
+    "file": "/assets/images/home/home-share.jpg",
+    "originalAsset": "/assets/film-global-city-poster.jpg",
+    "dimensions": [
+      1200,
+      630
+    ],
+    "sha256": "d0c467e70dab89220b8ec24a27c247ced3e9ef4f55687777b0203b4923cd7fab"
+  },
+  {
+    "route": "/",
+    "role": "background",
     "file": "/assets/images/home/home-social.jpg",
     "originalAsset": "/assets/film-global-city-poster.jpg",
     "dimensions": [

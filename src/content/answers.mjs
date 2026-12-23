@@ -92,5 +92,61 @@ export const answers = {
    ['How you would leave', 'Ask how your data comes out before you put it in']
   ],
   after: ['/growth-systems/martech-consulting-enablement', 'How we approach platform work']
+ },
+ '/platforms/salesforce': {
+  question: 'What does Salesforce consulting with InnooRyze cover?',
+  answer: 'It covers the way your team wins and serves customers in Salesforce: who owns a record, which stages a deal passes through, what connects to it and how people keep it current. We can start with a review of what you already run, or help you plan a first setup around one live deal.',
+  caption: 'What the Salesforce work covers',
+  columns: ['Part of the work', 'What we need from you', 'What you should have at the end'],
+  rows: [
+   ['Review', 'Access to the current setup and the people who use it', 'A list of what to keep, fix, connect or retire'],
+   ['Process design', 'One live deal or case, followed from first contact to close', 'Stages, required fields and owners the team agrees on'],
+   ['Integrations', 'A list of the systems that read or write customer records', 'Tested connections, with a rule for failures and duplicates'],
+   ['Migration', 'A sample of difficult records and your retention rules', 'A rehearsed import with every open deal owned'],
+   ['Adoption', 'Managers who will run their meetings from Salesforce', 'A trained team and a named owner for changes']
+  ],
+  after: ['/growth-systems/martech-consulting-enablement', 'How we approach CRM work']
+ },
+ '/platforms/adobe': {
+  question: 'What does Adobe consulting with InnooRyze cover?',
+  answer: 'It covers the products a customer journey really uses, from content in Adobe Experience Manager to campaigns in Marketo Engage or Adobe Campaign, profiles in Adobe Experience Platform and measurement in Adobe Analytics. We scope one journey first, then connect the products it needs.',
+  caption: 'Which Adobe product does which job',
+  columns: ['Product', 'Its job in the journey', 'What to settle before work starts'],
+  rows: [
+   ['Experience Manager', 'Creates, approves and publishes content', 'Who writes, who approves and which content is reused'],
+   ['Marketo Engage', 'Runs lead nurturing and marketing automation', 'When a lead passes to sales, and who accepts it'],
+   ['Adobe Campaign', 'Plans and sends campaigns across channels', 'Audiences, permissions and who may send'],
+   ['Experience Platform', 'Brings customer data into shared profiles', 'Which identifiers and sources can be trusted'],
+   ['Adobe Analytics', 'Shows how people use the experience', 'The decisions each report should support']
+  ],
+  after: ['/growth-systems/experience-design-enablement', 'How we design the experience first']
+ },
+ '/platforms/braze': {
+  question: 'What does Braze consulting with InnooRyze cover?',
+  answer: 'It covers the messages customers receive and everything that decides whether they should: the events, permissions, entry rules, exits and handovers behind each journey. We usually start with one lifecycle moment, such as onboarding, and prove it works, including the point where it should stop, before adding more.',
+  caption: 'What the Braze work covers',
+  columns: ['Part of the work', 'What we need from you', 'What you should have at the end'],
+  rows: [
+   ['Journey design', 'One customer moment that matters and its owner', 'Entry, exit and exclusion rules the team can explain'],
+   ['Data and events', 'The systems that know what the customer did', 'A short, agreed list of events and attributes'],
+   ['Permissions', 'Your consent records and the rules you follow', 'Messages that respect each customer’s choices'],
+   ['Testing', 'Sample customers, including awkward cases', 'Proof that a journey stops when it should'],
+   ['Handover', 'The people who will run campaigns', 'A review routine and an owner for each journey']
+  ],
+  after: ['/growth-systems/martech-consulting-enablement', 'How we approach marketing automation']
+ },
+ '/platforms/segment': {
+  question: 'What does Segment consulting with InnooRyze cover?',
+  answer: 'It covers how customer events are collected, named, checked and sent to the tools that use them. We agree a tracking plan, connect the sources you trust, test how identities are matched and follow one use case all the way through to a real action.',
+  caption: 'What the Segment work covers',
+  columns: ['Part of the work', 'What we need from you', 'What you should have at the end'],
+  rows: [
+   ['Tracking plan', 'The decision or experience the data should support', 'Event names, definitions and owners in one place'],
+   ['Sources', 'Access to the website, app and systems that hold events', 'Connected sources with quality checks'],
+   ['Identity', 'The identifiers each system uses for a customer', 'Matching rules tested on shared and duplicate records'],
+   ['Destinations', 'The tools that will act on the data', 'One use case working from collection to action'],
+   ['Ownership', 'Someone who can approve changes to tracking', 'A routine for adding, changing and removing events']
+  ],
+  after: ['/growth-systems/data-intelligence-activation', 'How we approach customer data']
  }
 };
