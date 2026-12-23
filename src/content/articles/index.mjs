@@ -26,9 +26,12 @@ import martechMistakes from './3-common-mistakes-in-martech-implementation.mjs';
 import composable from './composable-cdp-vs-traditional-cdp.mjs';
 import leadCapture from './website-to-crm-lead-capture.mjs';
 import agentsVs from './ai-agents-vs-chatbots-vs-copilots.mjs';
+import crmRoadmap from './crm-implementation-roadmap.mjs';
+import firstPartyData from './first-party-data-strategy.mjs';
+import leadQualification from './ai-lead-qualification-agent.mjs';
 
 // Registry order is the last tie-break when two articles share a publication date and release order.
-const registry = [cdp, humanAi, martechMistakes, composable, leadCapture, agentsVs];
+const registry = [cdp, humanAi, martechMistakes, composable, leadCapture, agentsVs, crmRoadmap, firstPartyData, leadQualification];
 
 // The Ideas Hub filters, in this order, always. A topic with no published article keeps its filter and shows the
 // Hub's existing empty state. Every article belongs to exactly one of these categories.

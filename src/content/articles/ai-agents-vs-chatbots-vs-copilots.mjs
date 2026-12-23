@@ -1,5 +1,5 @@
 // Phase 1 V3 article 3 of 3. Text, byline, tags and image are the V3 handoff's, copied verbatim.
-// Published 21 December 2026, the deployment date, after Karpagavalli approved the final text and named byline
+// Published 22 December 2026, the deployment date, after Karpagavalli approved the final text and named byline
 // (owner confirmation, 21 December 2026). See docs/CONTENT_GUIDE.md.
 export default {
  "slug": "ai-agents-vs-chatbots-vs-copilots",
@@ -7,8 +7,8 @@ export default {
  "releaseOrder": 3,
  "authorId": "karpagavalli",
  "authorApproved": true,
- "published": "2026-12-21",
- "updated": "2026-12-21",
+ "published": "2026-12-22",
+ "updated": "2026-12-22",
  "title": "Chatbot, copilot or AI agent? Ask all three to move a delivery.",
  "seoTitle": "AI Agents vs Chatbots vs Copilots",
  "metaDescription": "Give three tools the same delivery request. See which can explain a policy, help a colleague or make an authorised change.",

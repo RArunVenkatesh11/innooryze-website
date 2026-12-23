@@ -19,6 +19,8 @@ import {captureAttribution} from './attribution.js';
 initConsent(analyticsConfig);
 captureAttribution();
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],root=document.documentElement;
+// The footer year is written at build time; the visitor's clock moves it forward on 1 January without a rebuild. It never goes below the build year.
+for(const el of $$('[data-current-year]')){const year=new Date().getFullYear();if(year>Number(el.textContent))el.textContent=String(year);}
 const motionStopped=motion.stopped;
 function reflectMotionControl(){const button=$('.motion-toggle');if(!button)return;const reduced=motion.reduced();button.disabled=reduced;button.setAttribute('aria-pressed',String(motionStopped()));button.setAttribute('aria-label',reduced?'Reduced motion enabled':motionStopped()?'Play motion':'Pause motion');button.dataset.icon=reduced?'reduced':motionStopped()?'play':'pause';}
 $('.motion-toggle')?.addEventListener('click',()=>motion.setPaused(!motionStopped()));

@@ -1,5 +1,5 @@
 // Phase 1 V3 article 2 of 3. Text, byline, tags and image are the V3 handoff's, copied verbatim.
-// Published 21 December 2026, the deployment date, after Kavya R approved the final text and named byline
+// Published 22 December 2026, the deployment date, after Kavya R approved the final text and named byline
 // (owner confirmation, 21 December 2026). See docs/CONTENT_GUIDE.md.
 export default {
  "slug": "website-to-crm-lead-capture",
@@ -7,8 +7,8 @@ export default {
  "releaseOrder": 2,
  "authorId": "kavya",
  "authorApproved": true,
- "published": "2026-12-21",
- "updated": "2026-12-21",
+ "published": "2026-12-22",
+ "updated": "2026-12-22",
  "title": "The form said thank you. Did anyone get the enquiry?",
  "seoTitle": "Website to CRM Lead Capture",
  "metaDescription": "Trace an enquiry from a website receipt to a salesperson’s first useful reply. Separate missing records from unassigned and overdue requests.",

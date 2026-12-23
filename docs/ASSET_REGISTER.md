@@ -123,7 +123,7 @@ Before introducing a replacement: record origin, creator, license/owner permissi
 
 Every Ideas Hub card (homepage, Ideas Hub library and related articles) uses its article's own hero, images/ideas-hub/articles/<folder>/article-hero(.webp, -800.webp). The earlier per-placement copies of the three original articles' heroes (home/home-ideas-*, ideas-hub/ideas-hub-ideas-* and the cross-copies under each article folder, 24 files in all) were byte-identical duplicates. They were removed in December 2026 and nothing references them. Replacing an article hero therefore updates its cards too. The card labels sit on a subtle top scrim, so a replacement image does not need a dark top edge.
 
-## Ideas Hub article illustrations (Phase 1 V3 stories, published 21 December 2026)
+## Ideas Hub article illustrations (Phase 1 V3 stories, published 22 December 2026)
 
 Supplied with the Phase 1 V3 handoff as generated editorial illustrations (credit: Generated editorial illustration; source: OpenAI image generation). Conceptual images: they do not depict real people, products, staff or client work. Each is the article's own pair at 1600x1067 and 800x534 WebP, copied byte for byte from the handoff, and was withheld from every build until its article was published (21 December 2026); all three now ship. The provenance is also stored in each article's imageCredit and listed on /credits once the article is public. They are recorded in public/assets/licenses/image-ownership.json now; the build drops the entries of any held article from the shipped copy, so they appear in dist only once the article is published.
 
@@ -132,3 +132,13 @@ Supplied with the Phase 1 V3 handoff as generated editorial illustrations (credi
 | composable-cdp-vs-traditional-cdp | images/ideas-hub/articles/composable-cdp-vs-traditional-cdp/article-hero(.webp, -800.webp) | Overlapping blades of a camera aperture reflect teal and amber. | Individual parts create a single opening. |
 | website-to-crm-lead-capture | images/ideas-hub/articles/website-to-crm-lead-capture/article-hero(.webp, -800.webp) | An orange envelope slips between two pale stone slabs. | A lost enquiry made physical. |
 | ai-agents-vs-chatbots-vs-copilots | images/ideas-hub/articles/ai-agents-vs-chatbots-vs-copilots/article-hero(.webp, -800.webp) | A blue photogram shows an ear trumpet, a pen and open scissors. | Listening, drafting and acting have different consequences. |
+
+## Ideas Hub article illustrations (release candidates, not yet published)
+
+Same source, credit, format and dimensions as above, copied byte for byte from the Phase 1 V3 handoff and recorded in public/assets/licenses/image-ownership.json. Normal and production builds withhold them until their article is published; only the local release preview shows them.
+
+| Article | Files | Alt text | Why it fits |
+| --- | --- | --- | --- |
+| crm-implementation-roadmap | images/ideas-hub/articles/crm-implementation-roadmap/article-hero(.webp, -800.webp) | Two colleagues compare an order with a ledger in a parts shop. | A shared record matters when a colleague picks up the order. |
+| first-party-data-strategy | images/ideas-hub/articles/first-party-data-strategy/article-hero(.webp, -800.webp) | A droplet falls from a leaf towards concentric ripples. | A single first-hand detail can change later interactions. |
+| ai-lead-qualification-agent | images/ideas-hub/articles/ai-lead-qualification-agent/article-hero(.webp, -800.webp) | A woman takes notes while listening on a desk phone. | The second sentence can change who should receive the call. |

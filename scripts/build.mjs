@@ -123,4 +123,4 @@ fs.writeFileSync(path.join(root,previewRelease?'.preview-release-routes.json':'s
 const env=describeEnvironment();
 console.log(`${env.indexable?'INDEXABLE':'NOINDEX'} (${env.source}) · withheld ${excludedFromDist.length} unreferenced source/iteration files · Built ${pages.length} complete, statically rendered routes.`);
 const held=allArticles.filter(a=>!isPublished(a));
-console.log(`Ideas Hub: ${allArticles.length-held.length} public article(s)${previewRelease?` (RELEASE PREVIEW: candidates shown on provisional date ${previewDate}, output ${outName})`:''}; ${held.length} held back: ${held.map(a=>a.slug+' ['+a.status+(a.authorId&&!a.authorApproved?', byline awaiting author approval':'')+']').join(', ')||'none'}.`);
+console.log(`Ideas Hub: ${allArticles.length-held.length} public article(s)${previewRelease?` (RELEASE PREVIEW: candidates shown on provisional date ${previewDate}, output ${outName})`:''}; ${held.length} held back: ${held.map(a=>a.slug+' ['+a.status+(a.authorId&&!a.authorApproved?', undated: authorApproved and the date are set at release':'')+']').join(', ')||'none'}.`);
