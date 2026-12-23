@@ -369,3 +369,15 @@ main :is(.hero-art figcaption,.stage-story-label,.stage-story-flow li,.signature
 .answer-table td:before{content:attr(data-label);display:block;font-size:14px;color:#4c676d}
 .check-options span{padding:0 16px}
 .check-stage+.check-stage{margin-top:36px}}
+
+/* Article tables on phones: every row becomes a labelled group, so no column is hidden off the side. The markup carries explicit table roles. */
+@media(max-width:760px){.article-table{overflow-x:visible}
+.article-table table{min-width:0;border-top:1px solid #d3e0e3}
+.article-table :is(table,caption,tbody,tr,th,td){display:block;width:auto}
+.article-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.article-table tr{border-bottom:1px solid #d3e0e3;padding:18px 0}
+.article-table tbody :is(th,td){border:0;padding:0}
+.article-table tbody th{font-size:18px}
+.article-table td{margin-top:10px}
+.article-table td:not(:only-of-type):before{content:attr(data-label);display:block;font-size:14px;color:#4c676d}
+.article-table tbody td{color:#38545a}}

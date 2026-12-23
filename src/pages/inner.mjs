@@ -97,7 +97,7 @@ function articleBlocks(blocks){
    case 'paragraph':case 'quote':return `<p>${b.html}</p>`;
    case 'note':return `<p><strong>${b.labelHtml}</strong><br>${b.html}</p>`;
    case 'list':return `<ul>${b.itemsHtml.map(x=>`<li>${x}</li>`).join('')}</ul>`;
-   case 'table':{const [head,...rows]=b.rowsHtml;return `<div class="article-table" role="region" aria-label="${esc(b.rows[0].join(', '))}" tabindex="0"><table><thead><tr>${head.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((x,i)=>i?`<td>${x}</td>`:`<th scope="row">${x}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;}
+   case 'table':{const [head,...rows]=b.rowsHtml;return `<div class="article-table" role="region" aria-label="${esc(b.rows[0].join(', '))}" tabindex="0"><table role="table"><thead role="rowgroup"><tr role="row">${head.map(x=>`<th role="columnheader" scope="col">${x}</th>`).join('')}</tr></thead><tbody role="rowgroup">${rows.map(r=>`<tr role="row">${r.map((x,i)=>i?`<td role="cell" data-label="${esc(b.rows[0][i])}">${x}</td>`:`<th role="rowheader" scope="row">${x}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;}
   }
  }).join('')+(open?'</section>':'');
 }
@@ -105,6 +105,6 @@ function articleBlocks(blocks){
 function authorBio(p){return `<div id="author-bio" class="article-author"><p>Written by <strong>${esc(p.name)}</strong><br>${esc(p.title)} · InnooRyze</p><a class="text-link" href="${esc(p.linkedin)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(p.name)} on LinkedIn (opens in a new tab)">LinkedIn<span aria-hidden="true">${arrowUpRight()}</span></a></div>`;}
 function articleSection(section,i){
  if(Array.isArray(section)){const [h,p,subsections=[]]=section;return `<section id="section-${i}"><h2>${h}</h2><p>${p}</p>${subsections.map(([sh,sp])=>`<h3>${sh}</h3><p>${sp}</p>`).join('')}</section>`;}
- const block=b=>typeof b==='string'?`<p>${b}</p>`:b.h3?`<h3>${b.h3}</h3>`:b.ul?`<ul>${b.ul.map(x=>`<li>${x}</li>`).join('')}</ul>`:b.ol?`<ol>${b.ol.map(x=>`<li>${x}</li>`).join('')}</ol>`:`<div class="article-table" role="region" aria-label="${esc(b.table.caption)}" tabindex="0"><table><caption>${b.table.caption}</caption><thead><tr>${b.table.head.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${b.table.rows.map(([first,...rest])=>`<tr><th scope="row">${first}</th>${rest.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+ const block=b=>typeof b==='string'?`<p>${b}</p>`:b.h3?`<h3>${b.h3}</h3>`:b.ul?`<ul>${b.ul.map(x=>`<li>${x}</li>`).join('')}</ul>`:b.ol?`<ol>${b.ol.map(x=>`<li>${x}</li>`).join('')}</ol>`:`<div class="article-table" role="region" aria-label="${esc(b.table.caption)}" tabindex="0"><table role="table"><caption>${b.table.caption}</caption><thead role="rowgroup"><tr role="row">${b.table.head.map(x=>`<th role="columnheader" scope="col">${x}</th>`).join('')}</tr></thead><tbody role="rowgroup">${b.table.rows.map(([first,...rest])=>`<tr role="row"><th role="rowheader" scope="row">${first}</th>${rest.map((x,i)=>`<td role="cell" data-label="${esc(b.table.head[i+1])}">${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
  return `<section id="section-${i}"><h2>${section.heading}</h2>${section.body.map(block).join('')}</section>`;
 }

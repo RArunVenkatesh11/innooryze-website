@@ -177,9 +177,9 @@ test('V3 articles render opening paragraphs, stable section ids, plain quotes an
 test('V3 tables and source links are accessible and open external sources safely', () => {
  const a = bySlug('composable-cdp-vs-traditional-cdp');
  const html = articlePage(a);
- assert.match(html, /<div class="article-table" role="region" aria-label="Decision, Composable approach, Integrated approach" tabindex="0"><table><thead>/);
- assert.match(html, /<th scope="col">Decision<\/th>/);
- assert.match(html, /<th scope="row">Where do we correct a bad match\?<\/th>/);
+ assert.match(html, /<div class="article-table" role="region" aria-label="Decision, Composable approach, Integrated approach" tabindex="0"><table role="table"><thead role="rowgroup">/);
+ assert.match(html, /<th role="columnheader" scope="col">Decision<\/th>/);
+ assert.match(html, /<th role="rowheader" scope="row">Where do we correct a bad match\?<\/th>/);
  assert.match(html, /<a href="https:\/\/hightouch\.com\/blog\/composable-cdp" target="_blank" rel="noopener noreferrer">Hightouch describes a warehouse approach<\/a>/);
 });
 
