@@ -69,7 +69,7 @@ export const stories = {
   stages: [
    {name: 'Due a message', count: 40, today: 'Each one had done something worth a reply, a reminder or a thank you.', connected: 'The events that deserve a message are agreed and recorded the same way everywhere.'},
    {name: 'One clear record', count: 34, today: 'Six appeared more than once. Each system knew half the story.', fix: 'Join records into one profile', connected: 'Agreed rules join the records. Doubtful matches wait for a person.',
-    title: 'One person, two records.', kept: 'The two records were joined, so the history was complete.', reasons: ['Two email addresses made two people.', 'The shop and the CRM spelled the name differently.', 'An old import had created a copy.']},
+    title: 'One person, two records.', kept: 'The two records were joined, so the history was complete.', reasons: ['Two email addresses made two people.', 'Two systems spelled the name differently.', 'An old import had created a copy.']},
    {name: 'In the right group', count: 29, today: 'Five sat in the wrong group. The list was old, or a recent change never reached it.', fix: 'Keep groups up to date', connected: 'Groups change when the {person} does, and people leave them on time.',
     title: 'In the wrong group.', kept: 'The group updated the same day, so they were in the right one.', reasons: ['The list was exported last month.', 'A recent change never reached the list.', 'Nobody had set a rule for leaving the group.']},
    {name: 'Right message', count: 25, today: 'Four got a message that no longer fitted, or had asked not to get it.', fix: 'Check once more before sending', connected: 'Each message checks permission and the latest activity before it goes.',
