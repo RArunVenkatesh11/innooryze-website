@@ -389,3 +389,12 @@ No live enquiry endpoint, spam provider or consent/analytics provider has been s
 ## Asset status
 
 The licensed illustrative photographs and original soundtrack are usable production assets and need no mandatory replacement. Stock people are not presented as InnooRyze employees. Treffer Technologies still uses conceptual imagery until approved brand/project media is available. Client outcomes, quotes and screenshots have not been fabricated. LeadRyze's interface is labeled an illustrative demonstration; IMMA uses a real product capture. Max-Seal remains In Progress. Historical media files retained in the source are not automatically loaded by the website.
+
+---
+
+# Search answers and operable enquiry path (23 December 2026)
+
+- Build: 33 canonical routes (one new: /website-to-crm-check). npm test 120 passed; check:production passed.
+- Chromium: 42 URLs at six sizes from 320 x 568 to 1920 x 1080, no horizontal overflow, broken images or script errors. axe-core reported no violations at 390 and 1440 wide.
+- Enquiry path: pointer, touch emulation, keyboard, reduced motion and no JavaScript exercised. Firefox and WebKitGTK exercised at a desktop and a narrow width for the enquiry path and the check page only.
+- Not verified: physical phones, Safari, screen readers, Search Console data, live search or AI-answer visibility.

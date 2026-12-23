@@ -139,3 +139,14 @@ The owner chose these from a second preview on 23 December 2026. The homepage or
 - **Enquiry path** (components/enquiry-path.mjs, styles/evidence.css, public/enquiry.js). One line per enquiry in a 1240 x 372 SVG; red lanes leave where an enquiry is lost, amber points mark where a connected system flags it. It is a worked example, labelled as such at the top and bottom, and tests/evidence.test.mjs keeps its figures equal to the article. Up to 760px the lanes become a row of forty marks per stage with a light crossing the enquiries still in the system. Motion runs only while the section is on screen and stops with the pause control and reduced motion. The two views are radio inputs and need no JavaScript.
 - **Evidence.** Figures and the quotation come from the approved case record. Do not retype them in a page. Illustrative sheets (LeadRyze AI brief, IMMA results, agent boundaries) always carry a visible caption saying they are illustrative.
 - **Contact links** carry the page's subject as an exact Contact option. The closing action takes it from the page's `interest` in scripts/build.mjs.
+
+## Following an enquiry (December 2026)
+
+The enquiry path is now operable, at the owner's request. public/enquiry-model.js holds the example (which of the forty stops where, and why) and public/enquiry.js the behaviour.
+
+- **Follow one enquiry**: press a line (tablet and desktop), press or slide along a row of marks (phones), use the slider, or press Send an enquiry. A light travels the line and stops where the enquiry is lost; the story bar says why. On phones the bar stays under the header after the first interaction, on windows at least 620px tall.
+- **Connect a step**: each step has its own switch, and a lost enquiry offers Connect this step. The lines rejoin, the later counts rise and the monthly result falls. The two whole views remain as radio inputs; when steps are mixed neither is selected.
+- **Entrance**: on first view the lines draw in and one enquiry goes through. Skipped for reduced motion, the pause control or once the visitor has acted. Without JavaScript the two views still switch and the follow controls stay hidden.
+- Counts with every step connected read 40. The copy says the enquiries are caught and that a person still has to reply; do not turn this into a promised result.
+
+Direct answers use .answer (question left, answer right, ruled table below; on phones each row becomes a labelled group). The website to CRM check uses .crm-check with a sticky summary on wide screens and the summary after the questions on phones. It reports open checks, never a score.

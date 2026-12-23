@@ -41,6 +41,7 @@ scripts/build.mjs assembles the pages, shared layout and SEO. Six CSS layers con
 | /platforms/segment | Collection definitions, identity and activation; platformContent |
 | /privacy-policy | Approved privacy policy, 15 sections; policyPage |
 | /terms-and-conditions | Approved terms & conditions, 15 sections; policyPage |
+| /website-to-crm-check | Twelve-question self-check of the path from website form to first useful reply; enquiryCheckPage, content/enquiry-check.mjs. Answers stay in the browser |
 | /credits | Media attribution; noindex, outside sitemap |
 
 /work/maxseal and /work/max-seal both redirect permanently to /work/industrial-valve-digital-experience. That client is published anonymously as "US Industrial Valve Manufacturer": the two alias URLs are the only place the old slug survives anywhere in the source or the build, and they exist solely to preserve the published URLs. Internally the case uses the slug industrial-valve; the route field determines the canonical URL. Do not reintroduce the client name, logo, screenshots or development URL. 404.html must be served with status 404 for unknown paths.

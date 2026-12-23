@@ -4,6 +4,7 @@ import {homepageArticles} from '../content/articles/index.mjs';
 import {link,leadDesk,articlePreview,workFeature} from '../components/layout.mjs';
 import {arrowUpRight,pauseIcon,playIcon,dashIcon,soundBarsIcon} from '../components/icons.mjs';
 import {enquiryPath} from '../components/enquiry-path.mjs';
+import {faqSection} from '../components/faq.mjs';
 import {proofBand} from '../components/proof.mjs';
 const delivery=[
  ['Discover','We follow a real customer enquiry through your website, platforms and team, then agree what good looks like.','What to keep, what to fix and what to connect.'],
@@ -18,4 +19,5 @@ ${enquiryPath()}
 <section class="work section-pad"><div class="work-heading"><div><p class="eyebrow reveal">SELECTED WORK</p><h2 class="reveal">Strategy.<br>Made tangible.</h2></div><p class="reveal">A look at the products and experiences<br>we bring into the world.</p></div>${workCarousel(work.filter(w=>w.featured))}<div class="section-bottom">${link('/work','Explore our work')}<span>Experience. Technology. In action.</span></div></section>
 <section class="platform-teaser section-pad"><div><p class="eyebrow reveal">PLATFORM-AGNOSTIC. OUTCOME-FOCUSED.</p><h2 class="reveal">The right technology.<br>For your ambition.</h2><p class="reveal">We implement CRM, marketing automation and data platforms around your business.</p></div>${platformBlocks()}${link('/platforms','Explore all platforms')}</section>
 <section class="how-we-work section-pad" aria-labelledby="how-title"><div class="how-head"><h2 id="how-title">Start with the business.<br>Stay with the work.</h2><div><p>Not ready for a conversation? IMMA scores your marketing and shows what to improve first.</p><a class="text-link" href="${site.assessmentUrl}" target="_blank" rel="noopener noreferrer">Take the assessment<span aria-hidden="true">${arrowUpRight()}</span></a></div></div><ol>${delivery.map(([name,text,leave])=>`<li><h3>${name}</h3><p>${text}</p><p class="how-leave"><span>You leave with</span>${leave}</p></li>`).join('')}</ol></section>
-<section class="ideas-teaser section-pad"><div class="section-lead"><p class="eyebrow reveal">IDEAS HUB</p><div><h2 class="reveal">A little perspective.<br>A bigger possibility.</h2><p class="reveal">Thinking on experience, technology, data and useful AI.</p></div></div><div class="editorial-grid">${homepageArticles().map(articlePreview).join('')}</div><div class="section-bottom">${link('/ideas-hub','Enter the Ideas Hub')}</div></section>`;}
+<section class="ideas-teaser section-pad"><div class="section-lead"><p class="eyebrow reveal">IDEAS HUB</p><div><h2 class="reveal">A little perspective.<br>A bigger possibility.</h2><p class="reveal">Thinking on experience, technology, data and useful AI.</p></div></div><div class="editorial-grid">${homepageArticles().map(articlePreview).join('')}</div><div class="section-bottom">${link('/ideas-hub','Enter the Ideas Hub')}</div></section>
+${faqSection('/')}`;}

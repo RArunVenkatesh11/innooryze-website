@@ -66,6 +66,9 @@ There is no separate linter. Check changed JS with node --check, run build/test/
 | src/content/policies.mjs; components/policy.mjs | Approved legal content transferred verbatim from the live pages, and the legal page layout |
 | src/config/analytics.mjs | Google tag, deferred GTM container, Search Console token, measured-host allowlist and CSP origins |
 | src/components/enquiry-path.mjs; public/enquiry.js | Homepage enquiry path: the forty-enquiry worked example as an animated diagram, its two views and the volume slider. Figures belong to the website-to-crm-lead-capture article |
+| public/enquiry-model.js | The enquiry path's example data and arithmetic (which enquiry stops where, counts with steps connected); tested against the article |
+| src/content/answers.mjs; components/answer.mjs | One direct answer and comparison table per page; a question belongs to one page |
+| src/content/enquiry-check.mjs; components/enquiry-check.mjs; public/enquiry-check.js | /website-to-crm-check: twelve self-check questions; answers never leave the browser |
 | src/components/proof.mjs | Client evidence outside case pages (homepage proof band, service evidence, client row, work facts), read from the approved case records |
 | src/components/consent.mjs; public/consent.js | Consent bar and preferences dialog markup; the consent gate and the only Google tag loader |
 | src/config/contact.mjs; public/forms.js, lead.js, contact-transport.js, turnstile.js, attribution.js | Contact form: public config and CSP hosts, form states, normalised lead, iframe/postMessage transport, Turnstile, session attribution |

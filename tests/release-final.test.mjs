@@ -47,6 +47,6 @@ test('each platform page has its own useful description, without certification o
     assert.doesNotMatch(p.metaDescription, /behind your growth system/);
   }
   const build = read('scripts/build.mjs');
-  assert.match(build, /add\('\/platforms\/'\+p\.slug,p\.name\+' Platform Expertise',p\.metaDescription,/);
+  assert.match(build, /add\('\/platforms\/'\+p\.slug,p\.metaTitle,p\.metaDescription,/);
   assert.match(build, /'Platform-agnostic consulting and implementation across CRM, marketing automation, customer data, digital experience and analytics, including our LeadRyze CRM\.'/);
 });
