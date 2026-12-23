@@ -131,3 +131,11 @@ Rules live in src/styles/enhance.css unless noted. Pending owner review.
 - **Older browsers:** the build writes a vh fallback before every svh declaration.
 - **Notched phones:** `--pad` never falls below the safe-area insets (`viewport-fit=cover`).
 - **Forms:** fields are 16px, so iOS Safari does not zoom on focus.
+
+## Enquiry path and client evidence (December 2026)
+
+The owner chose these from a second preview on 23 December 2026. The homepage order is now film hero, Dynalektric proof band, enquiry path, two-pillar story, products, work, platforms, how we work, Ideas Hub. The hero actions are Start a Conversation and a link to the enquiry path.
+
+- **Enquiry path** (components/enquiry-path.mjs, styles/evidence.css, public/enquiry.js). One line per enquiry in a 1240 x 372 SVG; red lanes leave where an enquiry is lost, amber points mark where a connected system flags it. It is a worked example, labelled as such at the top and bottom, and tests/evidence.test.mjs keeps its figures equal to the article. Up to 760px the lanes become a row of forty marks per stage with a light crossing the enquiries still in the system. Motion runs only while the section is on screen and stops with the pause control and reduced motion. The two views are radio inputs and need no JavaScript.
+- **Evidence.** Figures and the quotation come from the approved case record. Do not retype them in a page. Illustrative sheets (LeadRyze AI brief, IMMA results, agent boundaries) always carry a visible caption saying they are illustrative.
+- **Contact links** carry the page's subject as an exact Contact option. The closing action takes it from the page's `interest` in scripts/build.mjs.

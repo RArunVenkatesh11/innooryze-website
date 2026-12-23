@@ -275,6 +275,11 @@ Scope: the owner-approved homepage "Two pillars" story on tablet/mobile, AI word
 The approved design was preserved. This pass completed the homepage AI contrast/sequence refinement, the approved platform taxonomy and five-brand teaser, original-logo format normalization, independent page/section media and their maintenance documentation. Interaction QA continued after the completed six-size audit; that route/layout matrix was not repeated.
 
 
+
+## 23 December 2026: enquiry path and client evidence
+
+117 automated tests and the production check pass. Chromium at six sizes over all 41 URLs: no sideways scroll or script errors. axe-core over the canonical pages at 390 and 1440px: no violations. Three pages each loaded in Firefox and WebKitGTK at phone and desktop widths. Pinned stories keep their previous mode at 18 sizes. Not run: physical phones, Safari itself, the contact-form browser suite, a live enquiry.
+
 ## Device and readability pass (23 December 2026)
 
 - **Chrome (headless):** 41 URLs at six sizes from 320x568 to 1920x1080: no sideways scrolling, no broken images, no script errors, no text set below 11px.

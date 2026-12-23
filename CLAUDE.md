@@ -65,11 +65,13 @@ There is no separate linter. Check changed JS with node --check, run build/test/
 | scripts/validate-schema.mjs | Structured-data rules: schema must be supported by visible content; no offers/ratings/reviews/offices |
 | src/content/policies.mjs; components/policy.mjs | Approved legal content transferred verbatim from the live pages, and the legal page layout |
 | src/config/analytics.mjs | Google tag, deferred GTM container, Search Console token, measured-host allowlist and CSP origins |
+| src/components/enquiry-path.mjs; public/enquiry.js | Homepage enquiry path: the forty-enquiry worked example as an animated diagram, its two views and the volume slider. Figures belong to the website-to-crm-lead-capture article |
+| src/components/proof.mjs | Client evidence outside case pages (homepage proof band, service evidence, client row, work facts), read from the approved case records |
 | src/components/consent.mjs; public/consent.js | Consent bar and preferences dialog markup; the consent gate and the only Google tag loader |
 | src/config/contact.mjs; public/forms.js, lead.js, contact-transport.js, turnstile.js, attribution.js | Contact form: public config and CSP hosts, form states, normalised lead, iframe/postMessage transport, Turnstile, session attribution |
 | integrations/apps-script/contact-form/Code.gs | Source-controlled Apps Script backend: capture (Turnstile Siteverify, Sheet) and the queued Microsoft Graph email worker; paste into the live project, deploy a new version, keep one every-minute trigger on processPendingContactEmails |
 | src/media.mjs | Logical hero/editorial tokens and image helper; physical paths resolve through siteAssets |
-| src/styles/ | base → phase1 → phase2 → refinements → phase3 → enhance cascade |
+| src/styles/ | base → phase1 → phase2 → refinements → phase3 → enhance → evidence cascade |
 | public/ | Browser modules, original identity, local fonts and media |
 | public/motion.js, pinned.js, engage.js | Shared motion policy and space levels, pinned storytelling engine (homepage story, /growth-systems journey), touch equivalents of hover |
 | scripts/build.mjs, deployment.mjs | Static generation, sitemap, robots, headers and Apache rules |
