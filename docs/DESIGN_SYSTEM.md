@@ -104,7 +104,7 @@ Check large desktop 1920×1080, laptop 1366×768, tablet landscape 1180×820, ta
 
 ## Stylesheet ownership
 
-Cascade: base.css → phase1.css → phase2.css → refinements.css → phase3.css. Final Phase 3 rules cover navigation, canvas heroes, carousel, journeys, cases, Ideas and About. Reuse existing components and inspect computed styles before adding overrides. Keep changes scoped; do not undo another page through a broad selector. A material design change requires deliberate review across page families.
+Cascade: base.css → phase1.css → phase2.css → refinements.css → phase3.css → enhance.css. Final Phase 3 rules cover navigation, canvas heroes, carousel, journeys, cases, Ideas and About. Reuse existing components and inspect computed styles before adding overrides. Keep changes scoped; do not undo another page through a broad selector. A material design change requires deliberate review across page families.
 
 ### CTA arrow and the OO watermark
 
@@ -115,3 +115,19 @@ The OO symbol doubles as a watermark in exactly two places: the Contact page and
 ## Ideas Hub articles (December 2026)
 
 V3 articles reuse the existing article template: back link, topic and format, read time, H1, summary, byline and dates, one wide image, then the section links beside the reading column. Opening paragraphs sit above the first section. Quotes, examples, answers and notes are ordinary paragraphs (a note leads with its bold label); never add a coloured side bar, tinted or shaded box, decorative panel, inset shadow or equivalent pseudo-element. Real tables use the scrolling `.article-table` region. In-text article links are underlined. A named byline closes the article (`.article-author`, the native `.text-link` with the shared arrow for LinkedIn) before the existing next-step links. "Another perspective." shows up to three cards with the native `articlePreview`; three use the full editorial row (`.related-grid.related-three`, one column at 760px and below), two keep the original pair. Cards keep the title over the photo and the native reveal on hover, focus and touch.
+
+## Device and readability pass (23 December 2026)
+
+Rules live in src/styles/enhance.css unless noted. Pending owner review.
+
+- **Type floor:** no text is set below 11px (short pinned phone panels may still scale down as a whole). Every size of 15px or less moved up one step (6 to 10px became 11px; 11 to 15px each gained 1px). Do not add smaller labels.
+- **Hero enquiry action:** /growth-systems, the three capability pages and the four platform detail pages carry "Start a Conversation" in the hero, preselecting the matching Contact interest.
+- **Article contents:** a native disclosure, open beside the text and closed when stacked (public/reading.js). The section being read carries `aria-current`.
+- **IMMA hero:** the capture is blurred because its own headings collided with the page headline. The sharp capture is directly below.
+- **Qualtura on /work:** a deeper base gradient separates the client name from the white capture.
+- **Platform detail marks:** shown uncropped on the pale revealed-card panel; the white Adobe artwork keeps a dark panel.
+- **Mobile menu:** marks the current page and ends with "Let's Talk", matching the desktop header.
+- **Fallback fonts:** `Manrope Fallback` and `DM Sans Fallback` are system fonts scaled to the web fonts' metrics, so text does not shift when the web fonts arrive. Keep them in every font stack.
+- **Older browsers:** the build writes a vh fallback before every svh declaration.
+- **Notched phones:** `--pad` never falls below the safe-area insets (`viewport-fit=cover`).
+- **Forms:** fields are 16px, so iOS Safari does not zoom on focus.

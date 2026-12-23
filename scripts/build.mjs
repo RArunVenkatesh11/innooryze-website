@@ -1,6 +1,7 @@
 import {siteAssets,homeFilm} from '../src/config/siteAssets.mjs';
 import {scopePageAssets} from './page-assets.mjs';
 import {guardHover} from './hover-guard.mjs';
+import {compact,viewportFallback} from './compact-css.mjs';
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
 import {leadryzeCrm,site,services,articles,work,platforms} from '../src/site.mjs';
 import {allArticles,isPublished,previewRelease,previewDate} from '../src/content/articles/index.mjs';
@@ -47,7 +48,7 @@ fs.writeFileSync(path.join(out,'contact-config.js'),'export const contactConfig 
 fs.writeFileSync(path.join(out,'analytics-config.js'),'export const analyticsConfig = '+JSON.stringify({googleTagId:analytics.googleTagId,measuredHosts:analytics.measuredHosts,consentVersion:analytics.consentVersion,storageKey:analytics.storageKey,debugKey:analytics.debugKey})+';\n');
 let base=fs.readFileSync(path.join(root,'src/styles/base.css'),'utf8');
 for(const [from,to] of Object.entries({'#e1fa42':'#00d4df','#eef1e8':'#edf4f4','#f8f9f4':'#f7f7f3','#151714':'#11191b','#1e211b':'#142326','#2c3126':'#213438','#525b45':'#3f6267','#c9d2c1':'#c4dcdf','#d9ded2':'#d4e2e3','#b8beb2':'#b7c9cb','#434a3b':'#2e494e','#a2ae97':'#91b3b7','#4a4d46':'#415a5d','#464a40':'#38545a','#f9fbf6':'#f7fbfb','#e8eddf':'#e3eef0','#dce1d4':'#d2e2e4','#d2ddc4':'#c0dade','#f5f6eff5':'#f3f8f8f5'}))base=base.split(from).join(to);
-fs.writeFileSync(path.join(out,'style.css'),guardHover(`:root{--home-hero-backdrop:url("${siteAssets['/'].background}");--home-film-poster:url("${siteAssets['/'].images[0].src}")}\n`+base+'\n'+fs.readFileSync(path.join(root,'src/styles/phase1.css'),'utf8')+'\n'+fs.readFileSync(path.join(root,'src/styles/phase2.css'),'utf8')+'\n'+fs.readFileSync(path.join(root,'src/styles/refinements.css'),'utf8')+'\n'+fs.readFileSync(path.join(root,'src/styles/phase3.css'),'utf8')));
+fs.writeFileSync(path.join(out,'style.css'),compact(viewportFallback(guardHover(`:root{--home-hero-backdrop:url("${siteAssets['/'].background}");--home-film-poster:url("${siteAssets['/'].images[0].src}")}\n`+base+'\n'+fs.readFileSync(path.join(root,'src/styles/phase1.css'),'utf8')+'\n'+fs.readFileSync(path.join(root,'src/styles/phase2.css'),'utf8')+'\n'+fs.readFileSync(path.join(root,'src/styles/refinements.css'),'utf8')+'\n'+fs.readFileSync(path.join(root,'src/styles/phase3.css'),'utf8')+'\n'+fs.readFileSync(path.join(root,'src/styles/enhance.css'),'utf8')))));
 const pages=[];
 const add=(route,title,description,body,options={})=>pages.push({path:route,title:`${title} | InnooRyze`,description,body,...options});
 add('/','Growth Systems, MarTech & AI Consulting','InnooRyze connects customer experience, MarTech, CRM and customer data with practical AI agents to build growth systems that perform.',home(),{theme:'homepage'});

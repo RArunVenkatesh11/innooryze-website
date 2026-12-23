@@ -6,7 +6,7 @@ dist/ is host-agnostic and carries no host-specific configuration. Each host rea
 
 A static multi-page website: Node templates render complete HTML into dist/<route>/index.html. Navigation uses normal links and document loads. Browser modules enhance film, scrolling, menus, demonstrations, filters, carousels and forms; they do not supply the route content. Output has no preview-environment dependency.
 
-scripts/build.mjs assembles the pages, shared layout and SEO. Five CSS layers concatenate into style.css; browser modules and media copy from public. scripts/routes.json is generated. src/config/siteAssets.mjs owns physical images by route and section; scripts/page-assets.mjs resolves logical tokens before layout, including schema and social images. dist/media-config.js contains only public film paths. Missing mappings fail the build. There are 29 canonical pages, two legacy redirect documents and 404.html. The source ZIP includes a generated dist release snapshot as well as editable sources.
+scripts/build.mjs assembles the pages, shared layout and SEO. Six CSS layers concatenate into style.css; browser modules and media copy from public. scripts/routes.json is generated. src/config/siteAssets.mjs owns physical images by route and section; scripts/page-assets.mjs resolves logical tokens before layout, including schema and social images. dist/media-config.js contains only public film paths. Missing mappings fail the build. There are 29 canonical pages, two legacy redirect documents and 404.html. The source ZIP includes a generated dist release snapshot as well as editable sources.
 
 ## Canonical routes
 
