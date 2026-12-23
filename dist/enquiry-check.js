@@ -9,14 +9,13 @@ export function initEnquiryCheck() {
  const form = document.querySelector('.crm-check form');
  if (!form) return;
  const sections = [...form.querySelectorAll('.check-stage')], title = form.querySelector('[data-check-title]'), text = form.querySelector('[data-check-text]');
- const list = form.querySelector('[data-check-list]'), copy = form.querySelector('[data-check-copy]'), bar = form.querySelector('.check-progress');
+ const list = form.querySelector('[data-check-list]'), copy = form.querySelector('[data-check-copy]');
  const rows = sections.map(section => [...section.querySelectorAll('fieldset')]);
  const valueOf = row => row.querySelector('input:checked')?.value || '';
  const openChecks = () => sections.flatMap((section, i) => rows[i].filter(row => ['no', 'unsure'].includes(valueOf(row))).map(row => ({stage: section.dataset.stage, row, question: row.querySelector('.check-question').textContent, test: row.querySelector('.check-test').textContent})));
  function update() {
   const s = summarise(sections.map((section, i) => ({name: section.dataset.stage, answers: rows[i].map(valueOf)})));
   sections.forEach((section, i) => rows[i].forEach(row => {row.dataset.answer = valueOf(row);}));
-  bar.style.setProperty('--done', `${s.answered / s.total * 100}%`);
   if (!s.answered) return;
   const left = s.total - s.answered;
   title.textContent = s.first ? `Look first at: ${s.first}` : left ? 'Nothing open so far' : 'All twelve confirmed';

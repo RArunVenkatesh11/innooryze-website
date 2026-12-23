@@ -152,3 +152,7 @@ The enquiry path is now operable, at the owner's request. public/enquiry-model.j
 - Counts with every step connected read 40. The copy says the enquiries are caught and that a person still has to reply; do not turn this into a promised result.
 
 Direct answers use .answer (question left, answer right, ruled table below; on phones each row becomes a labelled group). The website to CRM check uses .crm-check with a sticky summary on wide screens and the summary after the questions on phones. It reports open checks, never a score.
+
+## No accent bars on boxes (23 December 2026, owner request)
+
+The owner reads thin coloured bars on boxes as generic AI styling. Do not put a coloured strip along the top, side or bottom of a card, tab, picker, menu, quotation or result box, including inset shadows and progress strips at a box edge. Show a selected option with its fill (pale #d8faf8 with dark text on dark sections, #dceff0 on light ones). Neutral hairlines that separate rows or mark chart steps, sliders and the marks of the enquiry path are fine.
