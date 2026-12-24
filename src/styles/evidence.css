@@ -326,3 +326,18 @@ main .demo-steps button,main .demo-steps button span{font-size:12px!important}
 .homepage .featured-five>.expertise-block>.platform-logo-stage{justify-content:flex-start}
 .homepage .featured-five .platform-logo{object-position:left center}
 .homepage .featured-five>.expertise-block>b{margin-top:12px}}
+
+/* About: who leads the work. Two profiles side by side, stacked on phones. */
+.leaders{background:#f7f7f3;color:#12383e}
+.leaders h2{max-width:900px;margin:0}
+.leader-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,6vw,100px);margin-top:clamp(36px,4vw,60px)}
+.leader-list article{display:flex;flex-direction:column;align-items:flex-start;border-top:1px solid #c4d3d5;padding-top:28px}
+.leader-list h3{font-size:clamp(28px,2.6vw,40px);line-height:1.2;letter-spacing:-.035em;margin:0}
+.leader-list h4{font-size:15px;line-height:1.5;margin:26px 0 6px}
+.leader-list p,.leader-list li{font-size:17px;line-height:1.7}
+.leader-list .leader-role{color:#326b77;margin:6px 0 0}
+.leader-list .leader-bio{max-width:560px;margin:18px 0 0}
+.leader-list ul{list-style:none;margin:0;padding:0}
+.leader-list li a{display:inline-block;padding:4px 0;color:#00707f;text-decoration:underline;text-underline-offset:4px}
+.leader-list .text-link{margin-top:22px}
+@media(max-width:760px){.leader-list{grid-template-columns:1fr;gap:44px}}

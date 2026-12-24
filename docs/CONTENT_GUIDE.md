@@ -32,7 +32,7 @@ Growth Systems connects Experience Design & Enablement, MarTech Consulting & Ena
 | Treffer Technologies | Real CRM/MarTech enablement client | Specific stack, deliverables, outcomes, quotes or approved client logo |
 | US Industrial Valve Manufacturer (anonymised) | Website experience build In Progress | Completion, results, or any identifying detail |
 | LeadRyze CRM | Built by InnooRyze; first CRM platform entry; text wordmark approved; one-sentence description on /products and llms.txt (src/site.mjs leadryzeCrm), stated as separate from LeadRyze AI | Availability, pricing, features or equivalence with LeadRyze AI |
-| Platforms | Five-category owner-approved taxonomy in CLAUDE.md and platform-catalog.mjs | Certification, partnership, client stacks or additional expertise beyond this approval |
+| Platforms | Five-category owner-approved taxonomy in CLAUDE.md and platform-catalog.mjs | Certification, client stacks or additional expertise beyond this approval. Zoho is the only owner-confirmed partnership (24 December 2026): say “InnooRyze is a Zoho partner”, with no tier, badge, ranking or exclusivity |
 | About | Two pillars, strategy through delivery, product mindset and international relevance | Staff names, headcount, founding dates or offices not supplied |
 
 CampAIgn Genie, BrandGenie and InsightGenie are concept names in the brief. The public roadmap uses SiteRyze and the descriptive label Marketing agent; do not publish the other concept names unless naming changes are approved.

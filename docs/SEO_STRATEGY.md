@@ -18,6 +18,7 @@ This is the real production SEO foundation for **https://innooryze.com**, not a 
 | /products/leadryze-ai | Evaluate the available AI lead desk | Enquiry answers, qualification, capture and CRM/sales handoff |
 | /products/imma | Understand the available assessment and enter its live experience | Intelligent Marketing Maturity Assessment; technology, data, journey and capability gaps |
 | /platforms | Review the approved categorized ecosystem | CRM, Marketing Automation, CDP, CMS and Analytics/BI; LeadRyze CRM first |
+| /platforms/zoho | Evaluate a Zoho partner for CRM, marketing and service work | Zoho CRM consulting and implementation; website enquiries into Zoho, migration, training and support |
 | /platforms/salesforce, /platforms/adobe, /platforms/braze, /platforms/segment | Explore the existing platform-specific discovery approach | Actual business use cases, scope, connections and operating considerations; no certification claims |
 | /work | Find relevant delivery evidence | Approved client/project context and capability links |
 | /work/dynalektric | Review the live website project | Industrial digital experience; actual scope and approved material |

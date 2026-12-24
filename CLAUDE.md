@@ -59,7 +59,7 @@ There is no separate linter. Check changed JS with node --check, run build/test/
 | src/components/showcase.mjs | Product demos, accordion, work carousel |
 | src/components/company.mjs | Custom agents and About narrative/reveal |
 | src/content/case-studies.mjs, components/case-study.mjs | Factual case chapters |
-| src/content/platforms.mjs | Existing Salesforce, Adobe, Braze and Segment detail-page guidance |
+| src/content/platforms.mjs | Salesforce, Zoho, Adobe, Braze and Segment detail-page guidance |
 | src/content/platform-catalog.mjs; components/platforms.mjs | Full approved taxonomy, logos, category grid and five-brand homepage teaser |
 | src/config/siteAssets.mjs; scripts/page-assets.mjs | Independent page/section images, responsive variants, social images and film paths |
 | scripts/validate-schema.mjs | Structured-data rules: schema must be supported by visible content; no offers/ratings/reviews/offices |
@@ -70,6 +70,7 @@ There is no separate linter. Check changed JS with node --check, run build/test/
 | src/content/answers.mjs; components/answer.mjs | One direct answer and comparison table per page; a question belongs to one page |
 | src/content/enquiry-check.mjs; components/enquiry-check.mjs; public/enquiry-check.js | /website-to-crm-check: twelve self-check questions; answers never leave the browser |
 | src/components/proof.mjs | Client evidence outside case pages (homepage proof band, service evidence, client row, work facts), read from the approved case records |
+| src/content/leaders.mjs; components/leaders.mjs | Leaders on the About page (Karpagavalli and Kavya R, chosen by the owner); bios state only what the site already shows until each person approves more |
 | src/components/consent.mjs; public/consent.js | Consent bar and preferences dialog markup; the consent gate and the only Google tag loader |
 | src/config/contact.mjs; public/forms.js, lead.js, contact-transport.js, turnstile.js, attribution.js | Contact form: public config and CSP hosts, form states, normalised lead, iframe/postMessage transport, Turnstile, session attribution |
 | integrations/apps-script/contact-form/Code.gs | Source-controlled Apps Script backend: capture (Turnstile Siteverify, Sheet) and the queued Microsoft Graph email worker; paste into the live project, deploy a new version, keep one every-minute trigger on processPendingContactEmails |
@@ -100,7 +101,7 @@ The `asset:` values in templates are logical selectors, not physical file paths 
 - Digital Experience / CMS: Adobe Experience Manager, Drupal, WordPress.
 - Analytics & Business Intelligence: Google Analytics, Adobe Analytics, Microsoft Power BI, Tableau.
 
-Homepage shows exactly **Zoho, Salesforce, Adobe Experience Platform, Braze, Segment**, in that order. LeadRyze CRM uses text, with the approved color treatment; no invented logo. Third-party logos use local supplied/official files, preserve aspect ratios and actual colors, and carry no partnership/certification implication. Marks default to monochrome and reveal brand colors on hover/focus; on touch/hoverless devices the card crossing the middle of the viewport reveals the same colour state and resets as it leaves. Four existing platform detail routes remain; new taxonomy entries use contextual enquiry links until substantial approved detail warrants a new route. Platform approval is not evidence of a specific client's technology stack.
+Homepage shows exactly **Zoho, Salesforce, Adobe Experience Platform, Braze, Segment**, in that order. LeadRyze CRM uses text, with the approved color treatment; no invented logo. Third-party logos use local supplied/official files, preserve aspect ratios and actual colors, and carry no partnership/certification implication. Marks default to monochrome and reveal brand colors on hover/focus; on touch/hoverless devices the card crossing the middle of the viewport reveals the same colour state and resets as it leaves. InnooRyze is a Zoho partner (owner-confirmed, 24 December 2026): state it plainly, with no tier, badge or ranking. Five platform detail routes exist (Salesforce, Zoho, Adobe, Braze, Segment); new taxonomy entries use contextual enquiry links until substantial approved detail warrants a new route. Platform approval is not evidence of a specific client's technology stack.
 
 ## Preserve the design and behaviour
 

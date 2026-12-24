@@ -1008,6 +1008,28 @@
     "sha256": "facb9103a0f9d6a03c0af5b4dcf28da732c70e514db34fe36d88e78ef8216430"
   },
   {
+    "route": "/platforms/zoho",
+    "role": "hero",
+    "file": "/assets/images/platforms/zoho/zoho-hero.webp",
+    "originalAsset": "/assets/editorial/article-craft-1600.webp",
+    "dimensions": [
+      1600,
+      1066
+    ],
+    "sha256": "f8103b612eabc4e7cab1403701d060943b1178ac0e84643a15d0ceb69a27c98a"
+  },
+  {
+    "route": "/platforms/zoho",
+    "role": "hero 800w",
+    "file": "/assets/images/platforms/zoho/zoho-hero-800.webp",
+    "originalAsset": "/assets/editorial/article-craft-800.webp",
+    "dimensions": [
+      800,
+      534
+    ],
+    "sha256": "facb9103a0f9d6a03c0af5b4dcf28da732c70e514db34fe36d88e78ef8216430"
+  },
+  {
     "route": "/platforms/adobe",
     "role": "hero",
     "file": "/assets/images/platforms/adobe/adobe-hero.webp",

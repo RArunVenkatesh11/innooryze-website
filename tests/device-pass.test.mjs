@@ -19,7 +19,7 @@ test('no stylesheet sets text below 11px',()=>{
 });
 test('capability and platform heroes link to Contact with a valid interest',async()=>{
  const {interests}=await import('../src/site.mjs');
- for(const route of ['growth-systems','growth-systems/experience-design-enablement','growth-systems/martech-consulting-enablement','growth-systems/data-intelligence-activation','platforms/salesforce','platforms/adobe','platforms/braze','platforms/segment']){
+ for(const route of ['growth-systems','growth-systems/experience-design-enablement','growth-systems/martech-consulting-enablement','growth-systems/data-intelligence-activation','platforms/salesforce','platforms/zoho','platforms/adobe','platforms/braze','platforms/segment']){
   const link=read('dist/'+route+'/index.html').match(/hero-enquiry" href="\/contact\?interest=([^"]+)"/);
   assert.ok(link,route);assert.ok(interests.includes(decodeURIComponent(link[1])),route);
  }

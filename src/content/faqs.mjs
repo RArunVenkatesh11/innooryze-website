@@ -48,6 +48,12 @@ export const faqs = {
   ['Why do sales teams stop updating Salesforce?', 'Usually because the record asks for more than it gives back. Fewer required fields, clear ownership and information that helps the next call do more for adoption than another reminder.', ['/ideas-hub/3-common-mistakes-in-martech-implementation', 'Three common implementation mistakes']],
   ['Can website enquiries go straight into Salesforce?', 'Yes, and the connection should also handle failure. Keep a reference for each request, retry failed deliveries without creating duplicates and give every record an owner.', ['/website-to-crm-check', 'Check your enquiry path']]
  ],
+ '/platforms/zoho': [
+  ['Is InnooRyze a Zoho partner?', 'Yes. InnooRyze is a Zoho partner and works with businesses on Zoho CRM, marketing, implementation and ongoing support.', ['/contact?interest=MarTech%20Consulting%20%26%20Enablement', 'Talk to us about Zoho']],
+  ['Has InnooRyze connected a client website to Zoho?', 'Yes. For Qualtura, InnooRyze designed and built a responsive website and connected its enquiry journey to Zoho, so enquiries arrive where the team already works.', ['/work/qualtura', 'Read the Qualtura case study']],
+  ['Do we need Zoho Campaigns or Zoho Marketing Automation?', 'Zoho Campaigns is built for creating and sending email campaigns. Zoho Marketing Automation covers more, including website tracking, landing pages and customer journeys. If email is all you need today, start there and add the rest when a real journey calls for it.'],
+  ['Can you improve a Zoho CRM we already use?', 'Yes. We begin with what people skip, repeat or keep in a spreadsheet. That usually shows which fields, rules and connections to fix first, before anything new is added.', ['/website-to-crm-check', 'Check your enquiry path']]
+ ],
  '/platforms/adobe': [
   ['Which Adobe products does InnooRyze work with?', 'Adobe Experience Manager for content, Adobe Campaign and Adobe Marketo Engage for marketing automation, Adobe Experience Platform for customer data, and Adobe Analytics for measurement.', ['/platforms', 'See all platforms']],
   ['Where should an Adobe project start?', 'Start with one customer journey and the people who create, approve and publish it. That shows which Adobe products matter for the first release and which can wait.'],

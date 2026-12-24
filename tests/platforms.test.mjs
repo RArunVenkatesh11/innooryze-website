@@ -25,23 +25,22 @@ test('every category maps to an enquiry area that exists in the Contact form', (
 test('CRM cards preselect Growth Systems (LeadRyze CRM keeps its product enquiry)', () => {
  const crm = section('crm');
  assert.equal(areaOf(crm.hubspot), 'Growth Systems');
- assert.equal(areaOf(crm.zoho), 'Growth Systems');
+ assert.equal(crm.zoho, '/platforms/zoho');
  assert.equal(areaOf(crm['leadryze-crm']), 'LeadRyze CRM');
  assert.equal(crm.salesforce, '/platforms/salesforce', 'detail routes stay detail routes');
 });
 
 test('Marketing Automation cards preselect MarTech Consulting & Enablement', () => {
  const ma = section('marketing-automation');
- for (const key of ['salesforce-marketing-cloud', 'mailchimp', 'hubspot', 'zoho', 'oracle-eloqua', 'adobe-marketo-engage', 'adobe-campaign'])
+ for (const key of ['salesforce-marketing-cloud', 'mailchimp', 'hubspot', 'oracle-eloqua', 'adobe-marketo-engage', 'adobe-campaign'])
   assert.equal(areaOf(ma[key]), 'MarTech Consulting & Enablement', key);
  assert.equal(ma.braze, '/platforms/braze');
 });
 
-test('the same platform follows its section: HubSpot and Zoho under CRM vs Marketing Automation', () => {
+test('the same platform follows its section: HubSpot under CRM vs Marketing Automation', () => {
  assert.equal(areaOf(section('crm').hubspot), 'Growth Systems');
  assert.equal(areaOf(section('marketing-automation').hubspot), 'MarTech Consulting & Enablement');
- assert.equal(areaOf(section('crm').zoho), 'Growth Systems');
- assert.equal(areaOf(section('marketing-automation').zoho), 'MarTech Consulting & Enablement');
+ for (const id of ['crm', 'marketing-automation']) assert.equal(section(id).zoho, '/platforms/zoho', 'Zoho has its own page');
 });
 
 test('CDP, Digital Experience / CMS and Analytics cards preselect their areas', () => {
@@ -92,6 +91,7 @@ test('dedicated platform page CTAs preselect their approved Contact area', async
  const {platformsPage} = await import('../src/pages/inner.mjs');
  const {platforms} = await import('../src/site.mjs');
  const expected = {
+  zoho: '/contact?interest=MarTech%20Consulting%20%26%20Enablement',
   salesforce: '/contact?interest=MarTech%20Consulting%20%26%20Enablement',
   braze: '/contact?interest=MarTech%20Consulting%20%26%20Enablement',
   segment: '/contact?interest=Data%20Intelligence%20%26%20Activation',

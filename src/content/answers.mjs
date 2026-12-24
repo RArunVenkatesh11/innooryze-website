@@ -107,6 +107,20 @@ export const answers = {
   ],
   after: ['/growth-systems/martech-consulting-enablement', 'How we approach CRM work']
  },
+ '/platforms/zoho': {
+  question: 'What does Zoho consulting with InnooRyze cover?',
+  answer: 'It covers planning, setting up, connecting and supporting Zoho for sales, marketing and service. InnooRyze is a Zoho partner. We agree how an enquiry should move through your team, build that process in Zoho CRM, connect your website and campaigns to it, then train the people who will use it every day.',
+  caption: 'What the Zoho work covers',
+  columns: ['Part of the work', 'What we need from you', 'What you should have at the end'],
+  rows: [
+   ['CRM setup', 'One live enquiry, followed from first message to close', 'Stages, required fields and owners the team agrees on'],
+   ['Marketing', 'Your contact lists, their permissions and one campaign that matters', 'Campaigns that use the same customer record as sales'],
+   ['Website and other systems', 'A list of the forms and tools that create or read records', 'Tested connections, with a rule for failures and duplicates'],
+   ['Moving to Zoho', 'An export from your current system, including awkward records', 'A rehearsed import, checked before everyone switches'],
+   ['Service and support', 'The people who answer customers after the sale', 'A clear handover, a trained team and an owner for changes']
+  ],
+  after: ['/growth-systems/martech-consulting-enablement', 'How we approach CRM and marketing automation']
+ },
  '/platforms/adobe': {
   question: 'What does Adobe consulting with InnooRyze cover?',
   answer: 'It covers the products a customer journey really uses, from content in Adobe Experience Manager to campaigns in Marketo Engage or Adobe Campaign, profiles in Adobe Experience Platform and measurement in Adobe Analytics. We scope one journey first, then connect the products it needs.',

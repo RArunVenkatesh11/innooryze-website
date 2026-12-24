@@ -52,6 +52,7 @@ InnooRyze works with businesses across the US, UK, APAC and India, including Sin
 
 - [CRM, CDP & Marketing Platform Consulting](https://innooryze.com/platforms): Platform-agnostic consulting and implementation across CRM, marketing automation, customer data, digital experience and analytics, including our LeadRyze CRM.
 - [Salesforce CRM Consulting & Adoption](https://innooryze.com/platforms/salesforce): Salesforce CRM consulting that starts with the handoff between marketing, sales and service: record ownership, connected systems and everyday team adoption.
+- [Zoho CRM Consulting & Implementation](https://innooryze.com/platforms/zoho): Zoho consulting for CRM, marketing and service: a sales process people follow, connected website enquiries, clean records and support after the first launch.
 - [Adobe Experience & Marketing Consulting](https://innooryze.com/platforms/adobe): Adobe digital experience and marketing work that starts with a real customer journey, clear publishing responsibilities and a well-scoped first release.
 - [Braze Customer Engagement Consulting](https://innooryze.com/platforms/braze): Braze customer engagement built around one lifecycle moment: audience, events, consent and timing, with a review rhythm that improves journeys after launch.
 - [Segment CDP & Customer Data Consulting](https://innooryze.com/platforms/segment): Segment customer data work that starts with the use case: consistent event definitions, deliberate identity and consent decisions, and a tested activation path.
@@ -113,6 +114,12 @@ Source: https://innooryze.com/platforms
 It covers the way your team wins and serves customers in Salesforce: who owns a record, which stages a deal passes through, what connects to it and how people keep it current. We can start with a review of what you already run, or help you plan a first setup around one live deal.
 
 Source: https://innooryze.com/platforms/salesforce
+
+### What does Zoho consulting with InnooRyze cover?
+
+It covers planning, setting up, connecting and supporting Zoho for sales, marketing and service. InnooRyze is a Zoho partner. We agree how an enquiry should move through your team, build that process in Zoho CRM, connect your website and campaigns to it, then train the people who will use it every day.
+
+Source: https://innooryze.com/platforms/zoho
 
 ### What does Adobe consulting with InnooRyze cover?
 

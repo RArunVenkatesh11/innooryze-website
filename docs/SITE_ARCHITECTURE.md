@@ -31,11 +31,12 @@ scripts/build.mjs assembles the pages, shared layout and SEO. Six CSS layers con
 | /ideas-hub/choosing-the-right-cdp-for-your-growth-stage | CDP guide; articlePage |
 | /ideas-hub/why-ai-needs-human-centered-strategy | Practical AI perspective; articlePage |
 | /ideas-hub/3-common-mistakes-in-martech-implementation | Implementation/adoption article; articlePage |
-| /ideas-hub/{slug} for each further public article | One route per published article in src/content/articles. The three Phase 1 V3 stories (composable-cdp-vs-traditional-cdp, website-to-crm-lead-capture, ai-agents-vs-chatbots-vs-copilots) were published on 22 December 2026, taking the site from 29 to 32 routes; /website-to-crm-check makes 33. The Week 2 release (crm-implementation-roadmap, first-party-data-strategy, ai-lead-qualification-agent), dated by src/content/articles/release.mjs, takes the site from 33 to 36 routes. Unreleased stories have no route and stay in the private catalogue; see CONTENT_GUIDE.md |
+| /ideas-hub/{slug} for each further public article | One route per published article in src/content/articles. The three Phase 1 V3 stories (composable-cdp-vs-traditional-cdp, website-to-crm-lead-capture, ai-agents-vs-chatbots-vs-copilots) were published on 22 December 2026, taking the site from 29 to 32 routes; /website-to-crm-check makes 33. The Week 2 release (crm-implementation-roadmap, first-party-data-strategy, ai-lead-qualification-agent), dated by src/content/articles/release.mjs, takes the site from 33 to 36 routes; /platforms/zoho makes 37. Unreleased stories have no route and stay in the private catalogue; see CONTENT_GUIDE.md |
 | /about | Belief, business, delivery model and product mindset; aboutPage |
 | /contact | Enquiry UI and configurable delivery; contactPage |
 | /platforms | Five approved categories, 22 entries and LeadRyze CRM first; platformDirectory |
 | /platforms/salesforce | CRM handoffs, connections and operation; platformContent |
+| /platforms/zoho | Zoho CRM, marketing and service: setup, connections and support; platformContent. Partner status owner-confirmed 24 December 2026 |
 | /platforms/adobe | Experience, content delivery and scope; platformContent |
 | /platforms/braze | Lifecycle scenarios, signals and operation; platformContent |
 | /platforms/segment | Collection definitions, identity and activation; platformContent |

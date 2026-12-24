@@ -46,3 +46,16 @@ test('the slider covers its range in round numbers and applies the benchmark rat
 test('every Contact link names a real enquiry area',()=>{
  for(const {path} of JSON.parse(read('scripts/routes.json')))for(const [,value] of read('dist'+(path==='/'?'':path)+'/index.html').matchAll(/href="\/contact\?interest=([^"]+)"/g))assert.ok(interests.includes(decodeURIComponent(value)),path+' '+value);
 });
+
+test('the About page shows the two approved leaders with their approved titles, profiles and articles', () => {
+ const html=read('dist/about/index.html');
+ const section=html.slice(html.indexOf('id="leadership"'),html.indexOf('</section>',html.indexOf('id="leadership"')));
+ assert.deepEqual([...section.matchAll(/<h3>([^<]+)<\/h3><p class="leader-role">([^<]+)</g)].map(m=>[m[1],m[2]]),[['Karpagavalli','Director'],['Kavya R','Head of Marketing &amp; Partnership']]);
+ for(const slug of ['ai-agents-vs-chatbots-vs-copilots','website-to-crm-lead-capture'])assert.ok(section.includes('/ideas-hub/'+slug),slug);
+ assert.equal((section.match(/linkedin\.com\/in\//g)||[]).length,2);
+});
+test('the Zoho partnership is stated plainly, without a tier, badge or ranking', () => {
+ const html=read('dist/platforms/zoho/index.html');
+ assert.ok(html.includes('InnooRyze is a Zoho partner'));
+ assert.doesNotMatch(html,/authori[sz]ed partner|premium partner|advanced partner|certified|official partner|leading zoho|best zoho/i);
+});
