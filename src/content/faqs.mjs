@@ -49,8 +49,7 @@ export const faqs = {
   ['Can website enquiries go straight into Salesforce?', 'Yes, and the connection should also handle failure. Keep a reference for each request, retry failed deliveries without creating duplicates and give every record an owner.', ['/website-to-crm-check', 'Check your enquiry path']]
  ],
  '/platforms/zoho': [
-  ['Is InnooRyze a Zoho partner?', 'Yes. InnooRyze is a Zoho partner and works with businesses on Zoho CRM, marketing, implementation and ongoing support.', ['/contact?interest=MarTech%20Consulting%20%26%20Enablement', 'Talk to us about Zoho']],
-  ['Has InnooRyze connected a client website to Zoho?', 'Yes. For Qualtura, InnooRyze designed and built a responsive website and connected its enquiry journey to Zoho, so enquiries arrive where the team already works.', ['/work/qualtura', 'Read the Qualtura case study']],
+  ['Is InnooRyze a Zoho partner?', 'Yes. InnooRyze is a Zoho partner. We help businesses plan, set up and connect Zoho CRM and Zoho marketing tools, then support the team that uses them.', ['/contact?interest=MarTech%20Consulting%20%26%20Enablement', 'Talk to us about Zoho']],
   ['Do we need Zoho Campaigns or Zoho Marketing Automation?', 'Zoho Campaigns is built for creating and sending email campaigns. Zoho Marketing Automation covers more, including website tracking, landing pages and customer journeys. If email is all you need today, start there and add the rest when a real journey calls for it.'],
   ['Can you improve a Zoho CRM we already use?', 'Yes. We begin with what people skip, repeat or keep in a spreadsheet. That usually shows which fields, rules and connections to fix first, before anything new is added.', ['/website-to-crm-check', 'Check your enquiry path']]
  ],
