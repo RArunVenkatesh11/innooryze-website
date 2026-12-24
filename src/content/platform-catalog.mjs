@@ -22,7 +22,7 @@ export const platformCatalog = {
     "slug": "zoho",
     "name": "Zoho",
     "image": "/assets/platforms/zoho-logo.webp",
-    "href": "/platforms#zoho"
+    "href": "/platforms/zoho"
   },
   "salesforce-marketing-cloud": {
     "slug": "salesforce-marketing-cloud",

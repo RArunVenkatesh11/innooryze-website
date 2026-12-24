@@ -7,7 +7,7 @@ export function initJourneys({motionStopped}){
   const story=root.querySelector('.signature-photo'),steps=root.querySelector('.signature-steps');
   const reveal=()=>bringIntoView(story,{companion:steps});
   let index=0,timer,visible=false,paused=false;
-  function loadVisual(i){const img=visuals[i]?.querySelector('img');if(!img)return Promise.resolve();img.loading='eager';if(img.dataset.src){if(img.dataset.srcset){img.srcset=img.dataset.srcset;delete img.dataset.srcset;}img.src=img.dataset.src;delete img.dataset.src;}return img.decode?.().catch(()=>{})||Promise.resolve();}
+  function loadVisual(i){const img=visuals[i]?.querySelector('img');if(!img)return Promise.resolve();img.loading='eager';return img.decode?.().catch(()=>{})||Promise.resolve();}
   function show(i){
    index=i;root.setAttribute('aria-busy','true');
    buttons.forEach((b,n)=>{if(n===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});

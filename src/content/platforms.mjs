@@ -1,4 +1,4 @@
-// Discovery guidance for confirmed platform experience; no partnership or certification claims.
+// Discovery guidance for confirmed platform experience. No certification claims; the Zoho partnership is owner-confirmed.
 export const platformContent = {
   "salesforce": {
     "title": "Make the customer record useful to the people doing the work.",
@@ -19,6 +19,26 @@ export const platformContent = {
     ],
     "service": 1,
     "article": "3-common-mistakes-in-martech-implementation"
+  },
+  "zoho": {
+    "title": "Set up Zoho around the way your team sells and serves.",
+    "intro": "InnooRyze is a Zoho partner. We plan, implement and support Zoho for sales, marketing and service teams, and implemented Zoho CRM for <a href=\"/work/treffer-technologies\">Treffer Technologies</a>. The work starts with one real enquiry, followed from the first message to the reply, the sale and the support that comes after it.",
+    "chapters": [
+      [
+        "Build a CRM people can follow",
+        "Agree the stages, the fields each stage needs and who owns the record. Then set up Zoho CRM to match, with assignment rules for new enquiries, a guided process for the steps that matter and approvals only where somebody has to decide."
+      ],
+      [
+        "Connect marketing to the sales record",
+        "Bring website forms and campaigns into the same customer record. Decide which details pass between marketing and sales, who may be contacted and when a campaign should stop because a conversation has started."
+      ],
+      [
+        "Launch, train and keep improving",
+        "Test the import with difficult records before moving everything. Train people on their own daily tasks, name an owner for changes and review what the team skips or works around after the first few weeks."
+      ]
+    ],
+    "service": 1,
+    "article": "crm-implementation-roadmap"
   },
   "adobe": {
     "title": "Connect the content experience with the work behind it.",

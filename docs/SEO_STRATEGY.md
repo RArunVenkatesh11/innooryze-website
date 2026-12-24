@@ -18,6 +18,7 @@ This is the real production SEO foundation for **https://innooryze.com**, not a 
 | /products/leadryze-ai | Evaluate the available AI lead desk | Enquiry answers, qualification, capture and CRM/sales handoff |
 | /products/imma | Understand the available assessment and enter its live experience | Intelligent Marketing Maturity Assessment; technology, data, journey and capability gaps |
 | /platforms | Review the approved categorized ecosystem | CRM, Marketing Automation, CDP, CMS and Analytics/BI; LeadRyze CRM first |
+| /platforms/zoho | Evaluate a Zoho partner for CRM, marketing and service work | Zoho CRM consulting and implementation; website enquiries into Zoho, migration, training and support |
 | /platforms/salesforce, /platforms/adobe, /platforms/braze, /platforms/segment | Explore the existing platform-specific discovery approach | Actual business use cases, scope, connections and operating considerations; no certification claims |
 | /work | Find relevant delivery evidence | Approved client/project context and capability links |
 | /work/dynalektric | Review the live website project | Industrial digital experience; actual scope and approved material |
@@ -31,6 +32,10 @@ This is the real production SEO foundation for **https://innooryze.com**, not a 
 | /ideas-hub/composable-cdp-vs-traditional-cdp | Compare a composable (warehouse-based) CDP with an integrated CDP before a trial | Composable vs traditional CDP; data warehouse, audience activation, campaign suppression |
 | /ideas-hub/website-to-crm-lead-capture | Trace website enquiries that never reach a useful CRM follow-up | Website to CRM lead capture; assignment, sales handoff, enquiry reference, duplicate prevention |
 | /ideas-hub/ai-agents-vs-chatbots-vs-copilots | Decide whether a workflow needs a chatbot, a copilot or an AI agent | AI agents vs chatbots vs copilots; human oversight, authorised changes |
+| /ideas-hub/crm-implementation-roadmap | Decide the order of process, records, migration and adoption work in a CRM rollout | CRM implementation roadmap; pipeline design, record ownership, migration testing, adoption |
+| /ideas-hub/first-party-data-strategy | Decide which customer details to keep, where they belong and when to confirm them | First-party data strategy; customer preferences, consent, data ownership |
+| /ideas-hub/ai-lead-qualification-agent | Plan or test an AI lead desk that routes enquiries and hands over a usable note | AI lead qualification; qualifying questions, routing, sales and service handover |
+| /website-to-crm-check | Diagnose website leads that are missing from the CRM | Website leads not showing in the CRM; matching form submissions with CRM records; retries, ownership and reply checks. The article website-to-crm-lead-capture explains; this page tests |
 | /about | Understand the company approach | Strategy through delivery, two pillars and product-building mindset |
 | /contact | Begin a relevant enquiry | Growth Systems, AI agents, products and partnerships; honest delivery state |
 
@@ -90,11 +95,11 @@ FAQPage, LocalBusiness/ProfessionalService. The validator rejects each of them, 
 rejects preview/localhost URLs, dangling @id references, features not visible on the page, and any mention
 of the anonymised client. Each rule was proven by deliberately breaking a scratch build.
 
-FAQPage structured data is intentionally not used. Visible FAQ content exists on selected capability pages (the three Growth Systems capability pages and /ai-agents, from src/content/faqs.mjs), but FAQPage schema is not part of the approved structured-data implementation.
+FAQPage structured data is intentionally not used. Visible FAQ content exists on the homepage, the three capability pages, /ai-agents, /products/leadryze-ai, the four platform pages and /website-to-crm-check (src/content/faqs.mjs), but FAQPage schema is not part of the approved structured-data implementation.
 
 **llms.txt** is generated at build time from the same page list as the sitemap: site description, the
 visible regional statement, and every canonical indexable page with its published title and description.
-No separate content to maintain.
+It also carries the direct answers and the homepage FAQ, each with its source page, generated from the same content modules. No separate content to maintain. Google has said that Search ignores llms.txt; it is kept for other assistants.
 
 ## Implemented technical foundation
 
@@ -123,3 +128,14 @@ Case studies use a unique client/project title and description, a clear status, 
 Local WOFF2 fonts, responsive WebP, mobile MP4 encodes, lazy images and selective next-scene loading reduce requests. No framework hydration or third-party runtime is required. Preserve reduced-motion and media-failure fallbacks. Actual Core Web Vitals depend on host/device conditions; no Lighthouse/field score or rankings are claimed.
 
 After upload verify live canonical, OG, schema, redirects, robots, sitemap and true 404 responses. Submit the sitemap through the owner's search-console account. Add analytics only through an approved consent-aware adapter. Monitor landing-page intent, indexing, enquiry quality and field performance before expanding the route inventory. Run check:production on every release.
+
+## Search and AI answers (December 2026)
+
+Google's guidance for AI Overviews and AI Mode is that ordinary SEO applies: useful first-hand content, clear headings and crawlable pages. It asks for no special markup, AI text files or split-up content, and treats pages made for every query variation as scaled content abuse (developers.google.com/search/docs/fundamentals/ai-optimization-guide, read 23 December 2026). So this pass added answers where a buyer needs them, not pages per keyword.
+
+- **Direct answers** (src/content/answers.mjs, components/answer.mjs): one question per page, an answer of 40 to 75 words that stands on its own, and a comparison table. One page owns each question. General guidance only; never a client fact, price, timing or result. The four platform pages say what the work covers, what we need and what the client should have at the end, within the approved capabilities; they never claim a partnership or certification.
+- **Images and sharing**: every journey image has its real address in the HTML and loads natively as it nears the screen, so search engines find it without a click. Page share images declare their width and height.
+- **FAQs** (src/content/faqs.mjs): 3 to 6 per page, up to 60 words each, with an optional internal link. A question appears on one page only (tests/faq-address.test.mjs).
+- **Titles**: / leads with MarTech Consulting, CRM & AI Agents; the capability, platform, work and LeadRyze AI titles name what buyers search for. Visible H1s and the approved capability names are unchanged. Phrases were chosen from the wording of live search results; no search volumes were measured. Check them against Search Console query data after launch.
+- **Service schema** has a serviceType for each capability, limited to words visible on that page.
+- robots.txt already allows every crawler, including OAI-SearchBot, which OpenAI requires for ChatGPT search answers.

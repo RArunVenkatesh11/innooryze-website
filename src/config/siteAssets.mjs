@@ -45,7 +45,7 @@ export const siteAssets = {
         "srcset": "/assets/images/home/home-selected-work-treffer-technologies-800.webp 800w, /assets/images/home/home-selected-work-treffer-technologies.webp 1600w"
       }
     ],
-    "social": "/assets/images/home/home-social.jpg",
+    "social": "/assets/images/home/home-share.jpg",
     "background": "/assets/images/home/home-social.jpg"
   },
   "/growth-systems": {
@@ -705,6 +705,22 @@ export const siteAssets = {
       }
     ],
     "social": "/assets/images/platforms/salesforce/salesforce-hero.webp"
+  },
+  "/platforms/zoho": {
+    "images": [
+      {
+        "key": "zoho-hero",
+        "source": "asset:editorial/article-craft-1600.webp",
+        "occurrence": 1,
+        "src": "/assets/images/platforms/zoho/zoho-hero.webp",
+        "dimensions": [
+          1600,
+          1066
+        ],
+        "srcset": "/assets/images/platforms/zoho/zoho-hero-800.webp 800w, /assets/images/platforms/zoho/zoho-hero.webp 1600w"
+      }
+    ],
+    "social": "/assets/images/platforms/zoho/zoho-hero.webp"
   },
   "/platforms/adobe": {
     "images": [

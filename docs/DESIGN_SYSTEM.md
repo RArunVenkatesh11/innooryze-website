@@ -104,7 +104,7 @@ Check large desktop 1920×1080, laptop 1366×768, tablet landscape 1180×820, ta
 
 ## Stylesheet ownership
 
-Cascade: base.css → phase1.css → phase2.css → refinements.css → phase3.css. Final Phase 3 rules cover navigation, canvas heroes, carousel, journeys, cases, Ideas and About. Reuse existing components and inspect computed styles before adding overrides. Keep changes scoped; do not undo another page through a broad selector. A material design change requires deliberate review across page families.
+Cascade: base.css → phase1.css → phase2.css → refinements.css → phase3.css → enhance.css. Final Phase 3 rules cover navigation, canvas heroes, carousel, journeys, cases, Ideas and About. Reuse existing components and inspect computed styles before adding overrides. Keep changes scoped; do not undo another page through a broad selector. A material design change requires deliberate review across page families.
 
 ### CTA arrow and the OO watermark
 
@@ -114,4 +114,45 @@ The OO symbol doubles as a watermark in exactly two places: the Contact page and
 
 ## Ideas Hub articles (December 2026)
 
-V3 articles reuse the existing article template: back link, topic and format, read time, H1, summary, byline and dates, one wide image, then the section links beside the reading column. Opening paragraphs sit above the first section. Quotes, examples, answers and notes are ordinary paragraphs (a note leads with its bold label); never add a coloured side bar, tinted or shaded box, decorative panel, inset shadow or equivalent pseudo-element. Real tables use the scrolling `.article-table` region. In-text article links are underlined. A named byline closes the article (`.article-author`, the native `.text-link` with the shared arrow for LinkedIn) before the existing next-step links. "Another perspective." shows up to three cards with the native `articlePreview`; three use the full editorial row (`.related-grid.related-three`, one column at 760px and below), two keep the original pair. Cards keep the title over the photo and the native reveal on hover, focus and touch.
+V3 articles reuse the existing article template: back link, topic and format, read time, H1, summary, byline and dates, one wide image, then the section links beside the reading column. Opening paragraphs sit above the first section. Quotes, examples, answers and notes are ordinary paragraphs (a note leads with its bold label); never add a coloured side bar, tinted or shaded box, decorative panel, inset shadow or equivalent pseudo-element. Real tables use the `.article-table` region: it scrolls sideways if needed on wide screens, and at 760px and below each row becomes a labelled group so no column is hidden (labels come from the header row). In-text article links are underlined. A named byline closes the article (`.article-author`, the native `.text-link` with the shared arrow for LinkedIn) before the existing next-step links. "Another perspective." shows up to three cards with the native `articlePreview`; three use the full editorial row (`.related-grid.related-three`, one column at 760px and below), two keep the original pair. Cards keep the title over the photo and the native reveal on hover, focus and touch.
+
+## Device and readability pass (23 December 2026)
+
+Rules live in src/styles/enhance.css unless noted. Pending owner review.
+
+- **Type floor:** no text is set below 11px (short pinned phone panels may still scale down as a whole). Every size of 15px or less moved up one step (6 to 10px became 11px; 11 to 15px each gained 1px). Do not add smaller labels.
+- **Hero enquiry action:** /growth-systems, the three capability pages and the four platform detail pages carry "Start a Conversation" in the hero, preselecting the matching Contact interest.
+- **Article contents:** a native disclosure, open beside the text and closed when stacked (public/reading.js). The section being read carries `aria-current`.
+- **IMMA hero:** the capture is blurred because its own headings collided with the page headline. The sharp capture is directly below.
+- **Qualtura on /work:** a deeper base gradient separates the client name from the white capture.
+- **Platform detail marks:** shown uncropped on the pale revealed-card panel; the white Adobe artwork keeps a dark panel.
+- **Mobile menu:** marks the current page and ends with "Let's Talk", matching the desktop header.
+- **Fallback fonts:** `Manrope Fallback` and `DM Sans Fallback` are system fonts scaled to the web fonts' metrics, so text does not shift when the web fonts arrive. Keep them in every font stack.
+- **Older browsers:** the build writes a vh fallback before every svh declaration.
+- **Notched phones:** `--pad` never falls below the safe-area insets (`viewport-fit=cover`).
+- **Forms:** fields are 16px, so iOS Safari does not zoom on focus.
+
+## Enquiry path and client evidence (December 2026)
+
+The owner chose these from a second preview on 23 December 2026. The homepage order is now film hero, Dynalektric proof band, enquiry path, two-pillar story, products, work, platforms, how we work, Ideas Hub. The hero actions are Start a Conversation and a link to the enquiry path.
+
+- **What slips through** (components/enquiry-path.mjs, styles/evidence.css, public/enquiry.js, public/enquiry-model.js). See the section below.
+- **Evidence.** Figures and the quotation come from the approved case record. Do not retype them in a page. Illustrative sheets (LeadRyze AI brief, IMMA results, agent boundaries) always carry a visible caption saying they are illustrative.
+- **Contact links** carry the page's subject as an exact Contact option. The closing action takes it from the page's `interest` in scripts/build.mjs.
+
+## What slips through in your business? (24 December 2026, owner-approved mockup)
+
+The homepage path is one screen under the fixed header: four problems, one published benchmark each, forty lines, a volume slider and one clear action. It replaced the longer version with kinds of business, "follow person" and step switches, which the owner found too long and complex. Do not add steps, panels or explanations back.
+
+- **Benchmarks.** Each problem starts from a named, linked source in public/enquiry-model.js. The source line says the visitor's numbers are an illustration, and after a fix that the climb back is an illustration, not a promised result. One line per leak always stays lost and the end figure shows a plus sign, never a number. Change a figure only with its source.
+- **The waves.** The owner wants the original line geometry only: `lines()` holds it (310 units a column, 372 high, dips with amber points once mended). Do not redraw it in another style.
+- **Phones** set the same waves edge to edge, rising from lower left to upper right, with the leaks as a list below. Never stack the lines into an upright column.
+- **Fix the leaks** is the main action. If the visitor does nothing, the section fixes one leak at a time after five seconds in view or when they scroll on. Their first tap, click, key press or sideways drag in the section hands it over for good; only Play it again plays it back. A swipe that scrolls the page is not an interaction, and the section never moves or holds the page. It pauses off screen. Reduced motion and the pause control never start it, and the buttons then change at once.
+- **Size.** The section must keep the same height in every state, so nothing below it moves while it plays. Everything down to the button fits a 390 x 664 phone and a 1366 x 650 laptop window; the small print may follow below on phones.
+- Without JavaScript the first problem's figures and a list of all four benchmarks are shown. `/#path-story-enquiries` opens Leads drop out.
+
+Direct answers use .answer (question left, answer right, ruled table below; on phones each row becomes a labelled group). The website to CRM check uses .crm-check with a sticky summary on wide screens and the summary after the questions on phones. It reports open checks, never a score.
+
+## No accent bars on boxes (23 December 2026, owner request)
+
+The owner reads thin coloured bars on boxes as generic AI styling. Do not put a coloured strip along the top, side or bottom of a card, tab, picker, menu, quotation or result box, including inset shadows and progress strips at a box edge. Show a selected option with its fill (pale #d8faf8 with dark text on dark sections, #dceff0 on light ones). Neutral hairlines that separate rows or mark chart steps, sliders and the marks of the enquiry path are fine.

@@ -6,7 +6,7 @@ dist/ is host-agnostic and carries no host-specific configuration. Each host rea
 
 A static multi-page website: Node templates render complete HTML into dist/<route>/index.html. Navigation uses normal links and document loads. Browser modules enhance film, scrolling, menus, demonstrations, filters, carousels and forms; they do not supply the route content. Output has no preview-environment dependency.
 
-scripts/build.mjs assembles the pages, shared layout and SEO. Five CSS layers concatenate into style.css; browser modules and media copy from public. scripts/routes.json is generated. src/config/siteAssets.mjs owns physical images by route and section; scripts/page-assets.mjs resolves logical tokens before layout, including schema and social images. dist/media-config.js contains only public film paths. Missing mappings fail the build. There are 29 canonical pages, two legacy redirect documents and 404.html. The source ZIP includes a generated dist release snapshot as well as editable sources.
+scripts/build.mjs assembles the pages, shared layout and SEO. Six CSS layers concatenate into style.css; browser modules and media copy from public. scripts/routes.json is generated. src/config/siteAssets.mjs owns physical images by route and section; scripts/page-assets.mjs resolves logical tokens before layout, including schema and social images. dist/media-config.js contains only public film paths. Missing mappings fail the build. There are 29 canonical pages, two legacy redirect documents and 404.html. The source ZIP includes a generated dist release snapshot as well as editable sources.
 
 ## Canonical routes
 
@@ -31,16 +31,18 @@ scripts/build.mjs assembles the pages, shared layout and SEO. Five CSS layers co
 | /ideas-hub/choosing-the-right-cdp-for-your-growth-stage | CDP guide; articlePage |
 | /ideas-hub/why-ai-needs-human-centered-strategy | Practical AI perspective; articlePage |
 | /ideas-hub/3-common-mistakes-in-martech-implementation | Implementation/adoption article; articlePage |
-| /ideas-hub/{slug} for each further public article | One route per published article in src/content/articles. The three Phase 1 V3 stories (composable-cdp-vs-traditional-cdp, website-to-crm-lead-capture, ai-agents-vs-chatbots-vs-copilots) were published on 21 December 2026, taking the site from 29 to 32 routes. Unreleased stories have no route and stay in the private catalogue; see CONTENT_GUIDE.md |
+| /ideas-hub/{slug} for each further public article | One route per published article in src/content/articles. The three Phase 1 V3 stories (composable-cdp-vs-traditional-cdp, website-to-crm-lead-capture, ai-agents-vs-chatbots-vs-copilots) were published on 22 December 2026, taking the site from 29 to 32 routes; /website-to-crm-check makes 33. The Week 2 release (crm-implementation-roadmap, first-party-data-strategy, ai-lead-qualification-agent), dated by src/content/articles/release.mjs, takes the site from 33 to 36 routes; /platforms/zoho makes 37. Unreleased stories have no route and stay in the private catalogue; see CONTENT_GUIDE.md |
 | /about | Belief, business, delivery model and product mindset; aboutPage |
 | /contact | Enquiry UI and configurable delivery; contactPage |
 | /platforms | Five approved categories, 22 entries and LeadRyze CRM first; platformDirectory |
 | /platforms/salesforce | CRM handoffs, connections and operation; platformContent |
+| /platforms/zoho | Zoho CRM, marketing and service: setup, connections and support; platformContent. Partner status owner-confirmed 24 December 2026 |
 | /platforms/adobe | Experience, content delivery and scope; platformContent |
 | /platforms/braze | Lifecycle scenarios, signals and operation; platformContent |
 | /platforms/segment | Collection definitions, identity and activation; platformContent |
 | /privacy-policy | Approved privacy policy, 15 sections; policyPage |
 | /terms-and-conditions | Approved terms & conditions, 15 sections; policyPage |
+| /website-to-crm-check | Twelve-question self-check of the path from website form to first useful reply; enquiryCheckPage, content/enquiry-check.mjs. Answers stay in the browser |
 | /credits | Media attribution; noindex, outside sitemap |
 
 /work/maxseal and /work/max-seal both redirect permanently to /work/industrial-valve-digital-experience. That client is published anonymously as "US Industrial Valve Manufacturer": the two alias URLs are the only place the old slug survives anywhere in the source or the build, and they exist solely to preserve the published URLs. Internally the case uses the slug industrial-valve; the route field determines the canonical URL. Do not reintroduce the client name, logo, screenshots or development URL. 404.html must be served with status 404 for unknown paths.

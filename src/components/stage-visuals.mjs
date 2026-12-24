@@ -63,6 +63,5 @@ export function stageStory(label,statement,flow,{sequence=false}={}){
 }
 export function stageVisuals(kind){if(!stages[kind])return null;return stages[kind].map(({label,statement,flow,photo},i)=>{
  let img=editorialImage(photo,{classes:'stage-photography'});
- if(i>0)img=img.replace(' src=',' data-src=').replace(' srcset=',' data-srcset=');
  return `<div class="stage-visual${i===0?' is-active':''}" data-stage-visual="${i}" aria-hidden="${i!==0}">${img}${stageStory(label,statement,flow)}</div>`;
 }).join('');}

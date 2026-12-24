@@ -39,6 +39,9 @@ ${Object.entries(redirects).map(([from,to])=>`  RewriteRule ^${regex(from.slice(
   RewriteRule ^index\\.html$ / [R=301,END]
 ${routeRules}
 </IfModule>
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+</IfModule>
 <IfModule mod_headers.c>
 ${headerRules}
   <FilesMatch "\\.(html|xml|txt)$">

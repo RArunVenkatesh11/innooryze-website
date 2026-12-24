@@ -6,25 +6,25 @@ InnooRyze works with businesses across the US, UK, APAC and India, including Sin
 
 ## Growth Systems
 
-- [Growth Systems: CX, MarTech & Data Consulting](https://innooryze.com/growth-systems): Customer experience design, CRM and MarTech implementation, and customer data activation, connected in one growth system.
-- [Customer Experience Design & Enablement](https://innooryze.com/growth-systems/experience-design-enablement): Design and build connected customer experiences, websites, portals, business applications and custom SaaS around the people who use them.
-- [MarTech, CRM & Marketing Automation Consulting](https://innooryze.com/growth-systems/martech-consulting-enablement): Assess, architect, implement and integrate the CRM, marketing automation and MarTech platforms behind customer engagement.
-- [Customer Data, CDP & Data Activation Consulting](https://innooryze.com/growth-systems/data-intelligence-activation): Unify, understand and activate customer data through CDP strategy, segmentation, audience activation, analytics and measurement.
+- [Growth Systems: CX, MarTech & Data Consulting](https://innooryze.com/growth-systems): What a growth system is, what it connects and where it breaks: customer experience design, CRM and MarTech implementation, and customer data activation.
+- [Website, Portal & Customer Experience Design](https://innooryze.com/growth-systems/experience-design-enablement): Design and build connected customer experiences, websites, portals, business applications and custom SaaS around the people who use them.
+- [MarTech Consulting, CRM & Marketing Automation](https://innooryze.com/growth-systems/martech-consulting-enablement): Assess, architect, implement and integrate the CRM, marketing automation and MarTech platforms behind customer engagement.
+- [CDP Consulting & Customer Data Activation](https://innooryze.com/growth-systems/data-intelligence-activation): Unify, understand and activate customer data through CDP strategy, segmentation, audience activation, analytics and measurement.
 
 ## AI Agents & Automation
 
-- [AI Agent Development & Automation Consulting](https://innooryze.com/ai-agents): Custom AI agent development and AI automation consulting: agents for business that connect to your knowledge, CRM, APIs and workflows.
+- [AI Agent Development & Automation Consulting](https://innooryze.com/ai-agents): Custom AI agent development and AI automation consulting: agents that work in your CRM, APIs and workflows, with people in control. Compare chatbots, copilots and agents.
 
 ## Products
 
 - [Our Products: AI Agents & Business Systems](https://innooryze.com/products): Explore LeadRyze AI for sales enquiries, LeadRyze CRM for follow-up and IMMA for marketing assessment. See what’s planned for SiteRyze and marketing teams.
-- [LeadRyze AI: Intelligent AI Lead Desk](https://innooryze.com/products/leadryze-ai): LeadRyze AI answers buyers, qualifies enquiries, captures leads, helps book meetings and connects with CRM.
+- [LeadRyze AI: AI Lead Qualification Agent](https://innooryze.com/products/leadryze-ai): LeadRyze AI answers buyers, qualifies enquiries, captures leads, helps book meetings and connects with CRM. See how it compares with a contact form.
 - [IMMA: Marketing Maturity Assessment](https://innooryze.com/products/imma): IMMA is a live marketing maturity assessment from InnooRyze. Get an overall score, maturity level, category-wise results, recommendations and a roadmap.
 - [LeadRyze CRM](https://innooryze.com/products#leadryze-crm): Built by InnooRyze. Keep enquiries, customer details and follow-ups in one place. LeadRyze CRM is a separate product. LeadRyze AI is the agent that handles the first conversation.
 
 ## Client work and case studies
 
-- [Client Work & Case Studies](https://innooryze.com/work): Client work and case studies from InnooRyze across customer experience, CRM and MarTech, with clear context and outcomes we can substantiate.
+- [Website, CRM & MarTech Case Studies](https://innooryze.com/work): Client work and case studies from InnooRyze across customer experience, CRM and MarTech, with clear context and outcomes we can substantiate.
 - [Dynalektric: Industrial Website & RFQ Journey](https://innooryze.com/work/dynalektric): Website strategy, UX, design, development and SEO improvement for an industrial electrical manufacturer, with a product architecture and RFQ enquiry journey.
 - [Qualtura: Website Experience & Zoho Integration](https://innooryze.com/work/qualtura): Website experience, design and responsive development across approximately six pages, with the enquiry journey connected to Zoho.
 - [Treffer Technologies: CRM & MarTech Enablement](https://innooryze.com/work/treffer-technologies): CRM strategy, MarTech strategy and enablement, shaping a connected operating direction for customer engagement.
@@ -34,6 +34,9 @@ InnooRyze works with businesses across the US, UK, APAC and India, including Sin
 ## Ideas Hub
 
 - [Ideas Hub: Experience, MarTech, Data & AI](https://innooryze.com/ideas-hub): Perspectives, articles and guides on customer experience, marketing technology, data intelligence and practical AI.
+- [How AI Lead Qualification Should Work](https://innooryze.com/ideas-hub/ai-lead-qualification-agent): A request for a repeat order turns into a service issue. See what a lead agent should ask, record and pass to the next colleague.
+- [A Practical First-Party Data Strategy](https://innooryze.com/ideas-hub/first-party-data-strategy): A request for a Tamil installation guide reveals which preferences are worth keeping, how to scope them and when to ask again.
+- [CRM Implementation Roadmap](https://innooryze.com/ideas-hub/crm-implementation-roadmap): Use a Monday sales meeting to design your pipeline, test your customer records and find the gaps that keep people in spreadsheets.
 - [AI Agents vs Chatbots vs Copilots](https://innooryze.com/ideas-hub/ai-agents-vs-chatbots-vs-copilots): Give three tools the same delivery request. See which can explain a policy, help a colleague or make an authorised change.
 - [Website to CRM Lead Capture](https://innooryze.com/ideas-hub/website-to-crm-lead-capture): Trace an enquiry from a website receipt to a salesperson’s first useful reply. Separate missing records from unassigned and overdue requests.
 - [Composable CDP vs Traditional CDP](https://innooryze.com/ideas-hub/composable-cdp-vs-traditional-cdp): Follow a service complaint through two customer data platforms to see who can stop a badly timed email and what each approach costs.
@@ -41,18 +44,127 @@ InnooRyze works with businesses across the US, UK, APAC and India, including Sin
 - [Why AI Strategy Needs Human Context and Control](https://innooryze.com/ideas-hub/why-ai-needs-human-centered-strategy): Why AI strategy still needs human context, judgment and control: defining the work, knowledge, action boundaries, risk and evaluation before choosing tools.
 - [3 Common MarTech Implementation Mistakes to Avoid](https://innooryze.com/ideas-hub/3-common-mistakes-in-martech-implementation): Why MarTech implementations fail: three common mistakes, the symptoms they cause, their business impact and how to correct them through ownership and adoption.
 
+## Tools
+
+- [Website to CRM Check: Find Lost Enquiries](https://innooryze.com/website-to-crm-check): Are website leads missing from your CRM? Answer 12 questions, run the test for each one and see where enquiries stop. No sign-up, nothing stored.
+
 ## Platforms
 
-- [Platform Expertise](https://innooryze.com/platforms): Platform-agnostic consulting and implementation across CRM, marketing automation, customer data, digital experience and analytics, including our LeadRyze CRM.
-- [Salesforce Platform Expertise](https://innooryze.com/platforms/salesforce): Salesforce CRM consulting that starts with the handoff between marketing, sales and service: record ownership, connected systems and everyday team adoption.
-- [Adobe Platform Expertise](https://innooryze.com/platforms/adobe): Adobe digital experience and marketing work that starts with a real customer journey, clear publishing responsibilities and a well-scoped first release.
-- [Braze Platform Expertise](https://innooryze.com/platforms/braze): Braze customer engagement built around one lifecycle moment: audience, events, consent and timing, with a review rhythm that improves journeys after launch.
-- [Segment Platform Expertise](https://innooryze.com/platforms/segment): Segment customer data work that starts with the use case: consistent event definitions, deliberate identity and consent decisions, and a tested activation path.
+- [CRM, CDP & Marketing Platform Consulting](https://innooryze.com/platforms): Platform-agnostic consulting and implementation across CRM, marketing automation, customer data, digital experience and analytics, including our LeadRyze CRM.
+- [Salesforce CRM Consulting & Adoption](https://innooryze.com/platforms/salesforce): Salesforce CRM consulting that starts with the handoff between marketing, sales and service: record ownership, connected systems and everyday team adoption.
+- [Zoho CRM Consulting & Implementation](https://innooryze.com/platforms/zoho): Zoho consulting for CRM, marketing and service: a sales process people follow, connected website enquiries, clean records and support after the first launch.
+- [Adobe Experience & Marketing Consulting](https://innooryze.com/platforms/adobe): Adobe digital experience and marketing work that starts with a real customer journey, clear publishing responsibilities and a well-scoped first release.
+- [Braze Customer Engagement Consulting](https://innooryze.com/platforms/braze): Braze customer engagement built around one lifecycle moment: audience, events, consent and timing, with a review rhythm that improves journeys after launch.
+- [Segment CDP & Customer Data Consulting](https://innooryze.com/platforms/segment): Segment customer data work that starts with the use case: consistent event definitions, deliberate identity and consent decisions, and a tested activation path.
 
 ## Company
 
-- [Growth Systems, MarTech & AI Consulting](https://innooryze.com/): InnooRyze connects customer experience, MarTech, CRM and customer data with practical AI agents to build growth systems that perform.
+- [MarTech Consulting, CRM & AI Agents for Growth](https://innooryze.com/): InnooRyze designs websites, connects CRM, MarTech and customer data, and builds AI agents, so enquiries reach the right person. US, UK, APAC and India.
 - [About InnooRyze: Growth Systems, MarTech & AI](https://innooryze.com/about): InnooRyze is a Growth Systems, MarTech and AI consulting and product company working with businesses across the US, UK, APAC and India.
 - [Contact InnooRyze: Start a Conversation](https://innooryze.com/contact): Talk with InnooRyze about customer experience, MarTech and CRM, customer data, AI agents and automation, LeadRyze AI or IMMA.
 - [Privacy Policy](https://innooryze.com/privacy-policy): How InnooRyze collects, uses, stores and safeguards personal data across our website, enquiry forms and the IMMA assessment.
 - [Terms & Conditions](https://innooryze.com/terms-and-conditions): The terms governing use of the InnooRyze website, advisory content and the InnooRyze Marketing Maturity Assessment.
+
+## Common questions
+
+### What is a growth system?
+
+A growth system is the set of connected experiences, platforms, data and people that turns interest into customers and keeps them. It includes the website, the CRM, marketing automation, customer data and the rules for who acts next. The parts are often good on their own. Growth stalls in the gaps between them.
+
+Source: https://innooryze.com/growth-systems
+
+### Should you improve your website or rebuild it?
+
+Improve the website when the structure and platform still suit the business and the problems sit in a few journeys, such as an enquiry form or a product page. Rebuild when the structure, content model or platform stops your team from fixing those journeys. Test one important journey first, because it usually shows which case you are in.
+
+Source: https://innooryze.com/growth-systems/experience-design-enablement
+
+### What does MarTech consulting include?
+
+MarTech consulting covers the choice, design, implementation and daily use of marketing technology: the CRM, marketing automation, customer data and analytics platforms, and the integrations between them. A good engagement starts with how a customer enquiry moves through the business. It ends when your own team can run what was built.
+
+Source: https://innooryze.com/growth-systems/martech-consulting-enablement
+
+### Do you need a CRM, a CDP or analytics?
+
+Start with a CRM if you need to manage people, deals and follow-up. Add analytics when you need to understand behaviour and performance. Consider a customer data platform (CDP) when the same customer appears in several systems and you want to use one profile across them. Many businesses can activate customer data well before they need a CDP.
+
+Source: https://innooryze.com/growth-systems/data-intelligence-activation
+
+### Do you need a chatbot, a copilot or an AI agent?
+
+Choose a chatbot when people need answers. Choose a copilot when a colleague needs help with work they will finish themselves. Choose an AI agent when the task has clear steps, needs your systems, and can be done within limits you set. If nobody can describe the limits yet, start with a copilot.
+
+Source: https://innooryze.com/ai-agents
+
+### How is an AI lead desk different from a contact form?
+
+A contact form collects details and waits for someone to read them. An AI lead desk starts the conversation: it answers the buyer from your own product knowledge, asks what your sales team needs to know, helps book a meeting and passes the enquiry to your CRM. A salesperson still owns the relationship.
+
+Source: https://innooryze.com/products/leadryze-ai
+
+### How do you choose a CRM or marketing platform?
+
+Choose a platform by testing it against two or three real customer journeys, with the people who will use it. Settle which system owns the customer record, what must connect to it and who will run it after launch. Compare products after that. A shorter list of needs gives a clearer answer than a longer list of features.
+
+Source: https://innooryze.com/platforms
+
+### What does Salesforce consulting with InnooRyze cover?
+
+It covers the way your team wins and serves customers in Salesforce: who owns a record, which stages a deal passes through, what connects to it and how people keep it current. We can start with a review of what you already run, or help you plan a first setup around one live deal.
+
+Source: https://innooryze.com/platforms/salesforce
+
+### What does Zoho consulting with InnooRyze cover?
+
+It covers planning, setting up, connecting and supporting Zoho for sales, marketing and service. InnooRyze is a Zoho partner. We agree how an enquiry should move through your team, build that process in Zoho CRM, connect your website and campaigns to it, then train the people who will use it every day.
+
+Source: https://innooryze.com/platforms/zoho
+
+### What does Adobe consulting with InnooRyze cover?
+
+It covers the products a customer journey really uses, from content in Adobe Experience Manager to campaigns in Marketo Engage or Adobe Campaign, profiles in Adobe Experience Platform and measurement in Adobe Analytics. We scope one journey first, then connect the products it needs.
+
+Source: https://innooryze.com/platforms/adobe
+
+### What does Braze consulting with InnooRyze cover?
+
+It covers the messages customers receive and everything that decides whether they should: the events, permissions, entry rules, exits and handovers behind each journey. We usually start with one lifecycle moment, such as onboarding, and prove it works, including the point where it should stop, before adding more.
+
+Source: https://innooryze.com/platforms/braze
+
+### What does Segment consulting with InnooRyze cover?
+
+It covers how customer events are collected, named, checked and sent to the tools that use them. We agree a tracking plan, connect the sources you trust, test how identities are matched and follow one use case all the way through to a real action.
+
+Source: https://innooryze.com/platforms/segment
+
+### What does InnooRyze do?
+
+InnooRyze is a Growth Systems, MarTech and AI consulting and product company. It designs and builds websites and customer experiences, implements and connects CRM and marketing platforms, puts customer data to use, and builds AI agents that work inside those systems.
+
+Source: https://innooryze.com
+
+### How is InnooRyze different from a digital marketing agency?
+
+An agency usually runs campaigns. InnooRyze designs, builds and connects the systems those campaigns depend on: the website, the CRM, marketing automation, customer data and AI agents. The aim is that an enquiry reaches the right person and gets a useful reply.
+
+Source: https://innooryze.com
+
+### Do we have to replace our CRM or website?
+
+Often not. The work starts by checking what you already have. Platforms that still suit the business stay, and the effort goes into the gaps between them.
+
+Source: https://innooryze.com
+
+### Which products does InnooRyze offer?
+
+Two are available now. LeadRyze AI answers buyers, qualifies enquiries and connects with your CRM. IMMA is a marketing maturity assessment that gives you a score, recommendations and a roadmap. LeadRyze CRM is a separate product, built by InnooRyze.
+
+Source: https://innooryze.com
+
+### Where does InnooRyze work?
+
+InnooRyze works with businesses across the US, UK, APAC and India, including Singapore, Japan and Malaysia. The registered address is in Coimbatore, India.
+
+Source: https://innooryze.com

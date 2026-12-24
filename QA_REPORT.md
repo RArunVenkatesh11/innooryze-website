@@ -274,6 +274,20 @@ Scope: the owner-approved homepage "Two pillars" story on tablet/mobile, AI word
 
 The approved design was preserved. This pass completed the homepage AI contrast/sequence refinement, the approved platform taxonomy and five-brand teaser, original-logo format normalization, independent page/section media and their maintenance documentation. Interaction QA continued after the completed six-size audit; that route/layout matrix was not repeated.
 
+
+
+## 23 December 2026: enquiry path and client evidence
+
+117 automated tests and the production check pass. Chromium at six sizes over all 41 URLs: no sideways scroll or script errors. axe-core over the canonical pages at 390 and 1440px: no violations. Three pages each loaded in Firefox and WebKitGTK at phone and desktop widths. Pinned stories keep their previous mode at 18 sizes. Not run: physical phones, Safari itself, the contact-form browser suite, a live enquiry.
+
+## Device and readability pass (23 December 2026)
+
+- **Chrome (headless):** 41 URLs at six sizes from 320x568 to 1920x1080: no sideways scrolling, no broken images, no script errors, no text set below 11px.
+- **Pinned stories:** homepage and /growth-systems keep the same mode as before at 18 sizes from 320x568 to 2560x1440.
+- **Accessibility:** axe-core (WCAG 2.0 to 2.2 A and AA plus best practice) reported no violations on 33 pages at 390px and 1440px, with reveal animations completed. This is not a full accessibility certification.
+- **Firefox 162 and WebKitGTK 2.52 (Linux):** all 33 pages at phone and desktop widths, no overflow or broken images. WebKitGTK shares Safari's engine but is not Safari on iOS or macOS; no physical devices were used.
+- **Loading (simulated slow phone):** paint times are unchanged within noise; layout shift fell from about 0.05 to 0.002 on /growth-systems and an article.
+
 ## Completed layout and interaction evidence
 
 - **156 route/viewport checks**: 26 canonical routes at 1920×1080, 1366×768, 1180×820, 834×1112, 430×932 and 390×844. One H1 per route, no horizontal document overflow, no out-of-bounds H1 and no broken loaded image. Lazy stage/related imagery was additionally checked when exposed by interactions.
@@ -375,3 +389,12 @@ No live enquiry endpoint, spam provider or consent/analytics provider has been s
 ## Asset status
 
 The licensed illustrative photographs and original soundtrack are usable production assets and need no mandatory replacement. Stock people are not presented as InnooRyze employees. Treffer Technologies still uses conceptual imagery until approved brand/project media is available. Client outcomes, quotes and screenshots have not been fabricated. LeadRyze's interface is labeled an illustrative demonstration; IMMA uses a real product capture. Max-Seal remains In Progress. Historical media files retained in the source are not automatically loaded by the website.
+
+---
+
+# Search answers and operable enquiry path (23 December 2026)
+
+- Build: 33 canonical routes (one new: /website-to-crm-check). npm test 120 passed; check:production passed.
+- Chromium: 42 URLs at six sizes from 320 x 568 to 1920 x 1080, no horizontal overflow, broken images or script errors. axe-core reported no violations at 390 and 1440 wide.
+- Enquiry path: pointer, touch emulation, keyboard, reduced motion and no JavaScript exercised. Firefox and WebKitGTK exercised at a desktop and a narrow width for the enquiry path and the check page only.
+- Not verified: physical phones, Safari, screen readers, Search Console data, live search or AI-answer visibility.

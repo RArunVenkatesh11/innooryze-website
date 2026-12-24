@@ -1,7 +1,7 @@
 [
   {
     "path": "/",
-    "title": "Growth Systems, MarTech & AI Consulting | InnooRyze"
+    "title": "MarTech Consulting, CRM & AI Agents for Growth | InnooRyze"
   },
   {
     "path": "/growth-systems",
@@ -9,15 +9,15 @@
   },
   {
     "path": "/growth-systems/experience-design-enablement",
-    "title": "Customer Experience Design & Enablement | InnooRyze"
+    "title": "Website, Portal & Customer Experience Design | InnooRyze"
   },
   {
     "path": "/growth-systems/martech-consulting-enablement",
-    "title": "MarTech, CRM & Marketing Automation Consulting | InnooRyze"
+    "title": "MarTech Consulting, CRM & Marketing Automation | InnooRyze"
   },
   {
     "path": "/growth-systems/data-intelligence-activation",
-    "title": "Customer Data, CDP & Data Activation Consulting | InnooRyze"
+    "title": "CDP Consulting & Customer Data Activation | InnooRyze"
   },
   {
     "path": "/ai-agents",
@@ -29,7 +29,7 @@
   },
   {
     "path": "/products/leadryze-ai",
-    "title": "LeadRyze AI: Intelligent AI Lead Desk | InnooRyze"
+    "title": "LeadRyze AI: AI Lead Qualification Agent | InnooRyze"
   },
   {
     "path": "/products/imma",
@@ -37,7 +37,7 @@
   },
   {
     "path": "/work",
-    "title": "Client Work & Case Studies | InnooRyze"
+    "title": "Website, CRM & MarTech Case Studies | InnooRyze"
   },
   {
     "path": "/work/dynalektric",
@@ -62,6 +62,18 @@
   {
     "path": "/ideas-hub",
     "title": "Ideas Hub: Experience, MarTech, Data & AI | InnooRyze"
+  },
+  {
+    "path": "/ideas-hub/ai-lead-qualification-agent",
+    "title": "How AI Lead Qualification Should Work | InnooRyze"
+  },
+  {
+    "path": "/ideas-hub/first-party-data-strategy",
+    "title": "A Practical First-Party Data Strategy | InnooRyze"
+  },
+  {
+    "path": "/ideas-hub/crm-implementation-roadmap",
+    "title": "CRM Implementation Roadmap | InnooRyze"
   },
   {
     "path": "/ideas-hub/ai-agents-vs-chatbots-vs-copilots",
@@ -97,23 +109,31 @@
   },
   {
     "path": "/platforms",
-    "title": "Platform Expertise | InnooRyze"
+    "title": "CRM, CDP & Marketing Platform Consulting | InnooRyze"
   },
   {
     "path": "/platforms/salesforce",
-    "title": "Salesforce Platform Expertise | InnooRyze"
+    "title": "Salesforce CRM Consulting & Adoption | InnooRyze"
+  },
+  {
+    "path": "/platforms/zoho",
+    "title": "Zoho CRM Consulting & Implementation | InnooRyze"
   },
   {
     "path": "/platforms/adobe",
-    "title": "Adobe Platform Expertise | InnooRyze"
+    "title": "Adobe Experience & Marketing Consulting | InnooRyze"
   },
   {
     "path": "/platforms/braze",
-    "title": "Braze Platform Expertise | InnooRyze"
+    "title": "Braze Customer Engagement Consulting | InnooRyze"
   },
   {
     "path": "/platforms/segment",
-    "title": "Segment Platform Expertise | InnooRyze"
+    "title": "Segment CDP & Customer Data Consulting | InnooRyze"
+  },
+  {
+    "path": "/website-to-crm-check",
+    "title": "Website to CRM Check: Find Lost Enquiries | InnooRyze"
   },
   {
     "path": "/credits",
