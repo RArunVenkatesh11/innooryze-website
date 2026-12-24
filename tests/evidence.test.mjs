@@ -57,6 +57,7 @@ test('the About page shows the two approved leaders with their approved titles, 
 test('the Zoho partnership is stated plainly, without a tier, badge or ranking', () => {
  const html=read('dist/platforms/zoho/index.html');
  assert.ok(html.includes('InnooRyze is a Zoho partner'));
+ assert.ok(html.includes('/work/treffer-technologies'));
  assert.doesNotMatch(html,/Qualtura/,'Qualtura is not a Zoho CRM example (owner, 24 December 2026)');
  assert.doesNotMatch(html,/authori[sz]ed partner|premium partner|advanced partner|certified|official partner|leading zoho|best zoho/i);
 });

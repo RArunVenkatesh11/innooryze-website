@@ -50,6 +50,7 @@ export const faqs = {
  ],
  '/platforms/zoho': [
   ['Is InnooRyze a Zoho partner?', 'Yes. InnooRyze is a Zoho partner. We help businesses plan, set up and connect Zoho CRM and Zoho marketing tools, then support the team that uses them.', ['/contact?interest=MarTech%20Consulting%20%26%20Enablement', 'Talk to us about Zoho']],
+  ['Which client has InnooRyze implemented Zoho CRM for?', 'InnooRyze implemented Zoho CRM for Treffer Technologies, as part of a wider CRM and MarTech engagement.', ['/work/treffer-technologies', 'Read the Treffer Technologies case']],
   ['Do we need Zoho Campaigns or Zoho Marketing Automation?', 'Zoho Campaigns is built for creating and sending email campaigns. Zoho Marketing Automation covers more, including website tracking, landing pages and customer journeys. If email is all you need today, start there and add the rest when a real journey calls for it.'],
   ['Can you improve a Zoho CRM we already use?', 'Yes. We begin with what people skip, repeat or keep in a spreadsheet. That usually shows which fields, rules and connections to fix first, before anything new is added.', ['/website-to-crm-check', 'Check your enquiry path']]
  ],

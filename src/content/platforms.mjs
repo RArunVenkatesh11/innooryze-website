@@ -22,7 +22,7 @@ export const platformContent = {
   },
   "zoho": {
     "title": "Set up Zoho around the way your team sells and serves.",
-    "intro": "InnooRyze is a Zoho partner. We plan, implement and support Zoho for sales, marketing and service teams. The work starts with one real enquiry, followed from the first message to the reply, the sale and the support that comes after it.",
+    "intro": "InnooRyze is a Zoho partner. We plan, implement and support Zoho for sales, marketing and service teams, and implemented Zoho CRM for <a href=\"/work/treffer-technologies\">Treffer Technologies</a>. The work starts with one real enquiry, followed from the first message to the reply, the sale and the support that comes after it.",
     "chapters": [
       [
         "Build a CRM people can follow",
