@@ -12,6 +12,8 @@ import {home} from '../src/pages/home.mjs';
 import {ideasPage, articlePage} from '../src/pages/inner.mjs';
 import {articles as siteArticles} from '../src/site.mjs';
 import {loadPrivateCatalogue} from '../scripts/private-catalogue.mjs';
+import {RELEASE_DATE as WEEK_2_DATE} from '../src/content/articles/release.mjs';
+import crmModule from '../src/content/articles/crm-implementation-roadmap.mjs';
 import composableModule from '../src/content/articles/composable-cdp-vs-traditional-cdp.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -20,6 +22,9 @@ const LEGACY = ['choosing-the-right-cdp-for-your-growth-stage', 'why-ai-needs-hu
 // Every other expectation below is derived from the registry, so a future release needs no change to the counts here.
 const RELEASE_DATE = '2026-12-22';
 const RELEASED_V3 = [['composable-cdp-vs-traditional-cdp', 1, 'suganth'], ['website-to-crm-lead-capture', 2, 'kavya'], ['ai-agents-vs-chatbots-vs-copilots', 3, 'karpagavalli']];
+// The Week 2 release: dated by release.mjs, the planned deployment day.
+const WEEK_2 = [['crm-implementation-roadmap', 4, 'balaji'], ['first-party-data-strategy', 5, 'karpagavalli'], ['ai-lead-qualification-agent', 6, 'kavya']];
+const WEEK_2_NEWEST = WEEK_2.map(c => c[0]).reverse();
 const cards = html => [...html.matchAll(/class="editorial-item[^"]*"><a href="\/ideas-hub\/([^"]+)"/g)].map(m => m[1]);
 const filters = html => [...html.matchAll(/<button data-filter="([^"]+)"/g)].map(m => m[1].replace(/&amp;/g, '&'));
 // Fixture of the earlier held state: the named V3 stories as unapproved, undated release candidates. Never written to the repository.
@@ -59,6 +64,19 @@ test('the released V3 stories are published with their approved V3 bylines on th
  for (const slug of LEGACY) assert.equal(bySlug(slug).author, null, 'no name is assigned retrospectively to ' + slug);
 });
 
+test('the Week 2 stories are published with approved bylines on the one planned deployment day', () => {
+ for (const [slug, order, authorId] of WEEK_2) {
+  const a = bySlug(slug);
+  assert.equal(a.status, 'published');
+  assert.equal(a.releaseOrder, order);
+  assert.equal(a.author, authors[authorId]);
+  assert.equal(a.authorApproved, true, slug + ' approval confirmed by the owner on 22 December 2026');
+  assert.equal(a.published, WEEK_2_DATE);
+  assert.equal(a.updated, WEEK_2_DATE);
+  assert.ok(wordCount(a) >= 1200 && wordCount(a) <= 1800, `${slug} has ${wordCount(a)} words`);
+ }
+});
+
 test('release candidates carry no publication date and stay out of every public page until released', () => {
  for (const a of CANDIDATES) {
   assert.equal(a.authorApproved, false, a.slug + ': the approval flag is set together with the actual publication date');
@@ -82,6 +100,7 @@ test('publishing requires an approved byline, a real past or present date and no
  assert.throws(() => checkArticle(published), /byline for Suganth is not approved/);
  assert.doesNotThrow(() => checkArticle(composableModule));
  assert.throws(() => checkArticle({...composableModule, published: '2999-01-01', updated: '2999-01-01'}), /in the future/);
+ assert.doesNotThrow(() => checkArticle(crmModule), 'the planned deployment day in release.mjs may be prepared ahead');
  assert.throws(() => checkArticle({...composableModule, published: '2026-02-30', updated: '2026-02-30'}), /real YYYY-MM-DD/);
  assert.throws(() => checkArticle({...composableModule, status: 'release-candidate', authorApproved: false}), /carry no publication dates/);
  assert.throws(() => checkArticle({...composableModule, seoTitle: 'X | InnooRyze'}), /brand suffix/);
@@ -111,14 +130,15 @@ test('publication counts: each release adds exactly one Hub card and the homepag
   assert.equal(new Set(cards(ideasPage(list))).size, expected, 'no duplicate cards');
   assert.equal(homepageArticles(list).length, HOMEPAGE_LIMIT);
  }
- // The actual release: three on the same day, so the homepage shows 3, 2, 1 and the Hub all six.
- assert.deepEqual(homepageArticles().map(a => a.slug), ['ai-agents-vs-chatbots-vs-copilots', 'website-to-crm-lead-capture', 'composable-cdp-vs-traditional-cdp']);
+ // The Week 2 release: three on the same day, so the homepage shows 6, 5, 4 and the Hub every story.
+ assert.deepEqual(homepageArticles().map(a => a.slug), WEEK_2_NEWEST);
  assert.deepEqual(cards(ideasPage()), articles.map(a => a.slug), 'the Hub shows every published story, newest first');
- assert.ok(['ai-agents-vs-chatbots-vs-copilots', 'website-to-crm-lead-capture', 'composable-cdp-vs-traditional-cdp'].every(slug => home().includes('/ideas-hub/' + slug)), 'the homepage shows the three new stories');
+ assert.ok(WEEK_2_NEWEST.every(slug => home().includes('/ideas-hub/' + slug)), 'the homepage shows the three new stories');
 });
 
 test('Another perspective: shared tags first, then category, then newest; three at most, newest first', () => {
- const six = allArticles;
+ // The six stories of the first two releases, then the current registry at the end.
+ const six = allArticles.filter(a => !WEEK_2_NEWEST.includes(a.slug));
  const rel = slug => relatedArticles(six.find(a => a.slug === slug), six).map(a => a.slug);
  // The CDP guide shares "cdp" and "customer-data-strategy" with the composable story; the rest fill by recency.
  assert.deepEqual(rel('choosing-the-right-cdp-for-your-growth-stage'), ['ai-agents-vs-chatbots-vs-copilots', 'website-to-crm-lead-capture', 'composable-cdp-vs-traditional-cdp']);
@@ -136,9 +156,9 @@ test('Another perspective: shared tags first, then category, then newest; three 
  const forCdp = relatedArticles(crowded.find(a => a.slug === 'composable-cdp-vs-traditional-cdp'), crowded).map(a => a.slug);
  assert.ok(forCdp.includes('choosing-the-right-cdp-for-your-growth-stage'), 'the tag match keeps its place');
  // With the three original stories only, each recommends the other two.
- const three = hold(V3);
+ const three = hold(V3).filter(a => !WEEK_2_NEWEST.includes(a.slug));
  for (const a of publishedArticles(three)) assert.equal(relatedArticles(a, three).length, 2);
- // With all six public, every story recommends three.
+ // With every story public, each story recommends three.
  for (const a of articles) assert.equal(relatedArticles(a).length, RELATED_LIMIT);
  // A withdrawn story disappears from every recommendation.
  const withdrawn = six.map(a => a.slug === 'composable-cdp-vs-traditional-cdp' ? {...a, status: 'draft'} : a);

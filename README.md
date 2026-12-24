@@ -16,7 +16,7 @@ npm run check:production
 
 For development, run `npm run build` and then `npm run dev`. The dev command serves the generated files just like preview; it is not a hot-reload/compiler server. After each source edit, rerun the build and refresh the browser. `npm run build:production` is the final domain-pinned release command, and `npm run preview` serves that production output.
 
-`npm run preview:release` shows the site as it will look once any Ideas Hub release candidates are published (three at present, beside the six public stories): it builds into `.preview-release` (ignored by Git, always noindex, never deployed), validates it and serves it at http://127.0.0.1:4174. It never touches `dist`. See docs/CONTENT_GUIDE.md for releasing an article after author approval.
+`npm run preview:release` shows the site as it will look once any Ideas Hub release candidates are published (none at present): it builds into `.preview-release` (ignored by Git, always noindex, never deployed), validates it and serves it at http://127.0.0.1:4174. It never touches `dist`. See docs/CONTENT_GUIDE.md for releasing an article after author approval.
 
 Open the extracted source folder in VS Code and start Claude Code at the project root. Read [CLAUDE.md](CLAUDE.md) before requesting or making major changes; it defines the preserved design, terminology, routes and content boundaries. Hosting instructions are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
@@ -78,7 +78,7 @@ Real submissions happen only on innooryze.com and www.innooryze.com (plus, tempo
 ## Content and components
 
 - `src/site.mjs`: services, products, work, platforms and public configuration.
-- `src/content/articles/`: Ideas Hub articles (six published, three release candidates) and their registry; `src/content/authors.mjs` holds approved bylines. Unreleased drafts live in the private catalogue outside the repository (docs/CONTENT_GUIDE.md).
+- `src/content/articles/`: Ideas Hub articles (nine, three of them dated for the release being prepared) and their registry; `release.mjs` holds that release's planned deployment day; `src/content/authors.mjs` holds approved bylines. Unreleased drafts live in the private catalogue outside the repository (docs/CONTENT_GUIDE.md).
 - `src/media.mjs`: logical editorial roles; `src/config/siteAssets.mjs` maps each page/section to its independent physical images.
 - `src/content/platform-catalog.mjs`: approved five-category taxonomy, local logos and five-brand homepage teaser.
 - `src/pages/`: homepage and internal page templates.

@@ -133,9 +133,9 @@ Supplied with the Phase 1 V3 handoff as generated editorial illustrations (credi
 | website-to-crm-lead-capture | images/ideas-hub/articles/website-to-crm-lead-capture/article-hero(.webp, -800.webp) | An orange envelope slips between two pale stone slabs. | A lost enquiry made physical. |
 | ai-agents-vs-chatbots-vs-copilots | images/ideas-hub/articles/ai-agents-vs-chatbots-vs-copilots/article-hero(.webp, -800.webp) | A blue photogram shows an ear trumpet, a pen and open scissors. | Listening, drafting and acting have different consequences. |
 
-## Ideas Hub article illustrations (release candidates, not yet published)
+## Ideas Hub article illustrations (Week 2 release)
 
-Same source, credit, format and dimensions as above, copied byte for byte from the Phase 1 V3 handoff and recorded in public/assets/licenses/image-ownership.json. Normal and production builds withhold them until their article is published; only the local release preview shows them.
+Same source, credit, format and dimensions as above, copied byte for byte from the Phase 1 V3 handoff and recorded in public/assets/licenses/image-ownership.json. They ship with their articles.
 
 | Article | Files | Alt text | Why it fits |
 | --- | --- | --- | --- |

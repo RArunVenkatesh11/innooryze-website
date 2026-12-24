@@ -1,11 +1,16 @@
-// Phase 1 V3 article 4. Release candidate for Week 2. Body expanded for release; title, byline, tags, metadata and image are the V3 handoff's.
-// The author approved the expanded final text and named byline (owner confirmation, 22 December 2026); authorApproved stays false until the release sets it with the date. Not dated: the publication date is set only when the deployment date is confirmed. See docs/CONTENT_GUIDE.md.
+// Phase 1 V3 article 4. Published in the Week 2 release. Body expanded for release; title, byline, tags, metadata and image are the V3 handoff's.
+// The author approved the expanded final text and named byline (owner confirmation, 22 December 2026).
+// The date comes from release.mjs, the planned deployment day.
+import {RELEASE_DATE} from './release.mjs';
+
 export default {
  "slug": "crm-implementation-roadmap",
- "status": "release-candidate",
+ "status": "published",
  "releaseOrder": 4,
  "authorId": "balaji",
- "authorApproved": false,
+ "authorApproved": true,
+ "published": RELEASE_DATE,
+ "updated": RELEASE_DATE,
  "title": "Run Monday’s sales meeting from the CRM",
  "seoTitle": "CRM Implementation Roadmap",
  "metaDescription": "Use a Monday sales meeting to design your pipeline, test your customer records and find the gaps that keep people in spreadsheets.",

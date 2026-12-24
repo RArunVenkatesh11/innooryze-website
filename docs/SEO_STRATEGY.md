@@ -31,6 +31,9 @@ This is the real production SEO foundation for **https://innooryze.com**, not a 
 | /ideas-hub/composable-cdp-vs-traditional-cdp | Compare a composable (warehouse-based) CDP with an integrated CDP before a trial | Composable vs traditional CDP; data warehouse, audience activation, campaign suppression |
 | /ideas-hub/website-to-crm-lead-capture | Trace website enquiries that never reach a useful CRM follow-up | Website to CRM lead capture; assignment, sales handoff, enquiry reference, duplicate prevention |
 | /ideas-hub/ai-agents-vs-chatbots-vs-copilots | Decide whether a workflow needs a chatbot, a copilot or an AI agent | AI agents vs chatbots vs copilots; human oversight, authorised changes |
+| /ideas-hub/crm-implementation-roadmap | Decide the order of process, records, migration and adoption work in a CRM rollout | CRM implementation roadmap; pipeline design, record ownership, migration testing, adoption |
+| /ideas-hub/first-party-data-strategy | Decide which customer details to keep, where they belong and when to confirm them | First-party data strategy; customer preferences, consent, data ownership |
+| /ideas-hub/ai-lead-qualification-agent | Plan or test an AI lead desk that routes enquiries and hands over a usable note | AI lead qualification; qualifying questions, routing, sales and service handover |
 | /website-to-crm-check | Diagnose website leads that are missing from the CRM | Website leads not showing in the CRM; matching form submissions with CRM records; retries, ownership and reply checks. The article website-to-crm-lead-capture explains; this page tests |
 | /about | Understand the company approach | Strategy through delivery, two pillars and product-building mindset |
 | /contact | Begin a relevant enquiry | Growth Systems, AI agents, products and partnerships; honest delivery state |

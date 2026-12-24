@@ -34,6 +34,9 @@ InnooRyze works with businesses across the US, UK, APAC and India, including Sin
 ## Ideas Hub
 
 - [Ideas Hub: Experience, MarTech, Data & AI](https://innooryze.com/ideas-hub): Perspectives, articles and guides on customer experience, marketing technology, data intelligence and practical AI.
+- [How AI Lead Qualification Should Work](https://innooryze.com/ideas-hub/ai-lead-qualification-agent): A request for a repeat order turns into a service issue. See what a lead agent should ask, record and pass to the next colleague.
+- [A Practical First-Party Data Strategy](https://innooryze.com/ideas-hub/first-party-data-strategy): A request for a Tamil installation guide reveals which preferences are worth keeping, how to scope them and when to ask again.
+- [CRM Implementation Roadmap](https://innooryze.com/ideas-hub/crm-implementation-roadmap): Use a Monday sales meeting to design your pipeline, test your customer records and find the gaps that keep people in spreadsheets.
 - [AI Agents vs Chatbots vs Copilots](https://innooryze.com/ideas-hub/ai-agents-vs-chatbots-vs-copilots): Give three tools the same delivery request. See which can explain a policy, help a colleague or make an authorised change.
 - [Website to CRM Lead Capture](https://innooryze.com/ideas-hub/website-to-crm-lead-capture): Trace an enquiry from a website receipt to a salesperson’s first useful reply. Separate missing records from unassigned and overdue requests.
 - [Composable CDP vs Traditional CDP](https://innooryze.com/ideas-hub/composable-cdp-vs-traditional-cdp): Follow a service complaint through two customer data platforms to see who can stop a badly timed email and what each approach costs.

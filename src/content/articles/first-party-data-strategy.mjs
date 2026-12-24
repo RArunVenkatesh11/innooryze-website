@@ -1,11 +1,16 @@
-// Phase 1 V3 article 5. Release candidate for Week 2. Body expanded for release; title, byline, tags, metadata and image are the V3 handoff's.
-// The author approved the expanded final text and named byline (owner confirmation, 22 December 2026); authorApproved stays false until the release sets it with the date. Not dated: the publication date is set only when the deployment date is confirmed. See docs/CONTENT_GUIDE.md.
+// Phase 1 V3 article 5. Published in the Week 2 release. Body expanded for release; title, byline, tags, metadata and image are the V3 handoff's.
+// The author approved the expanded final text and named byline (owner confirmation, 22 December 2026).
+// The date comes from release.mjs, the planned deployment day.
+import {RELEASE_DATE} from './release.mjs';
+
 export default {
  "slug": "first-party-data-strategy",
- "status": "release-candidate",
+ "status": "published",
  "releaseOrder": 5,
  "authorId": "karpagavalli",
- "authorApproved": false,
+ "authorApproved": true,
+ "published": RELEASE_DATE,
+ "updated": RELEASE_DATE,
  "title": "“Could you send the instructions in Tamil?”",
  "seoTitle": "A Practical First-Party Data Strategy",
  "metaDescription": "A request for a Tamil installation guide reveals which preferences are worth keeping, how to scope them and when to ask again.",

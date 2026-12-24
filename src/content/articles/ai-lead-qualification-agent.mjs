@@ -1,11 +1,16 @@
-// Phase 1 V3 article 6. Release candidate for Week 2. Body expanded for release; title, byline, tags, metadata and image are the V3 handoff's.
-// The author approved the expanded final text and named byline (owner confirmation, 22 December 2026); authorApproved stays false until the release sets it with the date. Not dated: the publication date is set only when the deployment date is confirmed. See docs/CONTENT_GUIDE.md.
+// Phase 1 V3 article 6. Published in the Week 2 release. Body expanded for release; title, byline, tags, metadata and image are the V3 handoff's.
+// The author approved the expanded final text and named byline (owner confirmation, 22 December 2026).
+// The date comes from release.mjs, the planned deployment day.
+import {RELEASE_DATE} from './release.mjs';
+
 export default {
  "slug": "ai-lead-qualification-agent",
- "status": "release-candidate",
+ "status": "published",
  "releaseOrder": 6,
  "authorId": "kavya",
- "authorApproved": false,
+ "authorApproved": true,
+ "published": RELEASE_DATE,
+ "updated": RELEASE_DATE,
  "title": "“Can you supply the same part again?”",
  "seoTitle": "How AI Lead Qualification Should Work",
  "metaDescription": "A request for a repeat order turns into a service issue. See what a lead agent should ask, record and pass to the next colleague.",

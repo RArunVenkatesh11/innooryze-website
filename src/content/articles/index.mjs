@@ -13,12 +13,13 @@
 // status 'draft'              never rendered or referenced by any build.
 //
 // To release a candidate: once its author has approved the final text and named byline, set status 'published',
-// authorApproved: true, and the actual deployment date as both published and updated. The build fails if a published
+// authorApproved: true, and the actual deployment date (RELEASE_DATE in release.mjs) as both published and updated. The build fails if a published
 // article's byline is unapproved or its dates or images are missing.
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {authors, validAuthor} from '../authors.mjs';
 import {resolveIndexable} from '../../config/environment.mjs';
+import {RELEASE_DATE} from './release.mjs';
 
 import cdp from './choosing-the-right-cdp-for-your-growth-stage.mjs';
 import humanAi from './why-ai-needs-human-centered-strategy.mjs';
@@ -140,8 +141,9 @@ function check(a, slugs) {
  if (a.status === 'published') {
   if (!validDay(a.published) || !validDay(a.updated)) fail('published articles need real YYYY-MM-DD published and updated dates');
   if (a.updated < a.published) fail('updated precedes published');
-  // A static site has no scheduler: a future date would publish the article now, with a false date.
-  if (a.published > singaporeToday()) fail(`published ${a.published} is in the future; set the actual deployment date when the release is built`);
+  // A static site has no scheduler: a future date would publish the article now, with a false date. The one
+  // exception is the planned deployment day in release.mjs, so its build can be reviewed and packaged beforehand.
+  if (a.published > singaporeToday() && a.published !== RELEASE_DATE) fail(`published ${a.published} is in the future; set the actual deployment date when the release is built`);
   if (a.authorId !== undefined && a.authorApproved !== true) fail(`byline for ${authors[a.authorId]?.name} is not approved; set authorApproved: true only after the author approves the final text`);
  } else if (a.published || a.updated) fail('unreleased articles carry no publication dates; assign the real deployment date at release');
 }
@@ -195,6 +197,8 @@ export function resolveArticleRefs(html, list = allArticles) {
 }
 
 export const articles = publishedArticles();
+// Set while the build carries articles dated for a deployment day still to come; the build prints it as a reminder.
+export const awaitingRelease = articles.some(a => a.published > singaporeToday()) ? RELEASE_DATE : null;
 // Articles in this repository that the current build must not expose (release candidates outside the preview).
 export const heldArticles = allArticles.filter(a => !isPublished(a));
 export const draftSlugs = heldArticles.map(a => a.slug);
